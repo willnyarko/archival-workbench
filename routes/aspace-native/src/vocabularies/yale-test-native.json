@@ -1,0 +1,334 @@
+{
+  "captured_at": "2026-11-17T19:14:58.969425+00:00",
+  "base_url": "https://testarchivesspace.library.yale.edu/api",
+  "version": "v3.3.1-yale-test-10262026",
+  "refresh_note": "Offline snapshot. Refresh codes and English labels together; verify acceptance with Only validate on the receiving instance.",
+  "enumerations": {
+    "archival_record_level": {
+      "entries": [
+        {
+          "code": "collection",
+          "label": "Collection",
+          "shadowed_label": false
+        },
+        {
+          "code": "file",
+          "label": "File",
+          "shadowed_label": false
+        },
+        {
+          "code": "item",
+          "label": "Item",
+          "shadowed_label": false
+        },
+        {
+          "code": "otherlevel",
+          "label": "Other Level",
+          "shadowed_label": false
+        },
+        {
+          "code": "recordgrp",
+          "label": "Record Group",
+          "shadowed_label": false
+        },
+        {
+          "code": "series",
+          "label": "Series",
+          "shadowed_label": false
+        },
+        {
+          "code": "subgrp",
+          "label": "Sub-Group",
+          "shadowed_label": false
+        },
+        {
+          "code": "subseries",
+          "label": "Sub-Series",
+          "shadowed_label": false
+        }
+      ],
+      "accepted": [
+        "collection",
+        "Collection",
+        "file",
+        "File",
+        "item",
+        "Item",
+        "otherlevel",
+        "Other Level",
+        "recordgrp",
+        "Record Group",
+        "series",
+        "Series",
+        "subgrp",
+        "Sub-Group",
+        "subseries",
+        "Sub-Series"
+      ]
+    },
+    "container_type": {
+      "entries": [
+        {
+          "code": "Box",
+          "label": "Box",
+          "shadowed_label": false
+        },
+        {
+          "code": "folder",
+          "label": "Folder",
+          "shadowed_label": false
+        },
+        {
+          "code": "item",
+          "label": "Item",
+          "shadowed_label": false
+        },
+        {
+          "code": "volume",
+          "label": "Volume",
+          "shadowed_label": false
+        },
+        {
+          "code": "page",
+          "label": "Page",
+          "shadowed_label": false
+        },
+        {
+          "code": "reel",
+          "label": "Reel",
+          "shadowed_label": false
+        },
+        {
+          "code": "frame",
+          "label": "Frame",
+          "shadowed_label": false
+        },
+        {
+          "code": "item_barcode",
+          "label": "Item Barcode",
+          "shadowed_label": false
+        },
+        {
+          "code": "File",
+          "label": "File",
+          "shadowed_label": false
+        },
+        {
+          "code": "Carton",
+          "label": "Carton",
+          "shadowed_label": false
+        },
+        {
+          "code": "oversize_box",
+          "label": "oversize_box",
+          "shadowed_label": false
+        },
+        {
+          "code": "case",
+          "label": "Case",
+          "shadowed_label": false
+        },
+        {
+          "code": "box",
+          "label": "Box",
+          "shadowed_label": true
+        },
+        {
+          "code": "2",
+          "label": "2",
+          "shadowed_label": false
+        },
+        {
+          "code": "oversize_folder",
+          "label": "oversize_folder",
+          "shadowed_label": false
+        },
+        {
+          "code": "slide",
+          "label": "slide",
+          "shadowed_label": false
+        },
+        {
+          "code": "carton",
+          "label": "Carton",
+          "shadowed_label": true
+        },
+        {
+          "code": "1",
+          "label": "1",
+          "shadowed_label": false
+        },
+        {
+          "code": "4",
+          "label": "4",
+          "shadowed_label": false
+        }
+      ],
+      "accepted": [
+        "Box",
+        "folder",
+        "Folder",
+        "item",
+        "Item",
+        "volume",
+        "Volume",
+        "page",
+        "Page",
+        "reel",
+        "Reel",
+        "frame",
+        "Frame",
+        "item_barcode",
+        "Item Barcode",
+        "File",
+        "Carton",
+        "oversize_box",
+        "case",
+        "Case",
+        "2",
+        "oversize_folder",
+        "slide",
+        "1",
+        "4"
+      ]
+    },
+    "date_type": {
+      "entries": [
+        {
+          "code": "bulk",
+          "label": "Bulk Dates",
+          "shadowed_label": false
+        },
+        {
+          "code": "inclusive",
+          "label": "Inclusive Dates",
+          "shadowed_label": false
+        },
+        {
+          "code": "range",
+          "label": "Range",
+          "shadowed_label": false
+        },
+        {
+          "code": "single",
+          "label": "Single",
+          "shadowed_label": false
+        }
+      ],
+      "accepted": [
+        "bulk",
+        "Bulk Dates",
+        "inclusive",
+        "Inclusive Dates",
+        "range",
+        "Range",
+        "single",
+        "Single"
+      ]
+    },
+    "date_label": {
+      "entries": [
+        {
+          "code": "agent_relation",
+          "label": "Agent Relation",
+          "shadowed_label": false
+        },
+        {
+          "code": "broadcast",
+          "label": "Broadcast",
+          "shadowed_label": false
+        },
+        {
+          "code": "copyright",
+          "label": "Copyright",
+          "shadowed_label": false
+        },
+        {
+          "code": "creation",
+          "label": "Creation",
+          "shadowed_label": false
+        },
+        {
+          "code": "deaccession",
+          "label": "Deaccession",
+          "shadowed_label": false
+        },
+        {
+          "code": "digitized",
+          "label": "Digitized",
+          "shadowed_label": false
+        },
+        {
+          "code": "event",
+          "label": "Event",
+          "shadowed_label": false
+        },
+        {
+          "code": "existence",
+          "label": "Existence",
+          "shadowed_label": false
+        },
+        {
+          "code": "issued",
+          "label": "Issued",
+          "shadowed_label": false
+        },
+        {
+          "code": "modified",
+          "label": "Modified",
+          "shadowed_label": false
+        },
+        {
+          "code": "other",
+          "label": "Other",
+          "shadowed_label": false
+        },
+        {
+          "code": "publication",
+          "label": "Publication",
+          "shadowed_label": false
+        },
+        {
+          "code": "usage",
+          "label": "Usage",
+          "shadowed_label": false
+        },
+        {
+          "code": "record_keeping",
+          "label": "Record Keeping",
+          "shadowed_label": false
+        }
+      ],
+      "accepted": [
+        "agent_relation",
+        "Agent Relation",
+        "broadcast",
+        "Broadcast",
+        "copyright",
+        "Copyright",
+        "creation",
+        "Creation",
+        "deaccession",
+        "Deaccession",
+        "digitized",
+        "Digitized",
+        "event",
+        "Event",
+        "existence",
+        "Existence",
+        "issued",
+        "Issued",
+        "modified",
+        "Modified",
+        "other",
+        "Other",
+        "publication",
+        "Publication",
+        "usage",
+        "Usage",
+        "record_keeping",
+        "Record Keeping"
+      ]
+    }
+  }
+}

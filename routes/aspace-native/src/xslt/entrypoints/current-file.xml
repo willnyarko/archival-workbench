@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- oXygen uses this placeholder as the XML source for CSV and mixed-input
+     scenarios. The project passes the selected file as input-uri for the
+     stylesheet to read. EAD-to-CSV scenarios transform the selected EAD directly. -->
+<transform-input/>

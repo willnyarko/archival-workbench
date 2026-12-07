@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Internal record shared by aspace-native CSV and EAD readers and
+     projections from their outputs. This is grammar for checking structure. -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         xmlns:car="urn:yale:canonical-archival-record:1"
+         ns="urn:yale:canonical-archival-record:1"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <ref name="record"/>
+  </start>
+
+  <define name="record">
+    <element name="record">
+      <attribute name="schema-version"><text/></attribute>
+      <optional><attribute name="generated-at"><text/></attribute></optional>
+      <ref name="provenance"/>
+      <ref name="resource"/>
+    </element>
+  </define>
+
+  <define name="provenance">
+    <element name="provenance">
+      <element name="source">
+        <attribute name="kind"><text/></attribute>
+        <attribute name="uri"><text/></attribute>
+        <optional><attribute name="agency-code"><text/></attribute></optional>
+        <optional><attribute name="description-language"><text/></attribute></optional>
+      </element>
+      <element name="generator">
+        <attribute name="name"><text/></attribute>
+        <attribute name="version"><text/></attribute>
+      </element>
+    </element>
+  </define>
+
+  <define name="resource">
+    <element name="resource">
+      <zeroOrMore><ref name="identifier"/></zeroOrMore>
+      <oneOrMore><ref name="title"/></oneOrMore>
+      <optional><ref name="repository"/></optional>
+      <zeroOrMore><ref name="origination"/></zeroOrMore>
+      <zeroOrMore><ref name="date"/></zeroOrMore>
+      <zeroOrMore><ref name="extent"/></zeroOrMore>
+      <zeroOrMore><ref name="language"/></zeroOrMore>
+      <zeroOrMore><ref name="note"/></zeroOrMore>
+      <optional><ref name="controlaccess"/></optional>
+      <zeroOrMore><ref name="component"/></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="component">
+    <element name="component">
+      <attribute name="level"><text/></attribute>
+      <optional><attribute name="restrictions-apply"><data type="boolean"/></attribute></optional>
+      <optional><attribute name="otherlevel"><text/></attribute></optional>
+      <optional><attribute name="source-row"><data type="integer"/></attribute></optional>
+      <zeroOrMore><ref name="identifier"/></zeroOrMore>
+      <optional><ref name="title"/></optional>
+      <zeroOrMore><ref name="date"/></zeroOrMore>
+      <zeroOrMore><ref name="extent"/></zeroOrMore>
+      <zeroOrMore><ref name="language"/></zeroOrMore>
+      <zeroOrMore><ref name="container"/></zeroOrMore>
+      <zeroOrMore><ref name="digitalobject"/></zeroOrMore>
+      <zeroOrMore><ref name="note"/></zeroOrMore>
+      <optional><ref name="controlaccess"/></optional>
+      <zeroOrMore><ref name="component"/></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="identifier">
+    <element name="identifier">
+      <attribute name="kind"><text/></attribute>
+      <optional><attribute name="primary"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="title">
+    <element name="title">
+      <optional><attribute name="kind"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="repository">
+    <element name="repository">
+      <attribute name="code"><text/></attribute>
+      <optional><attribute name="source"><text/></attribute></optional>
+      <optional><attribute name="country"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="origination">
+    <element name="origination">
+      <attribute name="kind"><text/></attribute>
+      <optional><attribute name="name-type"><text/></attribute></optional>
+      <optional><attribute name="role"><text/></attribute></optional>
+      <optional><attribute name="primary"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="date">
+    <element name="date">
+      <attribute name="type"><text/></attribute>
+      <optional><attribute name="normal"><text/></attribute></optional>
+      <optional><attribute name="label"><text/></attribute></optional>
+      <optional><attribute name="certainty"><text/></attribute></optional>
+      <element name="display"><text/></element>
+    </element>
+  </define>
+
+  <define name="extent">
+    <element name="extent">
+      <attribute name="kind"><text/></attribute>
+      <optional><attribute name="portion"><text/></attribute></optional>
+      <optional><element name="quantity"><text/></element></optional>
+      <optional><element name="unit"><text/></element></optional>
+      <optional><element name="display"><text/></element></optional>
+      <optional><element name="summary"><text/></element></optional>
+      <optional><element name="physical-details"><text/></element></optional>
+      <optional><element name="dimensions"><text/></element></optional>
+    </element>
+  </define>
+
+  <define name="digitalobject">
+    <element name="digitalobject">
+      <optional><attribute name="identifier"><text/></attribute></optional>
+      <optional><attribute name="title"><text/></attribute></optional>
+      <optional><attribute name="href"><text/></attribute></optional>
+      <optional><attribute name="thumbnail"><text/></attribute></optional>
+    </element>
+  </define>
+
+  <define name="language">
+    <element name="language">
+      <optional><attribute name="code"><text/></attribute></optional>
+      <optional><attribute name="script"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="container">
+    <element name="container">
+      <attribute name="kind"><text/></attribute>
+      <attribute name="type"><text/></attribute>
+      <optional><attribute name="barcode"><text/></attribute></optional>
+      <optional><attribute name="containerid"><text/></attribute></optional>
+      <optional><attribute name="encodinganalog"><text/></attribute></optional>
+      <optional><attribute name="label"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="note">
+    <element name="note">
+      <attribute name="type"><text/></attribute>
+      <optional><attribute name="order"><data type="integer"/></attribute></optional>
+      <optional><element name="head"><text/></element></optional>
+      <oneOrMore><element name="p"><text/></element></oneOrMore>
+    </element>
+  </define>
+
+  <define name="controlaccess">
+    <element name="controlaccess">
+      <oneOrMore>
+        <choice>
+          <ref name="persname"/>
+          <ref name="famname"/>
+          <ref name="corpname"/>
+          <ref name="subject"/>
+          <ref name="geogname"/>
+          <ref name="genreform"/>
+          <ref name="occupation"/>
+        </choice>
+      </oneOrMore>
+    </element>
+  </define>
+
+  <define name="access-point-attributes">
+    <optional><attribute name="facet"><text/></attribute></optional>
+    <optional><attribute name="authority"><text/></attribute></optional>
+    <optional><attribute name="authfilenumber"><text/></attribute></optional>
+  </define>
+
+  <define name="persname">
+    <element name="persname">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="famname">
+    <element name="famname">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="corpname">
+    <element name="corpname">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="subject">
+    <element name="subject">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="geogname">
+    <element name="geogname">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="genreform">
+    <element name="genreform">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="occupation">
+    <element name="occupation">
+      <ref name="access-point-attributes"/>
+      <text/>
+    </element>
+  </define>
+</grammar>
