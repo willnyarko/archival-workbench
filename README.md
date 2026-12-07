@@ -1,0 +1,81 @@
+# Archival Workbench
+
+I built Archival Workbench for the archives assistants and archivists who prepare description for ArchivesSpace at Yale. It brings three kinds of work into one window: Yale Custom 2.0 spreadsheets, ArchivesSpace native spreadsheets, and container labels. You open a source once, choose an action, and review the results in the window before deciding what to keep. Your files stay on your computer, and the import into ArchivesSpace is always done by hand, in ArchivesSpace.
+
+## Using the application
+
+### Opening it
+
+- **Mac:** open **Archival Workbench.app**.
+- **Windows:** extract the whole ZIP to a folder you can write to, then open **Archival Workbench.exe**, keeping it beside its resources folder. The Windows version requires the Microsoft Edge WebView2 runtime and the .NET Framework.
+
+The Java and Python runtimes, the XML processors and the label rules are all packaged inside. The local builds are unsigned.
+
+### What you can open
+
+Any spreadsheet or EAD can be checked, turned into a review PDF or draft MARCXML, and used to make labels. Beyond that:
+
+| Source | Also available |
+| --- | --- |
+| Yale Custom 2.0 CSV | A hierarchy preview, and **Prepare for ArchivesSpace**, which generates import EAD2002, checks it against the schema and Schematron, previews its actual hierarchy, and adds the review PDF, findings, original CSV and import instructions. |
+| ArchivesSpace native CSV or XLSX | Preparation keeps your original importer file, ready for **Load via Spreadsheet** on an existing Resource. Workbooks may keep their introductory rows on the Data sheet. |
+| EAD2002 or EAD3 | Choose the spreadsheet route first, then make that route's CSV. The Yale route adds a finding aid tree, and flattening keeps the original XML with the results. If the export lacks a Resource URI, you can enter one for the native route. |
+| EAD2002 or MARCXML | A formal check against the EAD2002 schema and Schematron, or the MARC21 schema. The findings and a report of the rules that applied can be saved. |
+
+### Working from results
+
+**Use as source** turns a generated EAD, spreadsheet or MARCXML record into the source for the next action; earlier results remain available. Both MARC routes need the collection title and call number in an EAD. When the EAD prepared for ArchivesSpace is used as the source for a MARCXML output, the placeholder values that were supplied by the prep, such as the collection date, extent and language, are left out. However, the values you entered remain: this includes a deliberate zero extent or the language code `und`.
+
+### Spreadsheet templates
+
+**Spreadsheet templates** has the current Yale starter sheet and column catalog, and the native CSV and XLSX. If a Yale Custom CSV is missing its collection title or call number, choose **Complete collection identity**, then **Create corrected sheet**. Save the copy and choose **Use as source** on it to generate the import EAD. For any other change to the cells, edit the saved sheet in your spreadsheet program and open it again.
+
+### Labels
+
+Choose folders, boxes or both, for the whole collection, particular boxes, or top-level groups. Numbering, first folder, layout, label stock, collection identity, and folder lists on box labels are all adjustable.
+
+- **Preview sheets** shows the layout you asked for.
+- **Print these sheets** opens a print window. Print on the matching stock at 100% scale.
+- **Generate labels** writes the selected Word sheets, CSV rows, HTML proofs and Excel workbooks. The Excel and CSV files contain the label data, row by row.
+
+### Saving
+
+You can save a single run or the whole session, and every save goes into a new folder. When preparation stops, its findings appear in the window and the import file is withheld. Your source files remain as they were. Save the results you need before you close the window.
+
+## How it is maintained
+
+The window calls a local Python workflow directly. The two maintained spreadsheet routes are in `routes/`, and the build includes their executable XSLT, schemas, vocabularies, fonts and templates. The label engine, with its readers, selection rules, layout settings and writers, is in `label_generator/`; `label_generator/cli_core/` is a copy of the command-line engine from my Label Generator project.
+
+| File | Role |
+| --- | --- |
+| `workflow.py` | Source intake, transformation arguments, label generation, and assembly of the review and import files |
+| `bridge.py` | Native file dialogs, previews and saving. Each action writes into its own private folder, and a save appears in its destination only once complete. |
+| `index.html`, `ui.js`, `style.css` | The window, a native webview in which the file and PDF previews also run |
+| `build.py` | Selection of the production dependencies. Each build records hashes of the application, route resources and processors in `build.json`, and ships the Python dependency lock. |
+
+Run the commands below from the `archival-workbench` folder.
+
+The [label tests](tests/test_typography.py) check how changes to the folder and box label settings come through in the Word sheets and HTML proofs. To try a typography change, edit `label_generator/cli_core/config/typography.toml`, rebuild, and run:
+
+```sh
+uv run --python 3.12 --no-project --with-requirements requirements.lock --with pytest python -m pytest tests/test_typography.py
+```
+
+## Building
+
+You need Python 3.12 and uv, and for the target platform:
+
+- an extracted **python-build-standalone CPython 3.12** (the local builds used 3.12.13; on Windows it also includes the pip distlib GUI launcher)
+- a relocatable Java runtime with the `java.desktop` and `java.xml` modules, for font and XML processing
+- a folder with **Saxon-HE 12.5** and its resolver jars
+- the **Apache FOP 2.11** distribution folder, with its `build/` and `lib/`
+
+The processor distributions can be used as they are. Pass their paths and the target's Python and Java runtimes to the build, which uses the routes and label sources in this folder by default:
+
+```sh
+python3 build.py --target mac-arm64 --output dist/mac-arm64 \
+  --python-home "$TARGET_PYTHON" --java-home "$TARGET_JRE" \
+  --saxon-dir "$SAXON_JARS" --fop-dir "$FOP_DISTRIBUTION"
+```
+
+The other targets are `mac-x64` and `windows-x64`. Build into a fresh folder each time, and copy or zip the entire application that results. The application uses only its own packaged runtimes, whatever Java or Python the computer already has.

@@ -1,0 +1,59 @@
+bottle==0.13.5
+    # via pywebview
+cffi==2.1.1 ; sys_platform == 'win32'
+    # via clr-loader
+clr-loader==0.3.1 ; sys_platform == 'win32'
+    # via pythonnet
+et-xmlfile==2.0.0
+    # via openpyxl
+lxml==6.2.0
+    # via
+    #   -r requirements.in
+    #   python-docx
+openpyxl==3.1.5
+    # via -r requirements.in
+packaging==26.4 ; sys_platform == 'openbsd6'
+    # via qtpy
+pillow==13.0.0
+    # via -r requirements.in
+proxy-tools==0.1.0
+    # via pywebview
+pycparser==3.12 ; implementation_name != 'PyPy' and sys_platform == 'win32'
+    # via cffi
+pyobjc-core==13.1 ; sys_platform == 'darwin'
+    # via
+    #   pyobjc-framework-cocoa
+    #   pyobjc-framework-quartz
+    #   pyobjc-framework-security
+    #   pyobjc-framework-uniformtypeidentifiers
+    #   pyobjc-framework-webkit
+    #   pywebview
+pyobjc-framework-cocoa==13.1 ; sys_platform == 'darwin'
+    # via
+    #   pyobjc-framework-quartz
+    #   pyobjc-framework-security
+    #   pyobjc-framework-uniformtypeidentifiers
+    #   pyobjc-framework-webkit
+    #   pywebview
+pyobjc-framework-quartz==13.1 ; sys_platform == 'darwin'
+    # via pywebview
+pyobjc-framework-security==13.1 ; sys_platform == 'darwin'
+    # via pywebview
+pyobjc-framework-uniformtypeidentifiers==13.1 ; sys_platform == 'darwin'
+    # via pywebview
+pyobjc-framework-webkit==13.1 ; sys_platform == 'darwin'
+    # via pywebview
+pypdfium2==5.15.2
+    # via -r requirements.in
+python-docx==1.2.0
+    # via -r requirements.in
+pythonnet==3.2.1 ; sys_platform == 'win32'
+    # via pywebview
+pywebview==6.2.1
+    # via -r requirements.in
+qtpy==2.4.3 ; sys_platform == 'openbsd6'
+    # via pywebview
+typing-extensions==4.16.0
+    # via
+    #   python-docx
+    #   pywebview
