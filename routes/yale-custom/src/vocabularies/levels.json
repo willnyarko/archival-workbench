@@ -1,0 +1,30 @@
+{
+  "_note": "CSV level values, output mappings, and relative breadth for unusual-order reports.",
+  "schema": "component-level-vocabulary-1",
+  "levels": {
+    "series": {
+      "display": "series",
+      "ead_level": "series",
+      "rank": 1
+    },
+    "subseries": {
+      "display": "subseries",
+      "ead_level": "subseries",
+      "rank": 2
+    },
+    "file": {
+      "display": "file",
+      "ead_level": "file",
+      "rank": 3
+    },
+    "item": {
+      "display": "item",
+      "ead_level": "item",
+      "rank": 4
+    },
+    "accession": {
+      "display": "accession",
+      "ead_level": "otherlevel"
+    }
+  }
+}

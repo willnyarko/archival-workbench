@@ -1,0 +1,1464 @@
+{
+  "schema": "languages-vocabulary-1",
+  "source": "https://github.com/archivesspace/archivesspace/blob/v3.3.1/common/locales/enums/en.yml",
+  "languages": {
+    "aar": {
+      "display": "Afar"
+    },
+    "abk": {
+      "display": "Abkhazian"
+    },
+    "ace": {
+      "display": "Achinese"
+    },
+    "ach": {
+      "display": "Acoli"
+    },
+    "ada": {
+      "display": "Adangme"
+    },
+    "ady": {
+      "display": "Adyghe; Adygei"
+    },
+    "afa": {
+      "display": "Afro-Asiatic languages"
+    },
+    "afh": {
+      "display": "Afrihili"
+    },
+    "afr": {
+      "display": "Afrikaans"
+    },
+    "ain": {
+      "display": "Ainu"
+    },
+    "aka": {
+      "display": "Akan"
+    },
+    "akk": {
+      "display": "Akkadian"
+    },
+    "alb": {
+      "display": "Albanian"
+    },
+    "ale": {
+      "display": "Aleut"
+    },
+    "alg": {
+      "display": "Algonquian languages"
+    },
+    "alt": {
+      "display": "Southern Altai"
+    },
+    "amh": {
+      "display": "Amharic"
+    },
+    "ang": {
+      "display": "English, Old (ca.450-1100)"
+    },
+    "anp": {
+      "display": "Angika"
+    },
+    "apa": {
+      "display": "Apache languages"
+    },
+    "ara": {
+      "display": "Arabic"
+    },
+    "arc": {
+      "display": "Official Aramaic (700-300 BCE); Imperial Aramaic (700-300 BCE)"
+    },
+    "arg": {
+      "display": "Aragonese"
+    },
+    "arm": {
+      "display": "Armenian"
+    },
+    "arn": {
+      "display": "Mapudungun; Mapuche"
+    },
+    "arp": {
+      "display": "Arapaho"
+    },
+    "art": {
+      "display": "Artificial languages"
+    },
+    "arw": {
+      "display": "Arawak"
+    },
+    "asm": {
+      "display": "Assamese"
+    },
+    "ast": {
+      "display": "Asturian; Bable; Leonese; Asturleonese"
+    },
+    "ath": {
+      "display": "Athapascan languages"
+    },
+    "aus": {
+      "display": "Australian languages"
+    },
+    "ava": {
+      "display": "Avaric"
+    },
+    "ave": {
+      "display": "Avestan"
+    },
+    "awa": {
+      "display": "Awadhi"
+    },
+    "aym": {
+      "display": "Aymara"
+    },
+    "aze": {
+      "display": "Azerbaijani"
+    },
+    "bad": {
+      "display": "Banda languages"
+    },
+    "bai": {
+      "display": "Bamileke languages"
+    },
+    "bak": {
+      "display": "Bashkir"
+    },
+    "bal": {
+      "display": "Baluchi"
+    },
+    "bam": {
+      "display": "Bambara"
+    },
+    "ban": {
+      "display": "Balinese"
+    },
+    "baq": {
+      "display": "Basque"
+    },
+    "bas": {
+      "display": "Basa"
+    },
+    "bat": {
+      "display": "Baltic languages"
+    },
+    "bej": {
+      "display": "Beja; Bedawiyet"
+    },
+    "bel": {
+      "display": "Belarusian"
+    },
+    "bem": {
+      "display": "Bemba"
+    },
+    "ben": {
+      "display": "Bengali"
+    },
+    "ber": {
+      "display": "Berber languages"
+    },
+    "bho": {
+      "display": "Bhojpuri"
+    },
+    "bih": {
+      "display": "Bihari languages"
+    },
+    "bik": {
+      "display": "Bikol"
+    },
+    "bin": {
+      "display": "Bini; Edo"
+    },
+    "bis": {
+      "display": "Bislama"
+    },
+    "bla": {
+      "display": "Siksika"
+    },
+    "bnt": {
+      "display": "Bantu (Other)"
+    },
+    "bos": {
+      "display": "Bosnian"
+    },
+    "bra": {
+      "display": "Braj"
+    },
+    "bre": {
+      "display": "Breton"
+    },
+    "btk": {
+      "display": "Batak languages"
+    },
+    "bua": {
+      "display": "Buriat"
+    },
+    "bug": {
+      "display": "Buginese"
+    },
+    "bul": {
+      "display": "Bulgarian"
+    },
+    "bur": {
+      "display": "Burmese"
+    },
+    "byn": {
+      "display": "Blin; Bilin"
+    },
+    "cad": {
+      "display": "Caddo"
+    },
+    "cai": {
+      "display": "Central American Indian languages"
+    },
+    "car": {
+      "display": "Galibi Carib"
+    },
+    "cat": {
+      "display": "Catalan; Valencian"
+    },
+    "cau": {
+      "display": "Caucasian languages"
+    },
+    "ceb": {
+      "display": "Cebuano"
+    },
+    "cel": {
+      "display": "Celtic languages"
+    },
+    "cha": {
+      "display": "Chamorro"
+    },
+    "chb": {
+      "display": "Chibcha"
+    },
+    "che": {
+      "display": "Chechen"
+    },
+    "chg": {
+      "display": "Chagatai"
+    },
+    "chi": {
+      "display": "Chinese"
+    },
+    "chk": {
+      "display": "Chuukese"
+    },
+    "chm": {
+      "display": "Mari"
+    },
+    "chn": {
+      "display": "Chinook jargon"
+    },
+    "cho": {
+      "display": "Choctaw"
+    },
+    "chp": {
+      "display": "Chipewyan; Dene Suline"
+    },
+    "chr": {
+      "display": "Cherokee"
+    },
+    "chu": {
+      "display": "Church Slavic; Old Slavonic; Church Slavonic; Old Bulgarian; Old Church Slavonic"
+    },
+    "chv": {
+      "display": "Chuvash"
+    },
+    "chy": {
+      "display": "Cheyenne"
+    },
+    "cmc": {
+      "display": "Chamic languages"
+    },
+    "cnr": {
+      "display": "Montenegrin"
+    },
+    "cop": {
+      "display": "Coptic"
+    },
+    "cor": {
+      "display": "Cornish"
+    },
+    "cos": {
+      "display": "Corsican"
+    },
+    "cpe": {
+      "display": "Creoles and pidgins, English-based"
+    },
+    "cpf": {
+      "display": "Creoles and pidgins, French-based"
+    },
+    "cpp": {
+      "display": "Creoles and pidgins, Portuguese-based"
+    },
+    "cre": {
+      "display": "Cree"
+    },
+    "crh": {
+      "display": "Crimean Tatar; Crimean Turkish"
+    },
+    "crp": {
+      "display": "Creoles and pidgins"
+    },
+    "csb": {
+      "display": "Kashubian"
+    },
+    "cus": {
+      "display": "Cushitic languages"
+    },
+    "cze": {
+      "display": "Czech"
+    },
+    "dak": {
+      "display": "Dakota"
+    },
+    "dan": {
+      "display": "Danish"
+    },
+    "dar": {
+      "display": "Dargwa"
+    },
+    "day": {
+      "display": "Land Dayak languages"
+    },
+    "del": {
+      "display": "Delaware"
+    },
+    "den": {
+      "display": "Slave (Athapascan)"
+    },
+    "dgr": {
+      "display": "Dogrib"
+    },
+    "din": {
+      "display": "Dinka"
+    },
+    "div": {
+      "display": "Divehi; Dhivehi; Maldivian"
+    },
+    "doi": {
+      "display": "Dogri"
+    },
+    "dra": {
+      "display": "Dravidian languages"
+    },
+    "dsb": {
+      "display": "Lower Sorbian"
+    },
+    "dua": {
+      "display": "Duala"
+    },
+    "dum": {
+      "display": "Dutch, Middle (ca.1050-1350)"
+    },
+    "dut": {
+      "display": "Dutch; Flemish"
+    },
+    "dyu": {
+      "display": "Dyula"
+    },
+    "dzo": {
+      "display": "Dzongkha"
+    },
+    "efi": {
+      "display": "Efik"
+    },
+    "egy": {
+      "display": "Egyptian (Ancient)"
+    },
+    "eka": {
+      "display": "Ekajuk"
+    },
+    "elx": {
+      "display": "Elamite"
+    },
+    "eng": {
+      "display": "English"
+    },
+    "enm": {
+      "display": "English, Middle (1100-1500)"
+    },
+    "epo": {
+      "display": "Esperanto"
+    },
+    "est": {
+      "display": "Estonian"
+    },
+    "ewe": {
+      "display": "Ewe"
+    },
+    "ewo": {
+      "display": "Ewondo"
+    },
+    "fan": {
+      "display": "Fang"
+    },
+    "fao": {
+      "display": "Faroese"
+    },
+    "fat": {
+      "display": "Fanti"
+    },
+    "fij": {
+      "display": "Fijian"
+    },
+    "fil": {
+      "display": "Filipino; Pilipino"
+    },
+    "fin": {
+      "display": "Finnish"
+    },
+    "fiu": {
+      "display": "Finno-Ugrian languages"
+    },
+    "fon": {
+      "display": "Fon"
+    },
+    "fre": {
+      "display": "French"
+    },
+    "frm": {
+      "display": "French, Middle (ca.1400-1600)"
+    },
+    "fro": {
+      "display": "French, Old (842-ca.1400)"
+    },
+    "frr": {
+      "display": "Northern Frisian"
+    },
+    "frs": {
+      "display": "Eastern Frisian"
+    },
+    "fry": {
+      "display": "Western Frisian"
+    },
+    "ful": {
+      "display": "Fulah"
+    },
+    "fur": {
+      "display": "Friulian"
+    },
+    "gaa": {
+      "display": "Ga"
+    },
+    "gay": {
+      "display": "Gayo"
+    },
+    "gba": {
+      "display": "Gbaya"
+    },
+    "gem": {
+      "display": "Germanic languages"
+    },
+    "geo": {
+      "display": "Georgian"
+    },
+    "ger": {
+      "display": "German"
+    },
+    "gez": {
+      "display": "Geez"
+    },
+    "gil": {
+      "display": "Gilbertese"
+    },
+    "gla": {
+      "display": "Gaelic; Scottish Gaelic"
+    },
+    "gle": {
+      "display": "Irish"
+    },
+    "glg": {
+      "display": "Galician"
+    },
+    "glv": {
+      "display": "Manx"
+    },
+    "gmh": {
+      "display": "German, Middle High (ca.1050-1500)"
+    },
+    "goh": {
+      "display": "German, Old High (ca.750-1050)"
+    },
+    "gon": {
+      "display": "Gondi"
+    },
+    "gor": {
+      "display": "Gorontalo"
+    },
+    "got": {
+      "display": "Gothic"
+    },
+    "grb": {
+      "display": "Grebo"
+    },
+    "grc": {
+      "display": "Greek, Ancient (to 1453)"
+    },
+    "gre": {
+      "display": "Greek, Modern (1453-)"
+    },
+    "grn": {
+      "display": "Guarani"
+    },
+    "gsw": {
+      "display": "Swiss German; Alemannic; Alsatian"
+    },
+    "guj": {
+      "display": "Gujarati"
+    },
+    "gwi": {
+      "display": "Gwich'in"
+    },
+    "hai": {
+      "display": "Haida"
+    },
+    "hat": {
+      "display": "Haitian; Haitian Creole"
+    },
+    "hau": {
+      "display": "Hausa"
+    },
+    "haw": {
+      "display": "Hawaiian"
+    },
+    "heb": {
+      "display": "Hebrew"
+    },
+    "her": {
+      "display": "Herero"
+    },
+    "hil": {
+      "display": "Hiligaynon"
+    },
+    "him": {
+      "display": "Himachali languages; Western Pahari languages"
+    },
+    "hin": {
+      "display": "Hindi"
+    },
+    "hit": {
+      "display": "Hittite"
+    },
+    "hmn": {
+      "display": "Hmong; Mong"
+    },
+    "hmo": {
+      "display": "Hiri Motu"
+    },
+    "hrv": {
+      "display": "Croatian"
+    },
+    "hsb": {
+      "display": "Upper Sorbian"
+    },
+    "hun": {
+      "display": "Hungarian"
+    },
+    "hup": {
+      "display": "Hupa"
+    },
+    "iba": {
+      "display": "Iban"
+    },
+    "ibo": {
+      "display": "Igbo"
+    },
+    "ice": {
+      "display": "Icelandic"
+    },
+    "ido": {
+      "display": "Ido"
+    },
+    "iii": {
+      "display": "Sichuan Yi; Nuosu"
+    },
+    "ijo": {
+      "display": "Ijo languages"
+    },
+    "iku": {
+      "display": "Inuktitut"
+    },
+    "ile": {
+      "display": "Interlingue; Occidental"
+    },
+    "ilo": {
+      "display": "Iloko"
+    },
+    "ina": {
+      "display": "Interlingua (International Auxiliary Language Association)"
+    },
+    "inc": {
+      "display": "Indic languages"
+    },
+    "ind": {
+      "display": "Indonesian"
+    },
+    "ine": {
+      "display": "Indo-European languages"
+    },
+    "inh": {
+      "display": "Ingush"
+    },
+    "ipk": {
+      "display": "Inupiaq"
+    },
+    "ira": {
+      "display": "Iranian languages"
+    },
+    "iro": {
+      "display": "Iroquoian languages"
+    },
+    "ita": {
+      "display": "Italian"
+    },
+    "jav": {
+      "display": "Javanese"
+    },
+    "jbo": {
+      "display": "Lojban"
+    },
+    "jpn": {
+      "display": "Japanese"
+    },
+    "jpr": {
+      "display": "Judeo-Persian"
+    },
+    "jrb": {
+      "display": "Judeo-Arabic"
+    },
+    "kaa": {
+      "display": "Kara-Kalpak"
+    },
+    "kab": {
+      "display": "Kabyle"
+    },
+    "kac": {
+      "display": "Kachin; Jingpho"
+    },
+    "kal": {
+      "display": "Kalaallisut; Greenlandic"
+    },
+    "kam": {
+      "display": "Kamba"
+    },
+    "kan": {
+      "display": "Kannada"
+    },
+    "kar": {
+      "display": "Karen languages"
+    },
+    "kas": {
+      "display": "Kashmiri"
+    },
+    "kau": {
+      "display": "Kanuri"
+    },
+    "kaw": {
+      "display": "Kawi"
+    },
+    "kaz": {
+      "display": "Kazakh"
+    },
+    "kbd": {
+      "display": "Kabardian"
+    },
+    "kha": {
+      "display": "Khasi"
+    },
+    "khi": {
+      "display": "Khoisan languages"
+    },
+    "khm": {
+      "display": "Central Khmer"
+    },
+    "kho": {
+      "display": "Khotanese; Sakan"
+    },
+    "kik": {
+      "display": "Kikuyu; Gikuyu"
+    },
+    "kin": {
+      "display": "Kinyarwanda"
+    },
+    "kir": {
+      "display": "Kirghiz; Kyrgyz"
+    },
+    "kmb": {
+      "display": "Kimbundu"
+    },
+    "kok": {
+      "display": "Konkani"
+    },
+    "kom": {
+      "display": "Komi"
+    },
+    "kon": {
+      "display": "Kongo"
+    },
+    "kor": {
+      "display": "Korean"
+    },
+    "kos": {
+      "display": "Kosraean"
+    },
+    "kpe": {
+      "display": "Kpelle"
+    },
+    "krc": {
+      "display": "Karachay-Balkar"
+    },
+    "krl": {
+      "display": "Karelian"
+    },
+    "kro": {
+      "display": "Kru languages"
+    },
+    "kru": {
+      "display": "Kurukh"
+    },
+    "kua": {
+      "display": "Kuanyama; Kwanyama"
+    },
+    "kum": {
+      "display": "Kumyk"
+    },
+    "kur": {
+      "display": "Kurdish"
+    },
+    "kut": {
+      "display": "Kutenai"
+    },
+    "lad": {
+      "display": "Ladino"
+    },
+    "lah": {
+      "display": "Lahnda"
+    },
+    "lam": {
+      "display": "Lamba"
+    },
+    "lao": {
+      "display": "Lao"
+    },
+    "lat": {
+      "display": "Latin"
+    },
+    "lav": {
+      "display": "Latvian"
+    },
+    "lez": {
+      "display": "Lezghian"
+    },
+    "lim": {
+      "display": "Limburgan; Limburger; Limburgish"
+    },
+    "lin": {
+      "display": "Lingala"
+    },
+    "lit": {
+      "display": "Lithuanian"
+    },
+    "lol": {
+      "display": "Mongo"
+    },
+    "loz": {
+      "display": "Lozi"
+    },
+    "ltz": {
+      "display": "Luxembourgish; Letzeburgesch"
+    },
+    "lua": {
+      "display": "Luba-Lulua"
+    },
+    "lub": {
+      "display": "Luba-Katanga"
+    },
+    "lug": {
+      "display": "Ganda"
+    },
+    "lui": {
+      "display": "Luiseno"
+    },
+    "lun": {
+      "display": "Lunda"
+    },
+    "luo": {
+      "display": "Luo (Kenya and Tanzania)"
+    },
+    "lus": {
+      "display": "Lushai"
+    },
+    "mac": {
+      "display": "Macedonian"
+    },
+    "mad": {
+      "display": "Madurese"
+    },
+    "mag": {
+      "display": "Magahi"
+    },
+    "mah": {
+      "display": "Marshallese"
+    },
+    "mai": {
+      "display": "Maithili"
+    },
+    "mak": {
+      "display": "Makasar"
+    },
+    "mal": {
+      "display": "Malayalam"
+    },
+    "man": {
+      "display": "Mandingo"
+    },
+    "mao": {
+      "display": "Maori"
+    },
+    "map": {
+      "display": "Austronesian languages"
+    },
+    "mar": {
+      "display": "Marathi"
+    },
+    "mas": {
+      "display": "Masai"
+    },
+    "may": {
+      "display": "Malay"
+    },
+    "mdf": {
+      "display": "Moksha"
+    },
+    "mdr": {
+      "display": "Mandar"
+    },
+    "men": {
+      "display": "Mende"
+    },
+    "mga": {
+      "display": "Irish, Middle (900-1200)"
+    },
+    "mic": {
+      "display": "Mi'kmaq; Micmac"
+    },
+    "min": {
+      "display": "Minangkabau"
+    },
+    "mis": {
+      "display": "Uncoded languages"
+    },
+    "mkh": {
+      "display": "Mon-Khmer languages"
+    },
+    "mlg": {
+      "display": "Malagasy"
+    },
+    "mlt": {
+      "display": "Maltese"
+    },
+    "mnc": {
+      "display": "Manchu"
+    },
+    "mni": {
+      "display": "Manipuri"
+    },
+    "mno": {
+      "display": "Manobo languages"
+    },
+    "moh": {
+      "display": "Mohawk"
+    },
+    "mon": {
+      "display": "Mongolian"
+    },
+    "mos": {
+      "display": "Mossi"
+    },
+    "mul": {
+      "display": "Multiple languages"
+    },
+    "mun": {
+      "display": "Munda languages"
+    },
+    "mus": {
+      "display": "Creek"
+    },
+    "mwl": {
+      "display": "Mirandese"
+    },
+    "mwr": {
+      "display": "Marwari"
+    },
+    "myn": {
+      "display": "Mayan languages"
+    },
+    "myv": {
+      "display": "Erzya"
+    },
+    "nah": {
+      "display": "Nahuatl languages"
+    },
+    "nai": {
+      "display": "North American Indian languages"
+    },
+    "nap": {
+      "display": "Neapolitan"
+    },
+    "nau": {
+      "display": "Nauru"
+    },
+    "nav": {
+      "display": "Navajo; Navaho"
+    },
+    "nbl": {
+      "display": "Ndebele, South; South Ndebele"
+    },
+    "nde": {
+      "display": "Ndebele, North; North Ndebele"
+    },
+    "ndo": {
+      "display": "Ndonga"
+    },
+    "nds": {
+      "display": "Low German; Low Saxon; German, Low; Saxon, Low"
+    },
+    "nep": {
+      "display": "Nepali"
+    },
+    "new": {
+      "display": "Nepal Bhasa; Newari"
+    },
+    "nia": {
+      "display": "Nias"
+    },
+    "nic": {
+      "display": "Niger-Kordofanian languages"
+    },
+    "niu": {
+      "display": "Niuean"
+    },
+    "nno": {
+      "display": "Norwegian Nynorsk; Nynorsk, Norwegian"
+    },
+    "nob": {
+      "display": "Norwegian Bokmål; Bokmål, Norwegian"
+    },
+    "nog": {
+      "display": "Nogai"
+    },
+    "non": {
+      "display": "Norse, Old"
+    },
+    "nor": {
+      "display": "Norwegian"
+    },
+    "nqo": {
+      "display": "N'Ko"
+    },
+    "nso": {
+      "display": "Pedi; Sepedi; Northern Sotho"
+    },
+    "nub": {
+      "display": "Nubian languages"
+    },
+    "nwc": {
+      "display": "Classical Newari; Old Newari; Classical Nepal Bhasa"
+    },
+    "nya": {
+      "display": "Chichewa; Chewa; Nyanja"
+    },
+    "nym": {
+      "display": "Nyamwezi"
+    },
+    "nyn": {
+      "display": "Nyankole"
+    },
+    "nyo": {
+      "display": "Nyoro"
+    },
+    "nzi": {
+      "display": "Nzima"
+    },
+    "oci": {
+      "display": "Occitan (post 1500); Provençal"
+    },
+    "oji": {
+      "display": "Ojibwa"
+    },
+    "ori": {
+      "display": "Oriya"
+    },
+    "orm": {
+      "display": "Oromo"
+    },
+    "osa": {
+      "display": "Osage"
+    },
+    "oss": {
+      "display": "Ossetian; Ossetic"
+    },
+    "ota": {
+      "display": "Turkish, Ottoman (1500-1928)"
+    },
+    "oto": {
+      "display": "Otomian languages"
+    },
+    "paa": {
+      "display": "Papuan languages"
+    },
+    "pag": {
+      "display": "Pangasinan"
+    },
+    "pal": {
+      "display": "Pahlavi"
+    },
+    "pam": {
+      "display": "Pampanga; Kapampangan"
+    },
+    "pan": {
+      "display": "Panjabi; Punjabi"
+    },
+    "pap": {
+      "display": "Papiamento"
+    },
+    "pau": {
+      "display": "Palauan"
+    },
+    "peo": {
+      "display": "Persian, Old (ca.600-400 B.C.)"
+    },
+    "per": {
+      "display": "Persian"
+    },
+    "phi": {
+      "display": "Philippine languages"
+    },
+    "phn": {
+      "display": "Phoenician"
+    },
+    "pli": {
+      "display": "Pali"
+    },
+    "pol": {
+      "display": "Polish"
+    },
+    "pon": {
+      "display": "Pohnpeian"
+    },
+    "por": {
+      "display": "Portuguese"
+    },
+    "pra": {
+      "display": "Prakrit languages"
+    },
+    "pro": {
+      "display": "Provençal, Old (to 1500)"
+    },
+    "pus": {
+      "display": "Pushto; Pashto"
+    },
+    "que": {
+      "display": "Quechua"
+    },
+    "raj": {
+      "display": "Rajasthani"
+    },
+    "rap": {
+      "display": "Rapanui"
+    },
+    "rar": {
+      "display": "Rarotongan; Cook Islands Maori"
+    },
+    "roa": {
+      "display": "Romance languages"
+    },
+    "roh": {
+      "display": "Romansh"
+    },
+    "rom": {
+      "display": "Romany"
+    },
+    "rum": {
+      "display": "Romanian; Moldavian; Moldovan"
+    },
+    "run": {
+      "display": "Rundi"
+    },
+    "rup": {
+      "display": "Aromanian; Arumanian; Macedo-Romanian"
+    },
+    "rus": {
+      "display": "Russian"
+    },
+    "sad": {
+      "display": "Sandawe"
+    },
+    "sag": {
+      "display": "Sango"
+    },
+    "sah": {
+      "display": "Yakut"
+    },
+    "sai": {
+      "display": "South American Indian (Other)"
+    },
+    "sal": {
+      "display": "Salishan languages"
+    },
+    "sam": {
+      "display": "Samaritan Aramaic"
+    },
+    "san": {
+      "display": "Sanskrit"
+    },
+    "sas": {
+      "display": "Sasak"
+    },
+    "sat": {
+      "display": "Santali"
+    },
+    "scn": {
+      "display": "Sicilian"
+    },
+    "sco": {
+      "display": "Scots"
+    },
+    "sel": {
+      "display": "Selkup"
+    },
+    "sem": {
+      "display": "Semitic languages"
+    },
+    "sga": {
+      "display": "Irish, Old (to 900)"
+    },
+    "sgn": {
+      "display": "Sign Languages"
+    },
+    "shn": {
+      "display": "Shan"
+    },
+    "sid": {
+      "display": "Sidamo"
+    },
+    "sin": {
+      "display": "Sinhala; Sinhalese"
+    },
+    "sio": {
+      "display": "Siouan languages"
+    },
+    "sit": {
+      "display": "Sino-Tibetan languages"
+    },
+    "sla": {
+      "display": "Slavic languages"
+    },
+    "slo": {
+      "display": "Slovak"
+    },
+    "slv": {
+      "display": "Slovenian"
+    },
+    "sma": {
+      "display": "Southern Sami"
+    },
+    "sme": {
+      "display": "Northern Sami"
+    },
+    "smi": {
+      "display": "Sami languages"
+    },
+    "smj": {
+      "display": "Lule Sami"
+    },
+    "smn": {
+      "display": "Inari Sami"
+    },
+    "smo": {
+      "display": "Samoan"
+    },
+    "sms": {
+      "display": "Skolt Sami"
+    },
+    "sna": {
+      "display": "Shona"
+    },
+    "snd": {
+      "display": "Sindhi"
+    },
+    "snk": {
+      "display": "Soninke"
+    },
+    "sog": {
+      "display": "Sogdian"
+    },
+    "som": {
+      "display": "Somali"
+    },
+    "son": {
+      "display": "Songhai languages"
+    },
+    "sot": {
+      "display": "Sotho, Southern"
+    },
+    "spa": {
+      "display": "Spanish; Castilian"
+    },
+    "srd": {
+      "display": "Sardinian"
+    },
+    "srn": {
+      "display": "Sranan Tongo"
+    },
+    "srp": {
+      "display": "Serbian"
+    },
+    "srr": {
+      "display": "Serer"
+    },
+    "ssa": {
+      "display": "Nilo-Saharan languages"
+    },
+    "ssw": {
+      "display": "Swati"
+    },
+    "suk": {
+      "display": "Sukuma"
+    },
+    "sun": {
+      "display": "Sundanese"
+    },
+    "sus": {
+      "display": "Susu"
+    },
+    "sux": {
+      "display": "Sumerian"
+    },
+    "swa": {
+      "display": "Swahili"
+    },
+    "swe": {
+      "display": "Swedish"
+    },
+    "syc": {
+      "display": "Classical Syriac"
+    },
+    "syr": {
+      "display": "Syriac"
+    },
+    "tah": {
+      "display": "Tahitian"
+    },
+    "tai": {
+      "display": "Tai languages"
+    },
+    "tam": {
+      "display": "Tamil"
+    },
+    "tat": {
+      "display": "Tatar"
+    },
+    "tel": {
+      "display": "Telugu"
+    },
+    "tem": {
+      "display": "Timne"
+    },
+    "ter": {
+      "display": "Tereno"
+    },
+    "tet": {
+      "display": "Tetum"
+    },
+    "tgk": {
+      "display": "Tajik"
+    },
+    "tgl": {
+      "display": "Tagalog"
+    },
+    "tha": {
+      "display": "Thai"
+    },
+    "tib": {
+      "display": "Tibetan"
+    },
+    "tig": {
+      "display": "Tigre"
+    },
+    "tir": {
+      "display": "Tigrinya"
+    },
+    "tiv": {
+      "display": "Tiv"
+    },
+    "tkl": {
+      "display": "Tokelau"
+    },
+    "tlh": {
+      "display": "Klingon; tlhIngan-Hol"
+    },
+    "tli": {
+      "display": "Tlingit"
+    },
+    "tmh": {
+      "display": "Tamashek"
+    },
+    "tog": {
+      "display": "Tonga (Nyasa)"
+    },
+    "ton": {
+      "display": "Tonga (Tonga Islands)"
+    },
+    "tpi": {
+      "display": "Tok Pisin"
+    },
+    "tsi": {
+      "display": "Tsimshian"
+    },
+    "tsn": {
+      "display": "Tswana"
+    },
+    "tso": {
+      "display": "Tsonga"
+    },
+    "tuk": {
+      "display": "Turkmen"
+    },
+    "tum": {
+      "display": "Tumbuka"
+    },
+    "tup": {
+      "display": "Tupi languages"
+    },
+    "tur": {
+      "display": "Turkish"
+    },
+    "tut": {
+      "display": "Altaic languages"
+    },
+    "tvl": {
+      "display": "Tuvalu"
+    },
+    "twi": {
+      "display": "Twi"
+    },
+    "tyv": {
+      "display": "Tuvinian"
+    },
+    "udm": {
+      "display": "Udmurt"
+    },
+    "uga": {
+      "display": "Ugaritic"
+    },
+    "uig": {
+      "display": "Uighur; Uyghur"
+    },
+    "ukr": {
+      "display": "Ukrainian"
+    },
+    "umb": {
+      "display": "Umbundu"
+    },
+    "und": {
+      "display": "Undetermined"
+    },
+    "urd": {
+      "display": "Urdu"
+    },
+    "uzb": {
+      "display": "Uzbek"
+    },
+    "vai": {
+      "display": "Vai"
+    },
+    "ven": {
+      "display": "Venda"
+    },
+    "vie": {
+      "display": "Vietnamese"
+    },
+    "vol": {
+      "display": "Volapük"
+    },
+    "vot": {
+      "display": "Votic"
+    },
+    "wak": {
+      "display": "Wakashan languages"
+    },
+    "wal": {
+      "display": "Walamo"
+    },
+    "war": {
+      "display": "Waray"
+    },
+    "was": {
+      "display": "Washo"
+    },
+    "wel": {
+      "display": "Welsh"
+    },
+    "wen": {
+      "display": "Sorbian languages"
+    },
+    "wln": {
+      "display": "Walloon"
+    },
+    "wol": {
+      "display": "Wolof"
+    },
+    "xal": {
+      "display": "Kalmyk; Oirat"
+    },
+    "xho": {
+      "display": "Xhosa"
+    },
+    "yao": {
+      "display": "Yao"
+    },
+    "yap": {
+      "display": "Yapese"
+    },
+    "yid": {
+      "display": "Yiddish"
+    },
+    "yor": {
+      "display": "Yoruba"
+    },
+    "ypk": {
+      "display": "Yupik languages"
+    },
+    "zap": {
+      "display": "Zapotec"
+    },
+    "zbl": {
+      "display": "Blissymbols; Blissymbolics; Bliss"
+    },
+    "zen": {
+      "display": "Zenaga"
+    },
+    "zgh": {
+      "display": "Standard Moroccan Tamazight"
+    },
+    "zha": {
+      "display": "Zhuang; Chuang"
+    },
+    "znd": {
+      "display": "Zande languages"
+    },
+    "zul": {
+      "display": "Zulu"
+    },
+    "zun": {
+      "display": "Zuni"
+    },
+    "zxx": {
+      "display": "No linguistic content; Not applicable"
+    },
+    "zza": {
+      "display": "Zaza; Dimili; Dimli; Kirdki; Kirmanjki; Zazaki"
+    }
+  }
+}

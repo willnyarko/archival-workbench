@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fop xmlns:ns0="urn:yale:pdf-font-settings:1" version="1.0">
+  <font-base>../assets/fonts/</font-base>
+  <ns0:families serif="YaleSerif, YaleCJK" sans="YaleSans, YaleCJK" mono="YaleMono, YaleCJK" />
+  <renderers>
+    <renderer mime="application/pdf">
+      <fonts>
+        <font embed-url="NotoSans-Bold.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSans" style="normal" weight="bold" />
+        </font>
+        <font embed-url="NotoSans-BoldItalic.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSans" style="italic" weight="bold" />
+        </font>
+        <font embed-url="NotoSans-Italic.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSans" style="italic" weight="normal" />
+        </font>
+        <font embed-url="NotoSans-Regular.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSans" style="normal" weight="normal" />
+        </font>
+        <font embed-url="NotoSansCJKsc-Bold.otf" embedding-mode="subset">
+          <font-triplet name="YaleCJK" style="normal" weight="bold" />
+          <font-triplet name="YaleCJK" style="italic" weight="bold" />
+        </font>
+        <font embed-url="NotoSansCJKsc-Regular.otf" embedding-mode="subset">
+          <font-triplet name="YaleCJK" style="normal" weight="normal" />
+          <font-triplet name="YaleCJK" style="italic" weight="normal" />
+        </font>
+        <font embed-url="NotoSansMono-Bold.ttf" embedding-mode="subset">
+          <font-triplet name="YaleMono" style="normal" weight="bold" />
+        </font>
+        <font embed-url="NotoSansMono-Regular.ttf" embedding-mode="subset">
+          <font-triplet name="YaleMono" style="normal" weight="normal" />
+        </font>
+        <font embed-url="NotoSerif-Bold.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSerif" style="normal" weight="bold" />
+        </font>
+        <font embed-url="NotoSerif-BoldItalic.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSerif" style="italic" weight="bold" />
+        </font>
+        <font embed-url="NotoSerif-Italic.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSerif" style="italic" weight="normal" />
+        </font>
+        <font embed-url="NotoSerif-Regular.ttf" embedding-mode="subset">
+          <font-triplet name="YaleSerif" style="normal" weight="normal" />
+        </font>
+      </fonts>
+    </renderer>
+  </renderers>
+</fop>

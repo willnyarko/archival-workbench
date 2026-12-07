@@ -1,0 +1,163 @@
+{
+  "schema": "extent-unit-vocabulary-1",
+  "source": "https://raw.githubusercontent.com/archivesspace/archivesspace/v3.3.1/common/locales/enums/en.yml",
+  "_note": "Extent units accepted by this route. Configure these values to match the receiving ArchivesSpace instance.",
+  "units": {
+    "cassettes": {
+      "display": "Cassettes",
+      "ead3": "Cassettes",
+      "marc": "cassettes"
+    },
+    "cubic_feet": {
+      "display": "Cubic Feet",
+      "ead3": "Cubic Feet",
+      "marc": "cubic feet"
+    },
+    "files": {
+      "display": "Files",
+      "ead3": "Files",
+      "marc": "files"
+    },
+    "gigabytes": {
+      "display": "Gigabytes",
+      "ead3": "Gigabytes",
+      "marc": "gigabytes"
+    },
+    "leaves": {
+      "display": "Leaves",
+      "ead3": "Leaves",
+      "marc": "leaves"
+    },
+    "linear_feet": {
+      "display": "Linear Feet",
+      "ead3": "Linear Feet",
+      "marc": "linear feet"
+    },
+    "megabytes": {
+      "display": "Megabytes",
+      "ead3": "Megabytes",
+      "marc": "megabytes"
+    },
+    "photographic_prints": {
+      "display": "Photographic Prints",
+      "ead3": "Photographic Prints",
+      "marc": "photographic prints"
+    },
+    "photographic_slides": {
+      "display": "Photographic Slides",
+      "ead3": "Photographic Slides",
+      "marc": "photographic slides"
+    },
+    "reels": {
+      "display": "Reels",
+      "ead3": "Reels",
+      "marc": "reels"
+    },
+    "sheets": {
+      "display": "Sheets",
+      "ead3": "Sheets",
+      "marc": "sheets"
+    },
+    "terabytes": {
+      "display": "Terabytes",
+      "ead3": "Terabytes",
+      "marc": "terabytes"
+    },
+    "volumes": {
+      "display": "Volumes",
+      "ead3": "Volumes",
+      "marc": "volumes"
+    },
+    "Audiocassettes": {
+      "display": "Audiocassettes",
+      "ead3": "Audiocassettes",
+      "marc": "Audiocassettes",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "Microcassettes": {
+      "display": "Microcassettes",
+      "ead3": "Microcassettes",
+      "marc": "Microcassettes",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "Videocassettes (U-matic)": {
+      "display": "Videocassettes (U-matic)",
+      "ead3": "Videocassettes (U-matic)",
+      "marc": "Videocassettes (U-matic)",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "Videocassettes (VHS)": {
+      "display": "Videocassettes (VHS)",
+      "ead3": "Videocassettes (VHS)",
+      "marc": "Videocassettes (VHS)",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "Videotapes (V-30H)": {
+      "display": "Videotapes (V-30H)",
+      "ead3": "Videotapes (V-30H)",
+      "marc": "Videotapes (V-30H)",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "Duration (HH:MM:SS.mmm)": {
+      "display": "Duration (HH:MM:SS.mmm)",
+      "ead3": "Duration (HH:MM:SS.mmm)",
+      "marc": "Duration (HH:MM:SS.mmm)",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "broadsides": {
+      "display": "broadsides",
+      "ead3": "broadsides",
+      "marc": "broadsides",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "3.5_floppy_disks": {
+      "display": "3.5_floppy_disks",
+      "ead3": "3.5_floppy_disks",
+      "marc": "3.5_floppy_disks",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "CD-Rs": {
+      "display": "CD-Rs",
+      "ead3": "CD-Rs",
+      "marc": "CD-Rs",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "External Hard Drives": {
+      "display": "External Hard Drives",
+      "ead3": "External Hard Drives",
+      "marc": "External Hard Drives",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "Internal Hard Drives": {
+      "display": "Internal Hard Drives",
+      "ead3": "Internal Hard Drives",
+      "marc": "Internal Hard Drives",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "bytes": {
+      "display": "bytes",
+      "ead3": "bytes",
+      "marc": "bytes",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    },
+    "videocassettes (Hi8)": {
+      "display": "videocassettes (Hi8)",
+      "ead3": "videocassettes (Hi8)",
+      "marc": "videocassettes (Hi8)",
+      "evidence": "Existing EAD fixtures in tests/",
+      "live_import_value_verified": false
+    }
+  }
+}

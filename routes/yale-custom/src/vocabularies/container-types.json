@@ -1,0 +1,32 @@
+{
+  "schema": "container-type-vocabulary-1",
+  "types": {
+    "box": {
+      "display": "Box"
+    },
+    "folder": {
+      "display": "Folder"
+    },
+    "carton": {
+      "display": "Carton"
+    },
+    "case": {
+      "display": "Case"
+    },
+    "frame": {
+      "display": "Frame"
+    },
+    "reel": {
+      "display": "Reel"
+    },
+    "volume": {
+      "display": "Volume"
+    },
+    "page": {
+      "display": "Page"
+    },
+    "item_barcode": {
+      "display": "Item barcode"
+    }
+  }
+}

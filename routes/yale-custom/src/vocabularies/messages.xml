@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='utf-8'?>
+<messages>
+  <message key="input-unreadable" severity="error" concept="file" layer="source">
+    <found>The selected file could not be read.</found>
+    <action>Check that the file is available locally and saved in the expected format, then run the action again.</action>
+  </message>
+  <message key="xml-malformed" causes="FODC0006" severity="error" concept="file" layer="source">
+    <found>The selected XML file has incomplete or malformed markup.</found>
+    <action>Export the finding aid again, or have its markup corrected, then run the action again.</action>
+  </message>
+  <message key="source-unsupported" causes="unsupported-source" severity="error" concept="file" layer="source">
+    <found>The selected file is not a supported finding aid export.</found>
+    <action>Select an EAD2002 or EAD3 export from ArchivesSpace for this action.</action>
+  </message>
+  <message key="ead-structure" causes="missing-collection-description" severity="error" concept="file" layer="source">
+    <found>The selected export has no collection description.</found>
+    <action>Select an export containing the Resource and its description, then run the action again.</action>
+  </message>
+  <message key="csv-quotes" severity="error" concept="csv-structure" layer="entry">
+    <found>A quotation mark opens without closing, or text occurs outside a quoted cell.</found>
+    <action>Correct the quoting in the CSV. A quotation mark inside a quoted cell must be doubled.</action>
+  </message>
+  <message key="headers-missing" severity="error" concept="field-codes" layer="entry">
+    <found>The required field code for this column is missing.</found>
+    <action>Restore this column from the template, including both header rows.</action>
+  </message>
+  <message key="labels-missing" severity="error" concept="field-codes" layer="entry">
+    <found>The CSV needs its two header rows before the component data.</found>
+    <action>Use field codes in row 1, labels in row 2, and begin components on row 3.</action>
+  </message>
+  <message key="headers-duplicate" severity="error" concept="field-codes" layer="entry">
+    <found>The field code for this column occurs more than once.</found>
+    <action>Keep one column with this field code and move the intended values into it.</action>
+  </message>
+  <message key="csv-width" severity="error" concept="csv-structure" layer="entry">
+    <found>This row has {value} cells but the header has {expected}.</found>
+    <action>Check this row for an extra separator, a missing cell, or a quotation mark that changes where cells end.</action>
+  </message>
+  <message key="csv-empty" severity="error" concept="csv-structure" layer="entry">
+    <found>The CSV has no component or collection information.</found>
+    <action>Enter the finding aid below the two header rows.</action>
+  </message>
+  <message key="collection-conflict" severity="error" concept="identifiers" layer="entry">
+    <found>This collection column contains conflicting values, including “{value}”.</found>
+    <action>Choose the one collection value intended for this file.</action>
+  </message>
+  <message key="depth-invalid" severity="error" concept="hierarchy" layer="entry">
+    <found>The level number “{value}” is outside the supported range.</found>
+    <action>Use 1 through {maximum} for components, or 0 for an additional date immediately after its component.</action>
+  </message>
+  <message key="depth-first" severity="error" concept="hierarchy" layer="entry">
+    <found>The first component begins at level {value}.</found>
+    <action>Begin the component hierarchy at level 1.</action>
+  </message>
+  <message key="depth-skip" severity="error" concept="hierarchy" layer="entry">
+    <found>This row rises from level {previous} to level {value}, skipping its parent.</found>
+    <action>Add the missing parent row or correct this level number.</action>
+  </message>
+  <message key="continuation-orphan" severity="error" concept="hierarchy" layer="entry">
+    <found>This additional-date row has no preceding component.</found>
+    <action>Place it after the component whose date it continues and before the next component.</action>
+  </message>
+  <message key="continuation-content" severity="error" concept="hierarchy" layer="entry">
+    <found>This additional-date row contains a component value in this column.</found>
+    <action>Put component information on its component row. Use the additional row for date values.</action>
+  </message>
+  <message key="continuation-empty" severity="error" concept="dates" layer="entry">
+    <found>This additional-date row contains no date.</found>
+    <action>Supply its date expression or structured date, or remove the unused row.</action>
+  </message>
+  <message key="level-invalid" severity="error" concept="levels" layer="entry">
+    <found>The level type “{value}” is outside the configured list.</found>
+    <action>Choose the intended level type: {allowed}.</action>
+  </message>
+  <message key="date-parts" severity="error" concept="dates" layer="entry">
+    <found>The supplied structured date parts do not form a valid date.</found>
+    <action>Use a four-digit year, an optional numeric month, and an optional day. A day needs its month and year.</action>
+  </message>
+  <message key="date-end-only" severity="error" concept="dates" layer="entry">
+    <found>An ending date was supplied without a beginning date.</found>
+    <action>Supply its beginning date or correct the date values.</action>
+  </message>
+  <message key="series-invalid" severity="error" concept="identifiers" layer="entry">
+    <found>The Series Number “{value}” is not a whole number.</found>
+    <action>Enter the series number using digits only.</action>
+  </message>
+  <message key="series-ignored" severity="warning" concept="identifiers" layer="entry">
+    <found>A Series Number was supplied on a row whose level is not series.</found>
+    <action>Preparation leaves out that number. Move it to the intended series row if needed.</action>
+  </message>
+  <message key="title-markup" severity="error" concept="titles" layer="entry">
+    <found>The title contains an incomplete or empty title marker.</found>
+    <action>Use complete &lt;title&gt; and &lt;/title&gt; pairs around the intended work title.</action>
+  </message>
+  <message key="vocabulary-invalid" severity="error" concept="vocabularies" layer="entry">
+    <found>The value “{value}” is outside the configured vocabulary for this field.</found>
+    <action>Choose the intended value from Accepted values below. You can clear this optional value if it is not needed.</action>
+  </message>
+  <message key="extent-pair" severity="error" concept="extents" layer="entry">
+    <found>Only one of the extent number and extent unit was supplied.</found>
+    <action>Supply both values or clear the unused extent.</action>
+  </message>
+  <message key="extent-number" severity="error" concept="extents" layer="entry">
+    <found>The extent number “{value}” cannot be represented as a numeric extent.</found>
+    <action>Use a non-negative number. Use the physical-description field for a descriptive statement that is not a numeric extent.</action>
+  </message>
+  <message key="extent-unit" severity="warning" concept="extents" layer="entry">
+    <found>The extent unit “{value}” is outside the configured list. Preparation keeps the supplied unit.</found>
+    <action>Check that this is the intended unit for the receiving ArchivesSpace installation.</action>
+  </message>
+  <message key="container-unusual" severity="warning" concept="containers" layer="canonical">
+    <found>Unusual container numbering was detected in “{value}”. Preparation keeps this value.</found>
+    <action>Review it if needed. Local numbering schemes may use this form.</action>
+  </message>
+  <message key="container-parent" severity="error" concept="containers" layer="canonical">
+    <found>A child container was supplied without its top container.</found>
+    <action>Supply the top container. If this is a standalone container, enter it in the top-container columns with its intended type.</action>
+  </message>
+  <message key="source-ignored" severity="warning" concept="source-metadata" layer="entry">
+    <found>This source metadata is left out of the import file.</found>
+    <action>Keep it for reference. Enter any needed metadata directly in ArchivesSpace.</action>
+  </message>
+  <message key="placeholder" severity="warning" concept="collection-information" layer="entry">
+    <found>The collection value is missing. Preparation supplied “{value}”.</found>
+    <action>You can supply the value in this column or complete it in ArchivesSpace.</action>
+  </message>
+  <message key="fixed" severity="fixed" concept="normalization" layer="entry">
+    <found>The value was normalized from “{before}” to “{after}”.</found>
+    <action>The original value is recorded here for reference.</action>
+  </message>
+  <message key="component-description" severity="error" concept="title-or-date" layer="canonical">
+    <found>This component has neither a title nor a usable date.</found>
+    <action>Supply its title, date expression, or beginning date.</action>
+  </message>
+  <message key="level-missing" severity="error" concept="levels" layer="canonical">
+    <found>This component has no descriptive level, or its other-level designation is empty.</found>
+    <action>Supply the intended descriptive level for this component in its source.</action>
+  </message>
+  <message key="container-description" severity="error" concept="containers" layer="canonical">
+    <found>This container is missing its type or its indicator.</found>
+    <action>Supply the container's intended type and indicator in its source.</action>
+  </message>
+  <message key="date-invalid" severity="error" concept="dates" layer="canonical">
+    <found>The structured date “{value}” is not in a supported calendar form.</found>
+    <action>Correct its year, month, and day values. Supported precision is year, year-month, or year-month-day.</action>
+  </message>
+  <message key="date-reversed" severity="error" concept="dates" layer="canonical">
+    <found>The structured ending date precedes its beginning date.</found>
+    <action>Review the beginning and ending values and correct the intended range.</action>
+  </message>
+  <message key="hierarchy-unusual" severity="warning" concept="hierarchy" layer="canonical">
+    <found>A broader descriptive level appears beneath a narrower parent. Preparation preserves this hierarchy.</found>
+    <action>Review the parent and child in the tree preview and adjust the source if needed.</action>
+  </message>
+  <message key="value-length" severity="error" concept="content" layer="target">
+    <found>This value exceeds the ArchivesSpace limit of {maximum} characters after encoding.</found>
+    <action>Shorten the value in this field while preserving any additional description in an appropriate note.</action>
+  </message>
+  <message key="ead-components" severity="error" concept="hierarchy" layer="source">
+    <found>Some source components could not be represented in the tree.</found>
+    <action>Check the selected file and ask the maintainer to inspect its component structure.</action>
+  </message>
+  <message key="output-count" severity="error" concept="projection" layer="output">
+    <found>The prepared file does not contain the expected component or container count.</found>
+    <action>Keep the source and report and ask the maintainer to inspect the transformation.</action>
+  </message>
+  <message key="marc-incomplete" severity="error" concept="collection-information" layer="output">
+    <found>The source is missing the collection name or call number.</found>
+    <action>Supply the collection information before generating its catalog record.</action>
+  </message>
+  <message key="marc-missing" severity="warning" concept="collection-information" layer="output">
+    <found>The sheet supplies no value for {label}.</found>
+    <action>Review the collection description before cataloging. The MARC draft uses only supplied descriptive values.</action>
+  </message>
+  <text key="report-title">Finding aid check</text>
+  <text key="tree-title">Finding aid tree</text>
+  <text key="source">Source</text>
+  <text key="blocked">Blocked</text>
+  <text key="reported">Reported and allowed</text>
+  <text key="fixed">Changed during preparation</text>
+  <text key="passed">Passed</text>
+  <text key="not-run">Not run</text>
+  <text key="not-applicable">Not applicable</text>
+  <text key="not-checked">Not checked</text>
+  <text key="row">Row</text>
+  <text key="component">Component</text>
+  <text key="field">Column</text>
+  <text key="found">What was found</text>
+  <text key="action">What you can do</text>
+  <text key="before">Original value</text>
+  <text key="after">Prepared value</text>
+  <text key="checks">Checks performed</text>
+  <text key="changes">Changes during preparation</text>
+  <text key="findings">Findings</text>
+  <text key="accepted-values">Accepted values</text>
+  <text key="ready">The finding aid passed the preparation checks.</text>
+  <text key="flatten-ready">The EAD has been flattened into the complete CSV format.</text>
+  <text key="stopped">Preparation stopped. Review the blocked findings.</text>
+  <text key="ead-link">Open the prepared import file</text>
+  <text key="report-link">Open the check report</text>
+  <text key="wording-review">Draft wording for owner review</text>
+  <text key="resource">Collection</text>
+  <concept key="output-schema" label="Formal schema check" />
+  <concept key="file" label="File access" />
+  <concept key="csv-structure" label="CSV structure" />
+  <concept key="field-codes" label="Field codes and header rows" />
+  <concept key="normalization" label="Normalization" />
+  <concept key="collection-information" label="Collection information" />
+  <concept key="identifiers" label="Identifiers" />
+  <concept key="levels" label="Descriptive levels" />
+  <concept key="titles" label="Title encoding" />
+  <concept key="title-or-date" label="Component title or date" />
+  <concept key="dates" label="Dates" />
+  <concept key="containers" label="Containers" />
+  <concept key="extents" label="Extents" />
+  <concept key="vocabularies" label="Configured vocabularies" />
+  <concept key="hierarchy" label="Hierarchy" />
+  <concept key="source-metadata" label="Source metadata" />
+  <concept key="content" label="Content limits" />
+  <concept key="projection" label="Prepared representation" />
+  <concept key="authority-control" label="Authority control" />
+  <concept key="identifier-uniqueness" label="Identifier uniqueness in the receiving repository" />
+  <text key="layer-entry">CSV checks</text>
+  <text key="layer-canonical">Finding aid record</text>
+  <text key="layer-external">External verification</text>
+  <text key="layer-format">Prepared format</text>
+  <text key="layer-output">Prepared output</text>
+  <text key="layer-source">Source file</text>
+  <text key="marker-blocked">[B]</text>
+  <text key="marker-reported">[R]</text>
+  <text key="marker-fixed">[F]</text>
+  <check concept="file" layer="source" />
+  <check concept="csv-structure" layer="entry" />
+  <check concept="field-codes" layer="entry" />
+  <check concept="collection-information" layer="entry" />
+  <check concept="identifiers" layer="entry" />
+  <check concept="levels" layer="entry" />
+  <check concept="titles" layer="entry" />
+  <check concept="dates" layer="entry" />
+  <check concept="extents" layer="entry" />
+  <check concept="vocabularies" layer="entry" />
+  <check concept="normalization" layer="entry" />
+  <check concept="source-metadata" layer="entry" />
+  <check concept="hierarchy" layer="entry" />
+  <check concept="title-or-date" layer="canonical" />
+  <check concept="levels" layer="canonical" />
+  <check concept="dates" layer="canonical" />
+  <check concept="containers" layer="canonical" />
+  <check concept="hierarchy" layer="canonical" />
+  <text key="layer-target">ArchivesSpace import</text>
+  <check concept="projection" layer="output" />
+  <concept key="live-vocabularies" label="Live ArchivesSpace vocabularies" />
+  <text key="barcode">Barcode</text>
+  <message key="format-invalid" severity="error" concept="output-schema" layer="format">
+    <found>The prepared finding aid did not pass its required format checks.</found>
+    <action>Keep the source and this report and ask the maintainer to inspect the prepared structure.</action>
+  </message>
+  <message key="schema-engine" severity="error" concept="output-schema" layer="format">
+    <found>The required XML schema checker is unavailable for this preparation action.</found>
+    <action>Run the project’s EAD preparation action with its configured Saxon-EE processor.</action>
+  </message>
+  <message key="source-list-invalid" severity="error" concept="source-metadata" layer="entry">
+    <found>The generated source-detail list in this cell cannot be read.</found>
+    <action>Restore this cell from a fresh flattening of the source EAD, or remove this optional column if that information is not needed.</action>
+  </message>
+  <concept key="output-rules" label="Prepared finding aid rules" />
+  <message key="unsafe-doctype" causes="unsafe-doctype" severity="error" concept="file" layer="source">
+    <found>The XML file contains a document type declaration that may read another file.</found><action>Export the finding aid without a document type declaration and try again.</action>
+  </message>
+  <message key="detail-without-component" severity="error" concept="source-metadata" layer="entry">
+    <found>These details describe a component, but this row has no component.</found><action>Move the details to their component row or remove them.</action>
+  </message>
+</messages>

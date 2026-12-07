@@ -1,0 +1,2 @@
+collection_name,call_number,depth,level,series_no,title,date_expr,year_begin,month_begin,day_begin,year_end,month_end,day_end,top_ind,child_ind,extent_no,extent_unit,scopecontent,accessrestrict,userestrict,arrangement
+Collection name,Call number,Level number,Level type,Series Number,Title,Date expression,Year begin,Month begin,Day begin,Year end,Month end,Day end,Box (numbers only),Folder (numbers only),Extent number,Extent unit,Scope and content,Access restrictions,Use restrictions,Arrangement

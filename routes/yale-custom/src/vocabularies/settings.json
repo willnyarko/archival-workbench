@@ -1,0 +1,39 @@
+{
+  "schema": "yale-custom-settings-1",
+  "placeholders": {
+    "collection_name": "UNNAMED-COLLECTION",
+    "call_number": "NO-CALL-NUMBER",
+    "date_expression": "DATE-NOT-PROVIDED",
+    "extent_number": "0",
+    "extent_unit": "linear_feet",
+    "language": "und",
+    "finding_aid_language": "und",
+    "finding_aid_script": "Zyyy"
+  },
+  "container_defaults": {
+    "top": "box",
+    "child": "folder"
+  },
+  "maximum_depth": 12,
+  "limits": {
+    "title": 8192,
+    "collection_title": 16384,
+    "date_expression": 255,
+    "call_number": 50,
+    "component_id": 255
+  },
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_note": "Repository display names used by the PDF when an EAD source supplies a repository code. Update this list for the receiving institution.",
+  "schema": "repository-vocabulary-2",
+  "repositories": [
+    {"number": "2", "short": "YCBA-RBM", "long": "Yale Center for British Art, Rare Books and Manuscripts"},
+    {"number": "3", "short": "YCBA-IA", "long": "Yale Center for British Art, Institutional Archives"},
+    {"number": "4", "short": "Divinity", "long": "Yale Divinity Library"},
+    {"number": "5", "short": "Arts", "long": "Robert B. Haas Family Arts Library Special Collections"},
+    {"number": "6", "short": "Music", "long": "Gilmore Music Library"},
+    {"number": "7", "short": "OHAM", "long": "Oral History of American Music"},
+    {"number": "8", "short": "Walpole", "long": "Lewis Walpole Library"},
+    {"number": "10", "short": "Medical", "long": "Medical Historical Library, Cushing/Whitney Medical Library"},
+    {"number": "11", "short": "BRBL", "long": "Beinecke Rare Book and Manuscript Library"},
+    {"number": "12", "short": "MSSA", "long": "Manuscripts and Archives"},
+    {"number": "15", "short": "Peabody", "long": "Yale Peabody Museum of Natural History"},
+    {"number": "17", "short": "YUAG", "long": "Yale University Art Gallery"},
+    {"number": "18", "short": "YNHHA", "long": "Yale New Haven Hospital Archives"},
+    {"number": "19", "short": "LAW", "long": "Lillian Goldman Law Library"},
+    {"number": "20", "short": "YFA", "long": "Yale Film Archive"}
+  ]
+}

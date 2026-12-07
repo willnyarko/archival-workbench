@@ -1,0 +1,25 @@
+<marc rules="dacs" parent-institution="Yale University Library">
+  <country iso="US" marc="xxu"/>
+  <holdings repositories="BRBL Divinity" a="CtY" t="4" m="MIXED" i="04"/>
+  <note type="arrangement fileplan" tag="351"/>
+  <note type="odd" tag="500"/>
+  <note type="processinfo" tag="500" prefix="Processing Information"/>
+  <note type="physloc" tag="500" prefix="Location of resource"/>
+  <note type="phystech" tag="500" prefix="Physical Characteristics / Technical Requirements"/>
+  <note type="separatedmaterial" tag="500" prefix="Materials Separated from the Resource"/>
+  <note type="accessrestrict" tag="506"/>
+  <note type="scopecontent" tag="520" ind1="2"/>
+  <note type="abstract" tag="520" ind1="3"/>
+  <note type="prefercite" tag="524"/>
+  <note type="originalsloc" tag="535" ind1="1"/>
+  <note type="altformavail" tag="535" ind1="2"/>
+  <note type="userestrict legalstatus" tag="540"/>
+  <note type="acqinfo" tag="541"/>
+  <note type="relatedmaterial" tag="544" subfield="d"/>
+  <note type="bioghist" tag="545"/>
+  <note type="langmaterial" tag="546"/>
+  <note type="otherfindaid" tag="555" ind1="0"/>
+  <note type="custodhist" tag="561"/>
+  <note type="appraisal" tag="583"/>
+  <note type="accruals" tag="584"/>
+</marc>

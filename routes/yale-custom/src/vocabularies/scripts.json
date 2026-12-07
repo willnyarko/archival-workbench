@@ -1,0 +1,603 @@
+{
+  "schema": "scripts-vocabulary-1",
+  "source": "https://github.com/archivesspace/archivesspace/blob/v3.3.1/common/locales/enums/en.yml",
+  "scripts": {
+    "Adlm": {
+      "display": "Adlam"
+    },
+    "Afak": {
+      "display": "Afaka"
+    },
+    "Aghb": {
+      "display": "Caucasian Albanian"
+    },
+    "Ahom": {
+      "display": "Ahom, Tai Ahom"
+    },
+    "Arab": {
+      "display": "Arabic"
+    },
+    "Aran": {
+      "display": "Arabic (Nastaliq variant)"
+    },
+    "Armi": {
+      "display": "Imperial Aramaic"
+    },
+    "Armn": {
+      "display": "Armenian"
+    },
+    "Avst": {
+      "display": "Avestan"
+    },
+    "Bali": {
+      "display": "Balinese"
+    },
+    "Bamu": {
+      "display": "Bamum"
+    },
+    "Bass": {
+      "display": "Bassa Vah"
+    },
+    "Batk": {
+      "display": "Batak"
+    },
+    "Beng": {
+      "display": "Bengali (Bangla)"
+    },
+    "Bhks": {
+      "display": "Bhaiksuki"
+    },
+    "Blis": {
+      "display": "Blissymbols"
+    },
+    "Bopo": {
+      "display": "Bopomofo"
+    },
+    "Brah": {
+      "display": "Brahmi"
+    },
+    "Brai": {
+      "display": "Braille"
+    },
+    "Bugi": {
+      "display": "Buginese"
+    },
+    "Buhd": {
+      "display": "Buhid"
+    },
+    "Cakm": {
+      "display": "Chakma"
+    },
+    "Cans": {
+      "display": "Unified Canadian Aboriginal Syllabics"
+    },
+    "Cari": {
+      "display": "Carian"
+    },
+    "Cham": {
+      "display": "Cham"
+    },
+    "Cher": {
+      "display": "Cherokee"
+    },
+    "Cirt": {
+      "display": "Cirth"
+    },
+    "Copt": {
+      "display": "Coptic"
+    },
+    "Cpmn": {
+      "display": "Cypro-Minoan"
+    },
+    "Cprt": {
+      "display": "Cypriot syllabary"
+    },
+    "Cyrl": {
+      "display": "Cyrillic"
+    },
+    "Cyrs": {
+      "display": "Cyrillic (Old Church Slavonic variant)"
+    },
+    "Deva": {
+      "display": "Devanagari (Nagari)"
+    },
+    "Dogr": {
+      "display": "Dogra"
+    },
+    "Dsrt": {
+      "display": "Deseret (Mormon)"
+    },
+    "Dupl": {
+      "display": "Duployan shorthand, Duployan stenography"
+    },
+    "Egyd": {
+      "display": "Egyptian demotic"
+    },
+    "Egyh": {
+      "display": "Egyptian hieratic"
+    },
+    "Egyp": {
+      "display": "Egyptian hieroglyphs"
+    },
+    "Elba": {
+      "display": "Elbasan"
+    },
+    "Elym": {
+      "display": "Elymaic"
+    },
+    "Ethi": {
+      "display": "Ethiopic (Geʻez)"
+    },
+    "Geok": {
+      "display": "Khutsuri (Asomtavruli and Nuskhuri)"
+    },
+    "Geor": {
+      "display": "Georgian (Mkhedruli and Mtavruli)"
+    },
+    "Glag": {
+      "display": "Glagolitic"
+    },
+    "Gong": {
+      "display": "Gunjala Gondi"
+    },
+    "Gonm": {
+      "display": "Masaram Gondi"
+    },
+    "Goth": {
+      "display": "Gothic"
+    },
+    "Gran": {
+      "display": "Grantha"
+    },
+    "Grek": {
+      "display": "Greek"
+    },
+    "Gujr": {
+      "display": "Gujarati"
+    },
+    "Guru": {
+      "display": "Gurmukhi"
+    },
+    "Hanb": {
+      "display": "Han with Bopomofo (alias for Han + Bopomofo)"
+    },
+    "Hang": {
+      "display": "Hangul (Hangŭl, Hangeul)"
+    },
+    "Hani": {
+      "display": "Han (Hanzi, Kanji, Hanja)"
+    },
+    "Hano": {
+      "display": "Hanunoo (Hanunóo)"
+    },
+    "Hans": {
+      "display": "Han (Simplified variant)"
+    },
+    "Hant": {
+      "display": "Han (Traditional variant)"
+    },
+    "Hatr": {
+      "display": "Hatran"
+    },
+    "Hebr": {
+      "display": "Hebrew"
+    },
+    "Hira": {
+      "display": "Hiragana"
+    },
+    "Hluw": {
+      "display": "Anatolian Hieroglyphs (Luwian Hieroglyphs, Hittite Hieroglyphs)"
+    },
+    "Hmng": {
+      "display": "Pahawh Hmong"
+    },
+    "Hmnp": {
+      "display": "Nyiakeng Puachue Hmong"
+    },
+    "Hrkt": {
+      "display": "Japanese syllabaries (alias for Hiragana + Katakana)"
+    },
+    "Hung": {
+      "display": "Old Hungarian (Hungarian Runic)"
+    },
+    "Inds": {
+      "display": "Indus (Harappan)"
+    },
+    "Ital": {
+      "display": "Old Italic (Etruscan, Oscan, etc.)"
+    },
+    "Jamo": {
+      "display": "Jamo (alias for Jamo subset of Hangul)"
+    },
+    "Java": {
+      "display": "Javanese"
+    },
+    "Jpan": {
+      "display": "Japanese (alias for Han + Hiragana + Katakana)"
+    },
+    "Jurc": {
+      "display": "Jurchen"
+    },
+    "Kali": {
+      "display": "Kayah Li"
+    },
+    "Kana": {
+      "display": "Katakana"
+    },
+    "Khar": {
+      "display": "Kharoshthi"
+    },
+    "Khmr": {
+      "display": "Khmer"
+    },
+    "Khoj": {
+      "display": "Khojki"
+    },
+    "Kitl": {
+      "display": "Khitan large script"
+    },
+    "Kits": {
+      "display": "Khitan small script"
+    },
+    "Knda": {
+      "display": "Kannada"
+    },
+    "Kore": {
+      "display": "Korean (alias for Hangul + Han)"
+    },
+    "Kpel": {
+      "display": "Kpelle"
+    },
+    "Kthi": {
+      "display": "Kaithi"
+    },
+    "Lana": {
+      "display": "Tai Tham (Lanna)"
+    },
+    "Laoo": {
+      "display": "Lao"
+    },
+    "Latf": {
+      "display": "Latin (Fraktur variant)"
+    },
+    "Latg": {
+      "display": "Latin (Gaelic variant)"
+    },
+    "Latn": {
+      "display": "Latin"
+    },
+    "Leke": {
+      "display": "Leke"
+    },
+    "Lepc": {
+      "display": "Lepcha (Róng)"
+    },
+    "Limb": {
+      "display": "Limbu"
+    },
+    "Lina": {
+      "display": "Linear A"
+    },
+    "Linb": {
+      "display": "Linear B"
+    },
+    "Lisu": {
+      "display": "Lisu (Fraser)"
+    },
+    "Loma": {
+      "display": "Loma"
+    },
+    "Lyci": {
+      "display": "Lycian"
+    },
+    "Lydi": {
+      "display": "Lydian"
+    },
+    "Mahj": {
+      "display": "Mahajani"
+    },
+    "Maka": {
+      "display": "Makasar"
+    },
+    "Mand": {
+      "display": "Mandaic, Mandaean"
+    },
+    "Mani": {
+      "display": "Manichaean"
+    },
+    "Marc": {
+      "display": "Marchen"
+    },
+    "Maya": {
+      "display": "Mayan hieroglyphs"
+    },
+    "Medf": {
+      "display": "Medefaidrin (Oberi Okaime, Oberi Ɔkaimɛ)"
+    },
+    "Mend": {
+      "display": "Mende Kikakui"
+    },
+    "Merc": {
+      "display": "Meroitic Cursive"
+    },
+    "Mero": {
+      "display": "Meroitic Hieroglyphs"
+    },
+    "Mlym": {
+      "display": "Malayalam"
+    },
+    "Modi": {
+      "display": "Modi, Moḍī"
+    },
+    "Mong": {
+      "display": "Mongolian"
+    },
+    "Moon": {
+      "display": "Moon (Moon code, Moon script, Moon type)"
+    },
+    "Mroo": {
+      "display": "Mro, Mru"
+    },
+    "Mtei": {
+      "display": "Meitei Mayek (Meithei, Meetei)"
+    },
+    "Mult": {
+      "display": "Multani"
+    },
+    "Mymr": {
+      "display": "Myanmar (Burmese)"
+    },
+    "Nand": {
+      "display": "Nandinagari"
+    },
+    "Narb": {
+      "display": "Old North Arabian (Ancient North Arabian)"
+    },
+    "Nbat": {
+      "display": "Nabataean"
+    },
+    "Newa": {
+      "display": "Newa, Newar, Newari, Nepāla lipi"
+    },
+    "Nkdb": {
+      "display": "Naxi Dongba (na²¹ɕi³³ to³³ba²¹, Nakhi Tomba)"
+    },
+    "Nkgb": {
+      "display": "Naxi Geba (na²¹ɕi³³ gʌ²¹ba²¹, 'Na-'Khi ²Ggŏ-¹baw, Nakhi Geba)"
+    },
+    "Nkoo": {
+      "display": "N’Ko"
+    },
+    "Nshu": {
+      "display": "Nüshu"
+    },
+    "Ogam": {
+      "display": "Ogham"
+    },
+    "Olck": {
+      "display": "Ol Chiki (Ol Cemet’, Ol, Santali)"
+    },
+    "Orkh": {
+      "display": "Old Turkic, Orkhon Runic"
+    },
+    "Orya": {
+      "display": "Oriya (Odia)"
+    },
+    "Osge": {
+      "display": "Osage"
+    },
+    "Osma": {
+      "display": "Osmanya"
+    },
+    "Palm": {
+      "display": "Palmyrene"
+    },
+    "Pauc": {
+      "display": "Pau Cin Hau"
+    },
+    "Perm": {
+      "display": "Old Permic"
+    },
+    "Phag": {
+      "display": "Phags-pa"
+    },
+    "Phli": {
+      "display": "Inscriptional Pahlavi"
+    },
+    "Phlp": {
+      "display": "Psalter Pahlavi"
+    },
+    "Phlv": {
+      "display": "Book Pahlavi"
+    },
+    "Phnx": {
+      "display": "Phoenician"
+    },
+    "Piqd": {
+      "display": "Klingon (KLI pIqaD)"
+    },
+    "Plrd": {
+      "display": "Miao (Pollard)"
+    },
+    "Prti": {
+      "display": "Inscriptional Parthian"
+    },
+    "Qaaa": {
+      "display": "Reserved for private use (start)"
+    },
+    "Qabx": {
+      "display": "Reserved for private use (end)"
+    },
+    "Rjng": {
+      "display": "Rejang (Redjang, Kaganga)"
+    },
+    "Rohg": {
+      "display": "Hanifi Rohingya"
+    },
+    "Roro": {
+      "display": "Rongorongo"
+    },
+    "Runr": {
+      "display": "Runic"
+    },
+    "Samr": {
+      "display": "Samaritan"
+    },
+    "Sara": {
+      "display": "Sarati"
+    },
+    "Sarb": {
+      "display": "Old South Arabian"
+    },
+    "Saur": {
+      "display": "Saurashtra"
+    },
+    "Sgnw": {
+      "display": "SignWriting"
+    },
+    "Shaw": {
+      "display": "Shavian (Shaw)"
+    },
+    "Shrd": {
+      "display": "Sharada, Śāradā"
+    },
+    "Shui": {
+      "display": "Shuishu"
+    },
+    "Sidd": {
+      "display": "Siddham, Siddhaṃ, Siddhamātṛkā"
+    },
+    "Sind": {
+      "display": "Khudawadi, Sindhi"
+    },
+    "Sinh": {
+      "display": "Sinhala"
+    },
+    "Sogd": {
+      "display": "Sogdian"
+    },
+    "Sogo": {
+      "display": "Old Sogdian"
+    },
+    "Sora": {
+      "display": "Sora Sompeng"
+    },
+    "Soyo": {
+      "display": "Soyombo"
+    },
+    "Sund": {
+      "display": "Sundanese"
+    },
+    "Sylo": {
+      "display": "Syloti Nagri"
+    },
+    "Syrc": {
+      "display": "Syriac"
+    },
+    "Syre": {
+      "display": "Syriac (Estrangelo variant)"
+    },
+    "Syrj": {
+      "display": "Syriac (Western variant)"
+    },
+    "Syrn": {
+      "display": "Syriac (Eastern variant)"
+    },
+    "Tagb": {
+      "display": "Tagbanwa"
+    },
+    "Takr": {
+      "display": "Takri, Ṭākrī, Ṭāṅkrī"
+    },
+    "Tale": {
+      "display": "Tai Le"
+    },
+    "Talu": {
+      "display": "New Tai Lue"
+    },
+    "Taml": {
+      "display": "Tamil"
+    },
+    "Tang": {
+      "display": "Tangut"
+    },
+    "Tavt": {
+      "display": "Tai Viet"
+    },
+    "Telu": {
+      "display": "Telugu"
+    },
+    "Teng": {
+      "display": "Tengwar"
+    },
+    "Tfng": {
+      "display": "Tifinagh (Berber)"
+    },
+    "Tglg": {
+      "display": "Tagalog (Baybayin, Alibata)"
+    },
+    "Thaa": {
+      "display": "Thaana"
+    },
+    "Thai": {
+      "display": "Thai"
+    },
+    "Tibt": {
+      "display": "Tibetan"
+    },
+    "Tirh": {
+      "display": "Tirhuta"
+    },
+    "Ugar": {
+      "display": "Ugaritic"
+    },
+    "Vaii": {
+      "display": "Vai"
+    },
+    "Visp": {
+      "display": "Visible Speech"
+    },
+    "Wara": {
+      "display": "Warang Citi (Varang Kshiti)"
+    },
+    "Wcho": {
+      "display": "Wancho"
+    },
+    "Wole": {
+      "display": "Woleai"
+    },
+    "Xpeo": {
+      "display": "Old Persian"
+    },
+    "Xsux": {
+      "display": "Cuneiform, Sumero-Akkadian"
+    },
+    "Yiii": {
+      "display": "Yi"
+    },
+    "Zanb": {
+      "display": "Zanabazar Square (Zanabazarin Dörböljin Useg, Xewtee Dörböljin Bicig, Horizontal Square\\"
+    },
+    "Zinh": {
+      "display": "Code for inherited script"
+    },
+    "Zmth": {
+      "display": "Mathematical notation"
+    },
+    "Zsye": {
+      "display": "Symbols (Emoji variant)"
+    },
+    "Zsym": {
+      "display": "Symbols"
+    },
+    "Zxxx": {
+      "display": "Code for unwritten documents"
+    },
+    "Zyyy": {
+      "display": "Code for undetermined script"
+    },
+    "Zzzz": {
+      "display": "Code for uncoded script"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+NotoSerif, NotoSans, NotoSansMono: https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf
+NotoSansCJKsc: https://github.com/notofonts/noto-cjk/tree/main/Sans/OTF/SimplifiedChinese
+The CJK fonts cover Chinese, Japanese and Korean; the Simplified Chinese regional glyph forms are the default fallback.
+Licences: LICENSE.txt and LICENSE-CJK.txt.

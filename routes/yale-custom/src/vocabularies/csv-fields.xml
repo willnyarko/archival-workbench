@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<fields version="2">
+  <field code="collection_name" label="Collection name" scope="collection" kind="title" starter="true"/>
+  <field code="call_number" label="Call number" scope="collection" kind="text" starter="true"/>
+  <field code="depth" label="Level number" scope="component" kind="integer" starter="true" required="true"/>
+  <field code="level" label="Level type" scope="component" kind="level" starter="true" required="true"/>
+  <field code="series_no" label="Series Number" scope="component" kind="series" starter="true"/>
+  <field code="title" label="Title" scope="component" kind="title" starter="true" required="true"/>
+  <field code="date_expr" label="Date expression" scope="component" kind="text" starter="true"/>
+  <field code="year_begin" label="Year begin" scope="component" kind="integer" starter="true"/>
+  <field code="month_begin" label="Month begin" scope="component" kind="integer" starter="true"/>
+  <field code="day_begin" label="Day begin" scope="component" kind="integer" starter="true"/>
+  <field code="year_end" label="Year end" scope="component" kind="integer" starter="true"/>
+  <field code="month_end" label="Month end" scope="component" kind="integer" starter="true"/>
+  <field code="day_end" label="Day end" scope="component" kind="integer" starter="true"/>
+  <field code="top_ind" label="Box (numbers only)" scope="component" kind="container" starter="true"/>
+  <field code="child_ind" label="Folder (numbers only)" scope="component" kind="container" starter="true"/>
+  <field code="extent_no" label="Extent number" scope="component" kind="number" starter="true"/>
+  <field code="extent_unit" label="Extent unit" scope="component" kind="extent-unit" starter="true"/>
+  <field code="scopecontent" label="Scope and content" scope="component" kind="text" starter="true" note="scopecontent"/>
+  <field code="accessrestrict" label="Access restrictions" scope="component" kind="text" starter="true" note="accessrestrict"/>
+  <field code="userestrict" label="Use restrictions" scope="component" kind="text" starter="true" note="userestrict"/>
+  <field code="arrangement" label="Arrangement" scope="component" kind="text" starter="true" note="arrangement"/>
+  <field code="bioghist" label="Biographical / historical note" scope="component" kind="text" note="bioghist"/>
+  <field code="phystech" label="Physical / technical requirements" scope="component" kind="text" note="phystech"/>
+  <field code="physloc" label="Location note" scope="component" kind="text" note="physloc"/>
+  <field code="acqinfo" label="Acquisition information" scope="component" kind="text" note="acqinfo"/>
+  <field code="custodhist" label="Custodial history" scope="component" kind="text" note="custodhist"/>
+  <field code="prefercite" label="Preferred citation" scope="component" kind="text" note="prefercite"/>
+  <field code="processinfo" label="Processing information" scope="component" kind="text" note="processinfo"/>
+  <field code="appraisal" label="Appraisal" scope="component" kind="text" note="appraisal"/>
+  <field code="accruals" label="Accruals" scope="component" kind="text" note="accruals"/>
+  <field code="originalsloc" label="Location of originals" scope="component" kind="text" note="originalsloc"/>
+  <field code="altformavail" label="Alternative form available" scope="component" kind="text" note="altformavail"/>
+  <field code="relatedmaterial" label="Related material" scope="component" kind="text" note="relatedmaterial"/>
+  <field code="separatedmaterial" label="Separated material" scope="component" kind="text" note="separatedmaterial"/>
+  <field code="otherfindaid" label="Other finding aid" scope="component" kind="text" note="otherfindaid"/>
+  <field code="physdesc" label="Physical description" scope="component" kind="physical-description"/>
+  <field code="top_type" label="Top container type" scope="component" kind="container-type"/>
+  <field code="child_type" label="Child container type" scope="component" kind="container-type"/>
+  <field code="language" label="Language" scope="component" kind="language"/>
+  <field code="col_year_begin" label="Collection year begin" scope="collection" kind="integer"/>
+  <field code="col_month_begin" label="Collection month begin" scope="collection" kind="integer"/>
+  <field code="col_day_begin" label="Collection day begin" scope="collection" kind="integer"/>
+  <field code="col_year_end" label="Collection year end" scope="collection" kind="integer"/>
+  <field code="col_month_end" label="Collection month end" scope="collection" kind="integer"/>
+  <field code="col_day_end" label="Collection day end" scope="collection" kind="integer"/>
+  <field code="col_date_expr" label="Collection date expression" scope="collection" kind="text"/>
+  <field code="col_extent_no" label="Collection extent number" scope="collection" kind="number"/>
+  <field code="col_extent_unit" label="Collection extent unit" scope="collection" kind="extent-unit"/>
+  <field code="col_language" label="Collection language" scope="collection" kind="language"/>
+  <field code="fa_language" label="Finding aid language" scope="collection" kind="language"/>
+  <field code="fa_script" label="Finding aid script" scope="collection" kind="script"/>
+  <field code="col_abstract" label="Collection abstract" scope="collection" kind="text" note="abstract"/>
+  <field code="col_scopecontent" label="Collection scope and content" scope="collection" kind="text" note="scopecontent"/>
+  <field code="col_accessrestrict" label="Collection access restrictions" scope="collection" kind="text" note="accessrestrict"/>
+  <field code="col_userestrict" label="Collection use restrictions" scope="collection" kind="text" note="userestrict"/>
+  <field code="col_arrangement" label="Collection arrangement" scope="collection" kind="text" note="arrangement"/>
+  <field code="col_bioghist" label="Collection biographical / historical note" scope="collection" kind="text" note="bioghist"/>
+  <field code="col_phystech" label="Collection physical / technical requirements" scope="collection" kind="text" note="phystech"/>
+  <field code="col_physloc" label="Collection location note" scope="collection" kind="text" note="physloc"/>
+  <field code="col_acqinfo" label="Collection acquisition information" scope="collection" kind="text" note="acqinfo"/>
+  <field code="col_custodhist" label="Collection custodial history" scope="collection" kind="text" note="custodhist"/>
+  <field code="col_prefercite" label="Collection preferred citation" scope="collection" kind="text" note="prefercite"/>
+  <field code="col_processinfo" label="Collection processing information" scope="collection" kind="text" note="processinfo"/>
+  <field code="col_appraisal" label="Collection appraisal" scope="collection" kind="text" note="appraisal"/>
+  <field code="col_accruals" label="Collection accruals" scope="collection" kind="text" note="accruals"/>
+  <field code="col_originalsloc" label="Collection location of originals" scope="collection" kind="text" note="originalsloc"/>
+  <field code="col_altformavail" label="Collection alternative form available" scope="collection" kind="text" note="altformavail"/>
+  <field code="col_relatedmaterial" label="Collection related material" scope="collection" kind="text" note="relatedmaterial"/>
+  <field code="col_separatedmaterial" label="Collection separated material" scope="collection" kind="text" note="separatedmaterial"/>
+  <field code="col_otherfindaid" label="Collection other finding aid" scope="collection" kind="text" note="otherfindaid"/>
+  <field code="top_barcode" label="Top container barcode" scope="export" kind="text"/>
+  <field code="top_location" label="Top container location" scope="export" kind="text"/>
+  <field code="child_barcode" label="Child container barcode" scope="export" kind="text"/>
+  <field code="child_location" label="Child container location" scope="export" kind="text"/>
+  <field code="repository" label="Repository" scope="export" kind="text" once="true"/>
+  <field code="ead_id" label="Finding aid identifier" scope="export" kind="text" once="true"/>
+  <field code="fa_title" label="Finding aid title" scope="export" kind="text"/>
+  <field code="fa_author" label="Finding aid author" scope="export" kind="text"/>
+  <field code="fa_language_script" label="Finding aid language and script" scope="export" kind="text"/>
+  <field code="fa_status" label="Finding aid status" scope="export" kind="text"/>
+  <field code="source_uri" label="Source record link" scope="export" kind="text"/>
+  <field code="source_component_id" label="Source component identifier" scope="export" kind="text"/>
+  <field code="other_dates" label="Other dates" scope="export" kind="text"/>
+  <field code="other_extents" label="Other extents" scope="export" kind="text"/>
+  <field code="materials_languages" label="Materials languages" scope="export" kind="text"/>
+  <field code="container_details" label="Container details" scope="export" kind="source-list"/>
+  <field code="creators" label="Creators" scope="export" kind="source-list"/>
+  <field code="access_points" label="Access points" scope="export" kind="source-list"/>
+  <field code="digital_objects" label="Digital objects" scope="export" kind="text"/>
+  <field code="other_notes" label="Other notes" scope="export" kind="text"/>
+  <field code="other_links" label="Other links" scope="export" kind="text"/>
+  <field code="source_unitid" label="Source component unit identifier" scope="export" kind="text"/>
+  <field code="collection_details" label="Other collection details" scope="export" kind="text"/>
+  <field code="repo_code" label="Repository code" scope="export" kind="text" once="true"/>
+  <field code="repo_country" label="Repository country" scope="export" kind="text" once="true"/>
+  <field code="bib_id" label="Bibliographic identifier" scope="export" kind="text" once="true"/>
+  <field code="fa_url" label="Finding aid URL" scope="export" kind="text" once="true"/>
+  <field code="col_container_summary" label="Collection container summary" scope="export" kind="text" once="true"/>
+</fields>
