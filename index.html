@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Archival Workbench</title>
+    <style>
+      /*WORKBENCH_STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">Archival Workbench</div>
+      <button id="templates" class="quiet">Spreadsheet templates</button>
+    </header>
+    <main>
+      <section aria-labelledby="source-heading" class="intake">
+        <div>
+          <h1 id="source-heading">Open archival description</h1>
+          <p id="source-info">
+            Choose a container list or an EAD finding aid to begin.
+          </p>
+        </div>
+        <button id="choose" class="primary">Open file…</button>
+      </section>
+      <div id="template-panel" hidden>
+        <h2>Spreadsheet templates</h2>
+        <div class="actions" id="template-actions"></div>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <p id="error" role="alert" hidden></p>
+      <div id="workspace" hidden>
+        <div class="layout">
+          <section class="controls">
+            <h2>Work with this file</h2>
+            <label id="route-wrap"
+              >Spreadsheet route<select id="route">
+                <option value="yale-custom">Yale Custom 2.0</option>
+                <option value="aspace-native">ArchivesSpace native</option>
+              </select></label
+            >
+            <div id="operations" class="actions"></div>
+            <section id="options" hidden></section>
+          </section>
+          <section class="results">
+            <div class="section-head">
+              <h2>Results</h2>
+              <button id="save-all" class="quiet" disabled>
+                Save all results…
+              </button>
+            </div>
+            <p id="empty">Files and findings from each action appear here.</p>
+            <div id="runs"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog id="preview">
+      <div class="section-head">
+        <h2 id="preview-title"></h2>
+        <button id="close">Close</button>
+      </div>
+      <div id="viewer"></div>
+      <div id="pages" class="actions"></div>
+    </dialog>
+    <script>
+      /*WORKBENCH_SCRIPT*/
+    </script>
+  </body>
+</html>
