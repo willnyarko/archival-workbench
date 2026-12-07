@@ -1,0 +1,40 @@
+# Sheet dimensions in inches. For Avery 5161 and 5164, the 3/16-inch gutter
+# centers two 4-inch columns on US Letter stock. See vault/label-stock.
+
+[page]
+width_in = 8.5
+height_in = 11.0
+
+# The sheet every folder label is printed on.
+[folder_stock]
+sheet = "avery-5161"
+
+# Folder labels on Avery 5161.
+[avery-5161]
+cols = 2
+rows = 10
+label_width_in = 4.0
+label_height_in = 1.0
+gutter_in = 0.1875
+margin_top_in = 0.5
+margin_side_in = 0.15625
+
+# Half Hollinger and tall flat boxes: half_holl_*.docm
+[avery-5163]
+cols = 2
+rows = 5
+label_width_in = 4.0
+label_height_in = 2.0
+gutter_in = 0.13
+margin_top_in = 0.5
+margin_side_in = 0.13
+
+# Full Hollinger and Paige boxes on Avery 5164.
+[avery-5164]
+cols = 2
+rows = 3
+label_width_in = 4.0
+label_height_in = 3.3333333333333335
+gutter_in = 0.1875
+margin_top_in = 0.5
+margin_side_in = 0.15625

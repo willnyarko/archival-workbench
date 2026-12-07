@@ -1,0 +1,4 @@
+# Preview-only settings. Printed type sizes are shared with the CLI.
+[proof]
+label_padding_in = 0.06
+cut_guide = "1px dashed #ccc"

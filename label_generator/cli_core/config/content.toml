@@ -1,0 +1,268 @@
+# This file's purpose is to contain what is displayed in the UI.
+#
+# For code, we ask for a dotted key, for example
+# say("notices.empty-file.text", path=...), and fill the {placeholders}.
+# We try not to let code hold a sentence of its own.
+#
+# Also, try to keep the voice as plain as possible so everyone can understand.
+# When you do, show (1) what happened, and then (2) what to do about it.
+#
+# Additionally, when you use a literal brace in a string, make sure it is
+# doubled ({{ or }}).
+#
+# Where things are. The file is organized by the moment a message appears, and each
+# block opens with a banner like the ones below. New wording goes in the block for the
+# moment the user first sees it.
+#
+# What every route says
+#   [notice]        How a notice reads when it is printed     notices.py
+#   [notices.*]     One table per notice: its number, whether
+#                   it is an error or a note, what happened
+#                   and what to do                            notices.py
+#   [ead_reason]    Why an EAD file could not be read         readers/ead.py, readers/detect.py
+#   [labels]        These are texts that stand-in or words which are printed on labels
+#                                                             lrr/derive.py, models/ycar.py,
+#                                                             projections/label_content.py
+#
+# The command line (main.py)
+#   [cli.start]     Starting the program: the welcome and the file menu
+#   [cli.ask]       Questions asked of the user: typed answers and numbered menus
+#   [cli.after]     After the run: the summary, the notes and "Done."
+
+# ==============================================================================
+# What every route says
+# ==============================================================================
+
+# --- How a notice reads when printed --------------------------------------------
+
+[notice]
+error = "Error"
+note = "Note"
+heading = "{kind} {number} — {title}"
+
+[notices.not-a-file]
+number = 101
+kind = "error"
+title = "File not found"
+text = "No file was found at {path}. Choose the file again."
+fix = ""
+[notices.not-a-file.folder]
+text = "You selected a folder. Choose the EAD XML or bulk import CSV file inside it."
+
+[notices.wrong-file-type]
+number = 102
+kind = "error"
+title = "Unsupported file type"
+text = "Choose an ArchivesSpace EAD export (.xml) or a bulk import spreadsheet saved as CSV (.csv)."
+fix = ""
+[notices.wrong-file-type.excel]
+fix = "In Excel, save the bulk import sheet as CSV, then choose that file."
+
+[notices.cannot-open]
+number = 103
+kind = "error"
+title = "File could not be opened"
+text = "The generator could not open {path}."
+fix = "{reason}"
+
+[notices.empty-file]
+number = 104
+kind = "error"
+title = "Empty file"
+text = "{path} is empty. Choose a copy that contains data, or export the file again."
+fix = ""
+
+[notices.unreadable-ead]
+number = 201
+kind = "error"
+title = "XML could not be read as EAD"
+text = "The generator could not read {name} as EAD. {reason}"
+fix = "Choose an EAD2002 or EAD3 finding-aid export from ArchivesSpace."
+[notices.unreadable-ead.export_again]
+fix = "Export the finding aid again from ArchivesSpace as EAD2002 or EAD3."
+
+[notices.not-bulk-import]
+number = 202
+kind = "error"
+title = "No recognized label columns"
+text = "The generator couldn't find a column it needs for labeling in {name}."
+fix = "Use a field code or column name from either supported spreadsheet. One header row is enough."
+
+[notices.replaced-characters]
+number = 203
+kind = "note"
+title = "Characters replaced while reading the EAD"
+text = "To read this export, the generator replaced {count} {character_word} with ? in a temporary copy. The {location}."
+fix = """If the label text reads as expected, this note needs no action. If an unexpected ? appears on a label, you can edit that Word label before printing. To correct future runs, check the corresponding text in ArchivesSpace, correct it as needed, and export again.
+
+Character codes: {characters}."""
+
+[notices.nothing-to-label]
+number = 301
+kind = "error"
+title = "Nothing to label"
+text = "The generator found no components to label in {name}."
+fix = "Check that the finding aid export includes the components you want to label."
+[notices.nothing-to-label.csv]
+fix = "Choose a CSV with component rows, or add the rows you want to label and save the file again."
+[notices.nothing-to-label.no_box]
+text = "The selected material has no source-supplied box number for a box label."
+fix = "Change the label type or selection, or choose a file that supplies box numbers."
+[notices.nothing-to-label.selection]
+text = "The selection contains no material for the requested labels."
+fix = "Change the selection or choose a different file."
+
+[notices.missing-box]
+number = 302
+kind = "note"
+title = "Placeholder box number"
+text = "The generator used {sentinel} as a placeholder on at least one label. Before printing, search the generated Word labels for {sentinel}."
+fix = """If no physical box is expected, skip any labels you don’t need. You can remove the placeholder from any label you plan to use.
+
+If you know the correct box number, you can enter it directly on the Word labels for this print run. To keep the correction in future runs, update the box number in ArchivesSpace or the bulk import spreadsheet and generate the labels again."""
+
+[notices.missing-identity]
+number = 303
+kind = "note"
+title = "Collection name and call number unavailable"
+text = "The labels show “Collection unavailable” for the collection name and “Call number unavailable” for the call number."
+fix = "If you know these values, use Find and Replace in each Word label file you plan to print. To include them in both the Word labels and the CSV rows, run the generator again and enter them when prompted."
+[notices.missing-identity.collection]
+title = "Collection name unavailable"
+text = "The labels show “Collection unavailable” where the collection name would appear."
+fix = "If you know the collection name, use Find and Replace in each Word label file you plan to print. To include it in both the Word labels and the CSV rows, run the generator again and enter it when prompted."
+[notices.missing-identity.call_number]
+title = "Call number unavailable"
+text = "The labels show “Call number unavailable” where the call number would appear."
+fix = "If you know the call number, use Find and Replace in each Word label file you plan to print. To include it in both the Word labels and the CSV rows, run the generator again and enter it when prompted."
+
+[notices.no-repository]
+number = 304
+kind = "note"
+title = "Repository name unavailable"
+text = "The box labels show “Repository unavailable” where the repository name would appear."
+fix = "If you know the repository name, use Find and Replace in each Word box-label file you plan to print. To include the name in both the box labels and the box CSV, run the generator again and select the repository when prompted."
+
+[replacement]
+singular = "character"
+plural = "characters"
+one_line = "{subject} on line {lines} of the export"
+multiple_lines = "{subject} on lines {lines} of the export"
+one_subject = "character occurs"
+many_subject = "characters occur"
+
+[ead_reason]
+not_ead = "The document root on line {line} is not EAD."
+malformed = "The XML is malformed ({detail})."
+namespace = "The root element on line {line} does not identify itself as EAD2002 or EAD3."
+no_archdesc = "The collection description (archdesc) is missing."
+
+[labels]
+collection_unavailable = "Collection unavailable"
+call_number_unavailable = "Call number unavailable"
+repository_unavailable = "Repository unavailable"
+component_title_unavailable = "Title unavailable"
+date_unavailable = "Date unavailable"
+box_heading = "Box {box}"
+box_and_folder = "Box {box}  Folder {folder}"
+folder_range = "Folders {first}–{last}"
+folder_single = "Folder {first}"
+series = "Series {number}"
+folder_part = "{title} [{number} of {total}]"
+folder_count_one = "{count} folder"
+folder_count_many = "{count} folders"
+
+# ================================================================================
+# The command line
+# ================================================================================
+
+# --- Starting the program -----------------------------------------------------
+# Starting with no arguments, for when using the program requires double-clicking it or something equivalent to that for running the program.
+
+[cli.start]
+welcome = "Label Generator makes box and folder labels from an ArchivesSpace EAD export or a bulk import spreadsheet."
+usage = "Open Label Generator to choose a file, drop an XML or CSV file onto it, or use run --help for command options."
+files_menu = "Which file are the labels for?"
+files_where = "{place}\n     {name}"
+files_here = "in this folder"
+files_downloads = "in Downloads"
+files_sheet = "Bulk import spreadsheet"
+files_ead = "EAD export"
+files_other = "Choose another file"
+files_none = "No EAD or bulk import CSV was found here or in Downloads from the last {days} days."
+ask_file = "Drag your file into this window, or type its path."
+
+[cli.ask]
+number = "Choose {range}"
+enter = "Enter for {choice}"
+back = "b to go back"
+quit = "q to quit"
+default_mark = " (default)"
+choose_invalid = "Choose a number from 1 to {count}."
+identity_collection = "Enter the collection name, or press Enter to leave it out."
+identity_call_number = "Enter the call number, or press Enter to leave it out."
+repository_menu = "Which repository holds this collection?"
+repository_skip = "Leave the repository out"
+scope_menu = "What are the labels for?"
+scope_all = "The whole collection"
+scope_boxes = "Chosen boxes"
+scope_aggregates = "Chosen top-level aggregates (such as series)"
+boxes_list = "Boxes in this collection, in shelf order"
+boxes_ask = "Enter box numbers or a range, such as 3, 7-9"
+boxes_invalid = "Choose box numbers from the list, such as 3, 7-9."
+aggregates_list = "Groups directly below the collection, in source order"
+aggregates_outside = "Folders outside any aggregate"
+aggregates_ask = "Enter choice numbers or a range, such as 2 or 3, 5-7"
+aggregates_invalid = "Choose numbers from 1 to {count}, such as 2 or 3, 5-7."
+labels_menu = "Which labels do you want to make?"
+labels_both = "Folder and box labels"
+labels_folders = "Folder labels only"
+labels_boxes = "Box labels only"
+box_folders_menu = "Include folder numbers or counts on box labels?"
+box_folders_shown = "Include folder information"
+box_folders_left_off = "Leave folder information off"
+numbering_menu = "How should the generator number folders?"
+numbering_per_box = "Start again at 1 in each box"
+numbering_through = "One count through the whole collection"
+first_folder = "Enter the first folder number"
+first_folder_invalid = "Enter a whole number greater than zero."
+layout_menu = "Which folder labels do you want?"
+layout_regular = "Left and right labels, 10 folders per sheet"
+layout_left = "Left labels only, 20 folders per sheet"
+box_kind_menu = "How should box label stock be chosen?"
+box_kind_auto = "Match each box’s container type"
+box_kind_full = "Full Hollinger or Paige"
+box_kind_half = "Half Hollinger"
+box_kind_flat = "Tall flat box"
+summary_heading = "{title} ({call_number})"
+summary_file = "File          {name}"
+summary_labels = "Labels        {labels}"
+summary_scope = "Scope         {scope}"
+summary_numbering = "Numbering     {numbering}"
+summary_layout = "Folder labels {layout}"
+summary_box_folders = "Box text      {folders}"
+summary_box_kind = "Box labels    {kind}"
+summary_make = "Make these labels"
+summary_edit_labels = "Change which labels to make and what they show"
+summary_edit_scope = "Change scope or other settings"
+scope_boxes_named = "Boxes {typed}"
+numbering_through_from = "One count through the collection, starting at {first}"
+numbering_stated = "As numbered in the file"
+input_hint = "Enter your answer"
+
+[cli.after]
+collection_line = "Collection: {title} ({call_number})"
+counts_both = "Folders: {folders}  Boxes: {boxes}"
+counts_folders = "Folders: {folders}"
+counts_boxes = "Boxes: {boxes}"
+outputs_line = "Your labels are in {folder}:"
+done = "Done."
+quit = "Session ended."
+error = "Error: {error}"
+next = "What would you like to do next?"
+finish = "Finish"
+quit_choice = "Quit"
+edit = "Change settings for this file"
+recover_settings = "Change settings"
+choose = "Choose a file"
+another = "Choose another file"
