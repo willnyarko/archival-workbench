@@ -53,11 +53,6 @@ code = "VAL-PRE-003"
 message = "Can't open {path}: {reason}."
 fix = "Check the file's permissions, and close it if it's open in Excel or another program."
 
-[validation.too_large]
-code = "VAL-PRE-004"
-message = "That file is over the {limit_mb} MB upload limit."
-fix = "Upload a smaller file, or raise MAX_UPLOAD_BYTES for this deployment."
-
 [validation.empty_file]
 code = "VAL-PRE-005"
 message = "{path} is empty."
