@@ -23,7 +23,7 @@
        so what it reports is what a flattened spreadsheet would actually contain. -->
   <xsl:template match="/transform-input">
     <xsl:if test="normalize-space($input-uri) = ''">
-      <xsl:message terminate="yes">No input file. Right-click a CSV or EAD file in the Project panel and run Validate spreadsheet.</xsl:message>
+      <xsl:message terminate="yes">No input file. Right-click a CSV or EAD file in the Project panel and run Check against importer rules.</xsl:message>
     </xsl:if>
     <xsl:choose>
       <xsl:when test="m:is-ead-kind(m:detect-source-kind($input-uri, 'native-importer-csv'))">

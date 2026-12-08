@@ -9,26 +9,31 @@ I built Archival Workbench for the archives assistants and archivists who prepar
 - **Mac:** open **Archival Workbench.app**.
 - **Windows:** extract the whole ZIP to a folder you can write to, then open **Archival Workbench.exe**, keeping it beside its resources folder. The Windows version requires the Microsoft Edge WebView2 runtime and the .NET Framework.
 
-The Java and Python runtimes, the XML processors and the label rules are all packaged inside. The local builds are unsigned.
+The Java and Python runtimes, the XML processors and the label rules are all packaged inside. The builds are unsigned, so the first launch shows a warning. On a Mac, try to open the application once, then choose **Open Anyway** in System Settings > Privacy & Security. On Windows, choose **More info**, then **Run anyway**.
 
 ### What you can open
 
-Any spreadsheet or EAD can be checked, turned into a review PDF or draft MARCXML, and used to make labels. Beyond that:
+Any Yale Custom 2.0 or ArchivesSpace native spreadsheet, or any EAD, can be checked, turned into a PDF or draft MARCXML, and used to make labels. Beyond that:
 
 | Source | Also available |
 | --- | --- |
 | Yale Custom 2.0 CSV | A hierarchy preview, and **Prepare for ArchivesSpace**, which generates import EAD2002, checks it against the schema and Schematron, previews its actual hierarchy, and adds the review PDF, findings, original CSV and import instructions. |
 | ArchivesSpace native CSV or XLSX | Preparation keeps your original importer file, ready for **Load via Spreadsheet** on an existing Resource. Workbooks may keep their introductory rows on the Data sheet. |
-| EAD2002 or EAD3 | Choose the spreadsheet route first, then make that route's CSV. The Yale route adds a finding aid tree, and flattening keeps the original XML with the results. If the export lacks a Resource URI, you can enter one for the native route. |
-| EAD2002 or MARCXML | A formal check against the EAD2002 schema and Schematron, or the MARC21 schema. The findings and a report of the rules that applied can be saved. |
+| EAD2002 or EAD3 | Choose the spreadsheet format first, then make a CSV in that format. Yale Custom 2.0 also offers a finding aid tree, and making a spreadsheet from an EAD keeps the original XML with the results. If the export lacks a Resource URI, you can enter one for an ArchivesSpace native spreadsheet. For EAD2002, **Validate against schema** tests it against the EAD2002 schema and Schematron. |
+| MARCXML | **Validate against schema** tests it against the MARC21 schema. The findings and a report of the rules that applied can be saved. |
+| Label Generator spreadsheet | Labels only: an older or reduced spreadsheet that only the label engine reads. |
 
 ### Working from results
 
-**Use as source** turns a generated EAD, spreadsheet or MARCXML record into the source for the next action; earlier results remain available. Both MARC routes need the collection title and call number in an EAD. When the EAD prepared for ArchivesSpace is used as the source for a MARCXML output, the placeholder values that were supplied by the prep, such as the collection date, extent and language, are left out. However, the values you entered remain: this includes a deliberate zero extent or the language code `und`.
+**Use as source** turns a generated EAD, spreadsheet or MARCXML record into the source for the next action; earlier results remain available. In either workflow, MARCXML made from an EAD needs the collection title and call number. When the EAD prepared for ArchivesSpace is used as the source for a MARCXML output, the placeholder values that were supplied by the prep, such as the collection date, extent and language, are left out. However, the values you entered remain: this includes a deliberate zero extent or the language code `und`.
 
 ### Spreadsheet templates
 
-**Spreadsheet templates** has the current Yale starter sheet and column catalog, and the native CSV and XLSX. If a Yale Custom CSV is missing its collection title or call number, choose **Complete collection identity**, then **Create corrected sheet**. Save the copy and choose **Use as source** on it to generate the import EAD. For any other change to the cells, edit the saved sheet in your spreadsheet program and open it again.
+**Spreadsheet templates** has the current Yale starter sheet and column catalog, and the native CSV and XLSX.
+
+### Completing collection identity
+
+If a Yale Custom CSV is missing its collection title or call number, choose **Complete collection identity**, then **Create corrected sheet**. Save the copy, choose **Use as source** on it, then **Generate EAD for ArchivesSpace import**. For any other change to the cells, edit the saved sheet in your spreadsheet program and open it again.
 
 ### Labels
 

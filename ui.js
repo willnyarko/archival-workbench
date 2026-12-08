@@ -16,15 +16,15 @@ let source,
 const runs = [];
 const api = () => window.pywebview.api;
 const title = {
-  validate: "Check description",
+  validate: "Check against Yale and ArchivesSpace rules",
   prepare: "Prepare for ArchivesSpace",
-  ead: "Generate import EAD",
+  ead: "Generate EAD for ArchivesSpace import",
   identity: "Complete collection identity",
   tree: "Preview finding aid tree",
   flatten: "Generate spreadsheet from EAD",
-  pdf: "Generate review PDF",
+  pdf: "Generate PDF",
   marc: "Generate MARCXML",
-  formal: "Check schema and rules",
+  formal: "Validate against schema",
   labels: "Make container labels",
 };
 const routes = {

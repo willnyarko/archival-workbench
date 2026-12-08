@@ -160,7 +160,7 @@ def classify(path):
     # Label Generator also accepts certain older and reduced spreadsheets.
     if detect_input_kind(path) in {"yale-csv", "native-csv"}:
         return "labels"
-    raise ValueError("The CSV headers do not identify a supported container list.")
+    raise ValueError("The CSV headers do not match a supported spreadsheet.")
 
 
 def review_links(folder, source):
@@ -285,7 +285,7 @@ class Workbench:
             encoding = "utf-8-sig" if stream.read(3) == b"\xef\xbb\xbf" else "utf-8"
         with out.open("w", encoding=encoding, newline="") as stream:
             csv.writer(stream).writerows(rows)
-        return Result(folder, [out], ["Save the corrected sheet. Choose Use as source on the CSV, then Generate import EAD."])
+        return Result(folder, [out], ["Save the corrected sheet. Choose Use as source on the CSV, then Generate EAD for ArchivesSpace import."])
 
     def transform(self, route, action, folder, description, target_uri="", *, output_stem=None):
         source = description.input
@@ -359,7 +359,7 @@ class Workbench:
         versions = root.xpath("processing-instruction('workbench-import')")
         problem = None
         if versions and [v.text for v in versions] != ["1"]:
-            problem = "Open the source sheet and generate a new import EAD with this version of Workbench."
+            problem = "Open the source sheet and choose Generate EAD for ArchivesSpace import with this version of Archival Workbench."
         elif versions:
             remove_import_defaults(root)
 
@@ -383,7 +383,7 @@ class Workbench:
             instructions = ["Open the original Yale Custom sheet."]
             if missing:
                 instructions.append("Choose Complete collection identity, save the corrected sheet, and choose Use as source on the CSV.")
-            instructions.append("Choose Generate import EAD. Save the new EAD and reopen it to generate MARCXML.")
+            instructions.append("Choose Generate EAD for ArchivesSpace import. Save the new EAD and reopen it to generate MARCXML.")
             problem = " ".join([problem or "This older import EAD contains generated values.", *instructions])
         if problem:
             finding = folder / "Validation findings.txt"
@@ -494,13 +494,13 @@ class Workbench:
             raise ValueError("Open a source file first.")
         if action not in {"labels", "formal"}:
             if route not in (YALE, NATIVE) or source.kind not in (route, "ead"):
-                raise ValueError("Choose the route that matches the source spreadsheet.")
+                raise ValueError("Choose the spreadsheet format that matches the source.")
             if action == "flatten" and source.kind != "ead":
                 raise ValueError("Open an EAD export to create a spreadsheet.")
             if action in {"ead", "tree"} and route != YALE:
                 raise ValueError("This action uses the Yale Custom route.")
             if action in {"ead", "prepare"} and source.kind == "ead":
-                raise ValueError("Select a container list for import preparation.")
+                raise ValueError("Select a spreadsheet for import preparation.")
         folder = Path(tempfile.mkdtemp(dir=self.workspace))
         try:
             if action == "identity":
@@ -580,8 +580,9 @@ class Workbench:
                 )
             else:
                 guidance = (
-                    "Review the tree of the prepared EAD and the finding-aid PDF. In ArchivesSpace TEST, "
-                    "choose Import Data and EAD and select the aspace-ready XML in the ead folder. "
+                    "Review the tree of the prepared EAD and the PDF. In ArchivesSpace TEST, choose Repository Settings > "
+                    "Background Jobs > Create Jobs > Import Data, set Import Type to EAD, and select the "
+                    "-aspace-ready.xml file in the ead folder. "
                     "The import creates a Resource. Review it before any production import or merge."
                 )
             handoff = folder / "ArchivesSpace handoff.txt"
