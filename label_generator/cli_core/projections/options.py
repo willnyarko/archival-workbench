@@ -15,7 +15,7 @@ class RenderOptions:
     """Left and right folder labels or left only, which kind of box the box labels are for, and whether they show folders."""
     folder_layout: FolderLayout = "regular"
     box_kind: BoxKindChoice = "auto"
-    box_folders: bool = True  # box labels show the folders a box holds, as a range or a count
+    box_folders: bool = False
 
 
 DEFAULT_RENDER_OPTIONS = RenderOptions()

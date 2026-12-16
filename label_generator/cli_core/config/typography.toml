@@ -11,7 +11,7 @@ size = 10
 
 [box.full]             # box_template_*
 font = "Arial"
-size = 8
+size = 10
 
 [box.half-hollinger]   # vertical_half_holl_*
 font = "Arial"

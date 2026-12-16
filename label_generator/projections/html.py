@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ..cli_core.projections.label_content import BOX_LINE_PT, full_box_lines
 from ..lrr.box_format import STOCKS, group_boxes_by_format
 from ..cli_core.models.lrr import BoxLRR, FolderLRR, LrrBundle
 from ..content import say
@@ -160,6 +161,7 @@ def _render_box_pages(
                     right,
                     spec,
                     vertical=vertical,
+                    full_size=kind == "default",
                     box_folder_text=box_folder_text,
                 )
             )
@@ -191,6 +193,7 @@ def _box_row_html(
     spec: dict,
     *,
     vertical: bool,
+    full_size: bool,
     box_folder_text: BoxFolderText,
 ) -> str:
     """One row of box labels, either side of which may be empty."""
@@ -202,6 +205,7 @@ def _box_row_html(
             left,
             vertical=vertical,
             style=cell_style,
+            full_size=full_size,
             box_folder_text=box_folder_text,
         )
         if left
@@ -212,6 +216,7 @@ def _box_row_html(
             right,
             vertical=vertical,
             style=cell_style,
+            full_size=full_size,
             box_folder_text=box_folder_text,
         )
         if right
@@ -259,8 +264,17 @@ def _box_label_html(
     *,
     vertical: bool,
     style: str,
+    full_size: bool,
     box_folder_text: BoxFolderText,
 ) -> str:
+    if full_size:
+        lines = full_box_lines(row, box_range_text(row, display=box_folder_text))
+        fields = "".join(
+            f'<div class="{key}" style="padding-top:{gap:g}pt">{_esc(text)}</div>'
+            for key, text, gap in lines
+        )
+        return (f'<div class="label box-label full-size" style="{style};'
+                f'line-height:{BOX_LINE_PT}pt">{fields}</div>')
     vclass = " vertical-text" if vertical else ""
     return f"""<div class="label box-label{vclass}" style="{style}">
       <div class="repository">{_esc(row.repository)}</div>
@@ -353,6 +367,11 @@ def _html_document(spec: dict, title: str, body: str, *, vertical: bool) -> str:
     display: flex;
     flex-direction: column;
     justify-content: center;
+  }}
+  .box-label.full-size {{
+    display: block;
+    padding: 0 8pt;
+    overflow-wrap: anywhere;
   }}
   .gutter {{ flex-shrink: 0; }}{vert_css}
 </style>

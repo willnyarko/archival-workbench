@@ -33,7 +33,7 @@ def write_word_outputs(
 
 def render_box_docx(
     boxes: list[BoxLRR], *, sheet: str = STOCKS["full"].sheet, vertical: bool = False,
-    box_folder_text: BoxFolderText = "show",
+    box_folder_text: BoxFolderText = "omit",
 ) -> Document:
     """Render a single sheet using the existing desktop sheet and orientation arguments."""
     rows = boxes if box_folder_text == "show" else without_folder_details(boxes)

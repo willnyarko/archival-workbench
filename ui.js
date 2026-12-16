@@ -234,7 +234,7 @@ async function labelControls(panel) {
       ["show", "Include"],
       ["omit", "Omit"],
     ],
-    "show",
+    "omit",
   );
   field(options, "Collection title override", "collection");
   field(options, "Call number override", "call_number");
@@ -270,8 +270,9 @@ async function labelControls(panel) {
   let info;
   function sync() {
     choices.parentElement.hidden = scope.value === "all";
+    numbering.disabled = types.value === "boxes" && boxText.value === "omit";
     first.disabled =
-      numbering.value !== "continuous" || Boolean(info?.stated_folders);
+      numbering.disabled || numbering.value !== "continuous" || Boolean(info?.stated_folders);
     layout.disabled = types.value === "boxes";
     box.disabled = boxText.disabled = types.value === "folders";
     let items = "";
@@ -296,7 +297,7 @@ async function labelControls(panel) {
     info = await api().label_info(settings());
     sync();
   };
-  [scope, types, numbering].forEach((n) => (n.onchange = sync));
+  [scope, types, numbering, boxText].forEach((n) => (n.onchange = sync));
   const bar = make("div", "");
   bar.className = "actions";
   panel.append(bar);

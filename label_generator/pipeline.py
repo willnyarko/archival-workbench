@@ -170,7 +170,7 @@ def select_labels(
     choices: str = "",
     folder_generation: Optional[FolderGeneration] = None,
     numbering_preference: Optional[NumberingPreference] = None,
-    omit_box_folders: bool = False,
+    omit_box_folders: bool = True,
 ) -> tuple[LrrBundle, str]:
     """Select from the fully numbered collection for either preview or download."""
     whole = analysis.bundle

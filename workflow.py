@@ -519,7 +519,7 @@ class Workbench:
                 render = RenderOptions(
                     folder_layout=options.get("folder_layout", "regular"),
                     box_format=options.get("box_format", "auto"),
-                    box_folder_text=options.get("box_folder_text", "show"),
+                    box_folder_text=options.get("box_folder_text", "omit"),
                 )
                 formats = options.get("formats", ["word", "csv"])
                 if not formats or set(formats) - {"word", "csv", "html", "excel"}:

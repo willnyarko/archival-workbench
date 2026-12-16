@@ -17,7 +17,7 @@ class RenderOptions:
     """The choices a user makes about how labels are laid out; every surface passes one of these."""
     folder_layout: FolderLayout = "regular"
     box_format: BoxFormatChoice = "auto"
-    box_folder_text: BoxFolderText = "show"
+    box_folder_text: BoxFolderText = "omit"
 
 
 def cli_box_kind(choice: BoxFormatChoice) -> BoxKindChoice:

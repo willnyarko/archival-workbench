@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from textwrap import wrap
+
 from label_generator.cli_core.content import say
 from label_generator.cli_core.models.lrr import BoxLRR, FolderLRR
 
@@ -28,3 +30,31 @@ def box_range_text(row: BoxLRR) -> str:
     if row.first_folder:
         return say("labels.folder_single", first=row.first_folder)
     return row.folder_count or ""
+
+
+BOX_LINE_PT = 11.5
+
+
+def full_box_lines(row: BoxLRR, folders: str) -> list[tuple[str, str, float]]:
+    """Field, text and space above it in points on a full-size label.
+
+    The template leaves three blank lines after the repository and before
+    the box, with single blanks between the other fields. Without a series,
+    the box moves up one line. The optional range never moves the box.
+    """
+    fields = [
+        ("repository", str(row.repository), 1),
+        ("collection", str(row.collection), 3),
+        ("call", str(row.call_number), 1),
+    ]
+    if row.series:
+        fields.append(("series", row.series, 1))
+    fields.append(("box", box_heading(row), 3 if row.series else 4))
+    if folders:
+        fields.append(("range", folders, 1))
+
+    # Reserve room for a range even when hidden. Reduce whitespace first
+    # for long descriptions that could wrap on a four-inch label.
+    extra = sum(max(0, len(wrap(text, 42)) - 1) for _, text, _ in fields)
+    blank = min(BOX_LINE_PT, max(0, (240 - (6 + extra) * BOX_LINE_PT) / 10))
+    return [(key, text, count * blank) for key, text, count in fields]
