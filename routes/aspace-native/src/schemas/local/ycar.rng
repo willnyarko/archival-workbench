@@ -78,7 +78,14 @@
   <define name="title">
     <element name="title">
       <optional><attribute name="kind"><text/></attribute></optional>
-      <text/>
+      <mixed>
+        <zeroOrMore>
+          <element name="inline">
+            <attribute name="type"><value>title</value></attribute>
+            <text/>
+          </element>
+        </zeroOrMore>
+      </mixed>
     </element>
   </define>
 

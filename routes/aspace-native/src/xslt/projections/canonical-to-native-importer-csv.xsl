@@ -20,6 +20,9 @@
   <xsl:variable name="m:supplied-resource-uri" as="xs:string" select="normalize-space($target-resource-uri)"/>
   <xsl:param name="ead-id" as="xs:string" select="''"/>
   <xsl:param name="publish" as="xs:string" select="'false'"/>
+  <!-- Emit the numeric note flag with the same visibility the 3.3.1 loader would give the supplied value. -->
+  <xsl:variable name="m:note-publish" as="xs:string"
+    select="if (normalize-space($publish) = ('', '1')) then normalize-space($publish) else '0'"/>
 
   <xsl:variable name="m:native-template" as="element(csv:table)"
     select="m:parse-csv-uri(resolve-uri('../../contracts/native-importer-columns.csv', static-base-uri()))"/>
@@ -31,6 +34,21 @@
   <xsl:function name="m:native-clean" as="xs:string">
     <xsl:param name="value" as="item()*"/>
     <xsl:sequence select="replace(normalize-space(string-join($value ! string(.), ' ')), '[&#9;&#10;&#13;]+', ' ')"/>
+  </xsl:function>
+
+  <xsl:function name="m:native-escape-title-text" as="xs:string">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:sequence select="replace(replace(replace($value, '&amp;', '&amp;amp;'), '&lt;', '&amp;lt;'), '&gt;', '&amp;gt;')"/>
+  </xsl:function>
+
+  <xsl:function name="m:native-csv-title" as="xs:string">
+    <xsl:param name="title" as="element()?"/>
+    <xsl:sequence select="if ($title/car:inline[@type = 'title'])
+      then m:native-clean(string-join($title/node() !
+        (if (self::car:inline[@type = 'title'])
+        then '&lt;title&gt;' || m:native-escape-title-text(string(.)) || '&lt;/title&gt;'
+        else m:native-escape-title-text(string(.))), ''))
+      else m:native-clean($title)"/>
   </xsl:function>
 
   <xsl:function name="m:native-title-case" as="xs:string">
@@ -185,7 +203,7 @@
           else if ($code = 'ead') then $ead
           else if ($code = 'res_uri') then $res-uri
           else if ($code = 'ref_id') then m:native-clean($component/car:identifier[@kind = ('component-id', 'ref_id')][1])
-          else if ($code = 'title') then m:native-clean(($component/car:title[@kind = 'primary'], $component/car:title)[1])
+          else if ($code = 'title') then m:native-csv-title(($component/car:title[@kind = 'primary'], $component/car:title)[1])
           else if ($code = 'unit_id') then m:native-clean($component/car:identifier[@kind = 'unitid'][1])
           else if ($code = 'hierarchy') then string(count($component/ancestor::car:component) + 1)
           else if ($code = 'level') then (if ($component/@otherlevel) then 'otherlevel' else string($component/@level))
@@ -220,7 +238,7 @@
           else if ($code = 'l_lang_2') then string($languages[2]/@code)
           else if ($code = 'l_langscript_2') then string($languages[2]/@script)
           else if ($code = 'n_langmaterial') then m:native-note($component, 'langmaterial')
-          else if ($code = 'p_langmaterial') then (if (m:native-note($component, 'langmaterial') != '') then $publish else '')
+          else if ($code = 'p_langmaterial') then (if (m:native-note($component, 'langmaterial') != '') then $m:note-publish else '')
           else if ($code = 'digital_object_id') then string($dao/@identifier)
           else if ($code = 'digital_object_title') then string($dao/@title)
           else if ($code = 'digital_object_publish') then (if ($dao) then $publish else '')
@@ -249,39 +267,39 @@
           else if ($code = 'type_3') then m:native-title-case(string($third/@type))
           else if ($code = 'indicator_3') then m:native-clean($third)
           else if ($code = 'n_scopecontent') then m:native-note($component, 'scopecontent')
-          else if ($code = 'p_scopecontent') then (if (m:native-note($component, 'scopecontent') != '') then $publish else '')
+          else if ($code = 'p_scopecontent') then (if (m:native-note($component, 'scopecontent') != '') then $m:note-publish else '')
           else if ($code = 'n_accessrestrict') then m:native-note($component, 'accessrestrict')
-          else if ($code = 'p_accessrestrict') then (if (m:native-note($component, 'accessrestrict') != '') then $publish else '')
+          else if ($code = 'p_accessrestrict') then (if (m:native-note($component, 'accessrestrict') != '') then $m:note-publish else '')
           else if ($code = 'n_userestrict') then m:native-note($component, 'userestrict')
-          else if ($code = 'p_userestrict') then (if (m:native-note($component, 'userestrict') != '') then $publish else '')
+          else if ($code = 'p_userestrict') then (if (m:native-note($component, 'userestrict') != '') then $m:note-publish else '')
           else if ($code = 'n_bioghist') then m:native-note($component, 'bioghist')
-          else if ($code = 'p_bioghist') then (if (m:native-note($component, 'bioghist') != '') then $publish else '')
+          else if ($code = 'p_bioghist') then (if (m:native-note($component, 'bioghist') != '') then $m:note-publish else '')
           else if ($code = 'n_arrangement') then m:native-note($component, 'arrangement')
-          else if ($code = 'p_arrangement') then (if (m:native-note($component, 'arrangement') != '') then $publish else '')
+          else if ($code = 'p_arrangement') then (if (m:native-note($component, 'arrangement') != '') then $m:note-publish else '')
           else if ($code = 'n_acqinfo') then m:native-note($component, 'acqinfo')
-          else if ($code = 'p_acqinfo') then (if (m:native-note($component, 'acqinfo') != '') then $publish else '')
+          else if ($code = 'p_acqinfo') then (if (m:native-note($component, 'acqinfo') != '') then $m:note-publish else '')
           else if ($code = 'n_prefercite') then m:native-note($component, 'prefercite')
-          else if ($code = 'p_prefercite') then (if (m:native-note($component, 'prefercite') != '') then $publish else '')
+          else if ($code = 'p_prefercite') then (if (m:native-note($component, 'prefercite') != '') then $m:note-publish else '')
           else if ($code = 'n_processinfo') then m:native-note($component, 'processinfo')
-          else if ($code = 'p_processinfo') then (if (m:native-note($component, 'processinfo') != '') then $publish else '')
+          else if ($code = 'p_processinfo') then (if (m:native-note($component, 'processinfo') != '') then $m:note-publish else '')
           else if ($code = 'n_odd') then m:native-note($component, 'odd')
-          else if ($code = 'p_odd') then (if (m:native-note($component, 'odd') != '') then $publish else '')
+          else if ($code = 'p_odd') then (if (m:native-note($component, 'odd') != '') then $m:note-publish else '')
           else if ($code = 'n_physdesc') then m:native-note($component, 'phystech')
-          else if ($code = 'p_physdesc') then (if (m:native-note($component, 'phystech') != '') then $publish else '')
+          else if ($code = 'p_physdesc') then (if (m:native-note($component, 'phystech') != '') then $m:note-publish else '')
           else if ($code = 'n_abstract') then m:native-note($component, 'abstract')
-          else if ($code = 'p_abstract') then (if (m:native-note($component, 'abstract') != '') then $publish else '')
+          else if ($code = 'p_abstract') then (if (m:native-note($component, 'abstract') != '') then $m:note-publish else '')
           else if ($code = 'n_custodhist') then m:native-note($component, 'custodhist')
-          else if ($code = 'p_custodhist') then (if (m:native-note($component, 'custodhist') != '') then $publish else '')
+          else if ($code = 'p_custodhist') then (if (m:native-note($component, 'custodhist') != '') then $m:note-publish else '')
           else if ($code = 'n_dimensions') then m:native-note($component, 'dimensions')
-          else if ($code = 'p_dimensions') then (if (m:native-note($component, 'dimensions') != '') then $publish else '')
+          else if ($code = 'p_dimensions') then (if (m:native-note($component, 'dimensions') != '') then $m:note-publish else '')
           else if ($code = 'n_physfacet') then m:native-note($component, 'physfacet')
-          else if ($code = 'p_physfacet') then (if (m:native-note($component, 'physfacet') != '') then $publish else '')
+          else if ($code = 'p_physfacet') then (if (m:native-note($component, 'physfacet') != '') then $m:note-publish else '')
           else if ($code = 'n_relatedmaterial') then m:native-note($component, 'relatedmaterial')
-          else if ($code = 'p_relatedmaterial') then (if (m:native-note($component, 'relatedmaterial') != '') then $publish else '')
+          else if ($code = 'p_relatedmaterial') then (if (m:native-note($component, 'relatedmaterial') != '') then $m:note-publish else '')
           else if ($code = 'n_separatedmaterial') then m:native-note($component, 'separatedmaterial')
-          else if ($code = 'p_separatedmaterial') then (if (m:native-note($component, 'separatedmaterial') != '') then $publish else '')
+          else if ($code = 'p_separatedmaterial') then (if (m:native-note($component, 'separatedmaterial') != '') then $m:note-publish else '')
           else if ($code = 'n_physloc') then m:native-note($component, 'physloc')
-          else if ($code = 'p_physloc') then (if (m:native-note($component, 'physloc') != '') then $publish else '')
+          else if ($code = 'p_physloc') then (if (m:native-note($component, 'physloc') != '') then $m:note-publish else '')
           else ''"/>
       </xsl:for-each>
     </xsl:variable>

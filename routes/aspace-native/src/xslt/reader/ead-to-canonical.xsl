@@ -10,6 +10,8 @@
 
   <!-- Entry points reuse source detection through this reader. -->
   <xsl:include href="../lib/source-kind.xsl"/>
+  <xsl:preserve-space elements="*:unittitle *:title"/>
+  <xsl:mode name="m:ead-component-title" on-no-match="text-only-copy"/>
 
   <xsl:function name="m:ead-first-text" as="xs:string">
     <xsl:param name="nodes" as="node()*"/>
@@ -301,6 +303,10 @@
     </car:note>
   </xsl:template>
 
+  <xsl:template match="*:title[normalize-space()]" mode="m:ead-component-title">
+    <car:inline type="title"><xsl:value-of select="."/></car:inline>
+  </xsl:template>
+
   <xsl:template match="*" mode="m:ead-component-to-canonical">
     <xsl:variable name="component" select="." as="element()"/>
     <xsl:variable name="did" select="$component/*[local-name() = 'did'][1]" as="element()?"/>
@@ -322,7 +328,14 @@
         <car:identifier kind="unitid"><xsl:value-of select="$unitid"/></car:identifier>
       </xsl:if>
       <car:title kind="primary">
-        <xsl:value-of select="if (m:ead-first-text($did/*[local-name() = 'unittitle']) != '') then m:ead-first-text($did/*[local-name() = 'unittitle']) else '[untitled component]'"/>
+        <xsl:variable name="title" select="$did/*:unittitle[normalize-space()][1]"/>
+        <xsl:choose>
+          <xsl:when test="$title/descendant::*:title[normalize-space()]">
+            <xsl:apply-templates select="$title/node()" mode="m:ead-component-title"/>
+          </xsl:when>
+          <xsl:when test="$title"><xsl:value-of select="normalize-space($title)"/></xsl:when>
+          <xsl:otherwise><xsl:text>[untitled component]</xsl:text></xsl:otherwise>
+        </xsl:choose>
       </car:title>
       <xsl:for-each select="$did/*[local-name() = ('unitdate', 'unitdatestructured')]">
         <xsl:call-template name="m:ead-date-to-canonical">
