@@ -18,6 +18,7 @@
     <xsl:param name="date" as="element()?"/><xsl:param name="prefix" as="xs:string"/>
     <xsl:variable name="ends" select="tokenize(string($date/@normal),'/')"/>
     <xsl:sequence select="map:merge((map:entry($prefix || 'date_expr',$date/car:display),
+      map:entry($prefix || 'date_type', $date/@type[. = 'bulk']),
       for $i in 1 to count($ends) return let $parts := tokenize($ends[$i],'-') return
       for $j in 1 to count($parts) return map:entry($prefix || ('year','month','day')[$j] || ('_begin','_end')[$i],$parts[$j])))"/>
   </xsl:function>

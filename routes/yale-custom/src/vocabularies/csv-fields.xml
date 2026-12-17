@@ -6,6 +6,7 @@
   <field code="level" label="Level type" scope="component" kind="level" starter="true" required="true"/>
   <field code="series_no" label="Series Number" scope="component" kind="series" starter="true"/>
   <field code="title" label="Title" scope="component" kind="title" starter="true" required="true"/>
+  <field code="date_type" label="Date type" scope="component" kind="date-type"/>
   <field code="date_expr" label="Date expression" scope="component" kind="text" starter="true"/>
   <field code="year_begin" label="Year begin" scope="component" kind="integer" starter="true"/>
   <field code="month_begin" label="Month begin" scope="component" kind="integer" starter="true"/>
@@ -46,6 +47,7 @@
   <field code="col_month_end" label="Collection month end" scope="collection" kind="integer"/>
   <field code="col_day_end" label="Collection day end" scope="collection" kind="integer"/>
   <field code="col_date_expr" label="Collection date expression" scope="collection" kind="text"/>
+  <field code="col_date_type" label="Collection date type" scope="collection" kind="date-type"/>
   <field code="col_extent_no" label="Collection extent number" scope="collection" kind="number"/>
   <field code="col_extent_unit" label="Collection extent unit" scope="collection" kind="extent-unit"/>
   <field code="col_language" label="Collection language" scope="collection" kind="language"/>

@@ -15,6 +15,7 @@
   <xsl:variable name="m:levels" select="m:vocab('levels')?levels"/>
   <xsl:variable name="m:container-types" select="m:vocab('container-types')?types"/>
   <xsl:variable name="m:vocabularies" select="map{'level':$m:levels, 'container-type':$m:container-types,
+    'date-type':m:vocab('date-types')?types,
     'extent-unit':m:vocab('extent-units')?units, 'language':m:vocab('languages')?languages, 'script':m:vocab('scripts')?scripts}"/>
 
   <xsl:function name="m:trim" as="xs:string">

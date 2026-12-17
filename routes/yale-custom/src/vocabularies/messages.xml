@@ -72,6 +72,10 @@
     <found>The level type “{value}” is outside the configured list.</found>
     <action>Choose the intended level type: {allowed}.</action>
   </message>
+  <message key="date-type-empty" severity="error" concept="dates" layer="entry">
+    <found>A date type was supplied without a date.</found>
+    <action>Enter a date expression or beginning year, or clear the date type.</action>
+  </message>
   <message key="date-parts" severity="error" concept="dates" layer="entry">
     <found>The supplied structured date parts do not form a valid date.</found>
     <action>Use a four-digit year, an optional numeric month, and an optional day. A day needs its month and year.</action>

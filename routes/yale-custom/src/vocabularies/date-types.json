@@ -1,0 +1,7 @@
+{
+  "schema": "date-type-vocabulary-1",
+  "types": {
+    "inclusive": {"display": "Inclusive"},
+    "bulk": {"display": "Bulk"}
+  }
+}

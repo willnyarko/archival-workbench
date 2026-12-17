@@ -25,7 +25,7 @@
     <xsl:variable name="end" select="m:endpoint($v,'end')"/>
     <xsl:variable name="normal" select="string-join(($begin, $end[. != '' and . != $begin]),'/')"/>
     <xsl:if test="$v?date_expr or $begin != ''">
-      <car:date type="inclusive" display-source="{if ($v?date_expr) then 'expression' else 'structured'}" source-row="{$n}">
+      <car:date type="{($v?date_type, 'inclusive')[1]}" display-source="{if ($v?date_expr) then 'expression' else 'structured'}" source-row="{$n}">
         <xsl:if test="$normal != ''"><xsl:attribute name="normal" select="$normal"/></xsl:if>
         <car:display><xsl:value-of select="($v?date_expr, m:date-display($normal))[1]"/></car:display>
       </car:date>

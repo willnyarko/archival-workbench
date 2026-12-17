@@ -37,6 +37,9 @@
       </xsl:if>
     </xsl:for-each>
     <xsl:if test="$v?year_end and not($v?year_begin)"><xsl:sequence select="$issue('date-end-only','year_end',map{})"/></xsl:if>
+    <xsl:if test="$v?date_type and not($v?date_expr or $v?year_begin) and not($v?depth = '0')">
+      <xsl:sequence select="$issue('date-type-empty','date_type',map{})"/>
+    </xsl:if>
     <xsl:if test="exists($v?extent_no) != exists($v?extent_unit)"><xsl:sequence select="$issue('extent-pair',if ($v?extent_no) then 'extent_no' else 'extent_unit',map{})"/></xsl:if>
     <xsl:if test="$v?extent_no and (if ($v?extent_no castable as xs:decimal) then xs:decimal($v?extent_no) lt 0 else true())">
       <xsl:sequence select="$issue('extent-number','extent_no',map{'value':$v?extent_no})"/>
@@ -57,7 +60,7 @@
       <xsl:when test="$depth=0">
         <xsl:if test="empty($previous)"><xsl:sequence select="$issue('continuation-orphan','depth',map{})"/></xsl:if>
         <xsl:if test="not($v?date_expr or $v?year_begin)"><xsl:sequence select="$issue('continuation-empty','date_expr',map{})"/></xsl:if>
-        <xsl:for-each select="$component[not(.=('depth','date_expr','year_begin','month_begin','day_begin','year_end','month_end','day_end'))]">
+        <xsl:for-each select="$component[not(.=('depth','date_type','date_expr','year_begin','month_begin','day_begin','year_end','month_end','day_end'))]">
           <xsl:sequence select="$issue('continuation-content',.,map{})"/>
         </xsl:for-each>
       </xsl:when>
