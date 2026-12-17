@@ -155,6 +155,8 @@ def classify(path):
         return "labels"
     if codes and codes[0].startswith("archivesspace field code"):
         return NATIVE
+    if "hierarchy" in codes and {"ead", "res_uri"} & set(codes):
+        raise ValueError('Put the ArchivesSpace field-code header row first. Its first cell must contain “ArchivesSpace field code”.')
     if {"depth", "level"} & set(codes) or {"collection_name", "call_number"} <= set(codes):
         return YALE
     # Label Generator also accepts certain older and reduced spreadsheets.
@@ -200,7 +202,11 @@ def findings(report, source):
         label = issue.get("severity", "finding").capitalize()
         row = issue.get("row")
         message = " ".join(part.strip() for part in issue.itertext() if part.strip())
-        notes.append(f"{label}{' · row ' + row if row else ''} · {message}")
+        field_label = issue.get("label")
+        location = ["row " + row] if row and row.isdecimal() else []
+        if field_label:
+            location.append(field_label)
+        notes.append(" · ".join([label, *location, message]))
     return errors, notes
 
 
@@ -580,7 +586,10 @@ class Workbench:
                 )
             else:
                 guidance = (
-                    "Review the tree of the prepared EAD and the PDF. In ArchivesSpace TEST, choose Repository Settings > "
+                    "Compare the component count with your spreadsheet and review the tree and finding-aid PDF. "
+                    "For an addition, check that both the prepared call number and finding-aid identifier differ "
+                    "from the destination before importing the temporary Resource. "
+                    "In ArchivesSpace TEST, choose Repository Settings > "
                     "Background Jobs > Create Jobs > Import Data, set Import Type to EAD, and select the "
                     "-aspace-ready.xml file in the ead folder. "
                     "The import creates a Resource. Review it before any production import or merge."
