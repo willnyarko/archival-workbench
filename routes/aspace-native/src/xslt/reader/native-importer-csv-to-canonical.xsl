@@ -106,7 +106,7 @@
 
     <xsl:variable name="table" select="m:parse-csv-uri(m:csv-uri($driver))" as="element(csv:table)"/>
     <xsl:variable name="headers" select="m:csv-headers($table)" as="xs:string*"/>
-    <xsl:variable name="rows" select="$table/csv:record[position() gt 2][csv:field[normalize-space(.) != '']]" as="element(csv:record)*"/>
+    <xsl:variable name="rows" select="m:native-data-rows($table)" as="element(csv:record)*"/>
     <xsl:variable name="collection-ids" select="distinct-values($rows ! m:native-row-value(., $headers, 'collection_id'))[. != '']"/>
     <xsl:variable name="ead-ids" select="distinct-values($rows ! m:native-row-value(., $headers, 'ead'))[. != '']"/>
     <xsl:variable name="resource-uris" select="distinct-values($rows ! m:native-row-value(., $headers, 'res_uri'))[. != '']"/>

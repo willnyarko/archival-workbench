@@ -28,11 +28,6 @@
     <xsl:sequence select="if (exists($pos) and exists($row[$pos])) then normalize-space($row[$pos]) else ''"/>
   </xsl:function>
 
-  <xsl:function name="m:boolish-explicit" as="xs:boolean">
-    <xsl:param name="value" as="xs:string"/>
-    <xsl:sequence select="lower-case(normalize-space($value)) = ('true', 'false', 'yes', 'no', '1', '0')"/>
-  </xsl:function>
-
   <xsl:function name="m:valid-date-token" as="xs:boolean">
     <xsl:param name="value" as="xs:string"/>
     <xsl:variable name="v" select="normalize-space($value)" as="xs:string"/>

@@ -216,6 +216,13 @@
     <xsl:sequence select="if (exists($row) and exists($position)) then string($row/csv:field[@index = $position]) else ''"/>
   </xsl:function>
 
+  <xsl:function name="m:native-data-rows" as="element(csv:record)*">
+    <xsl:param name="table" as="element(csv:table)"/>
+    <xsl:sequence select="$table/csv:record[position() gt 1]
+      [not(position() = 1 and lower-case(normalize-space(csv:field[1])) = 'field name')]
+      [csv:field[normalize-space(.) != '']]"/>
+  </xsl:function>
+
   <xsl:function name="m:csv-headers" as="xs:string*">
     <xsl:param name="table" as="element(csv:table)"/>
     <xsl:sequence select="$table/csv:record[1]/csv:field ! string(.)"/>

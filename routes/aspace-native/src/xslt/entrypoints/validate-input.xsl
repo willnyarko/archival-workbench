@@ -109,31 +109,56 @@
 
   <xsl:template match="/native-importer-csv">
     <xsl:variable name="table" select="m:csv-table(.)" as="element(csv:table)"/>
-    <xsl:variable name="headers" select="m:row-fields($table/csv:record[1])" as="xs:string*"/>
-    <xsl:variable name="rows" select="$table/csv:record[position() gt 2][csv:field != '']" as="element(csv:record)*"/>
+    <xsl:variable name="headers" select="m:row-fields($table/csv:record[1]) ! replace(., '^\s+|\s+$', '')" as="xs:string*"/>
+    <xsl:variable name="candidates" select="m:native-data-rows($table)" as="element(csv:record)*"/>
+    <xsl:variable name="rows" select="$candidates[normalize-space(csv:field[1]) = '']" as="element(csv:record)*"/>
+    <xsl:variable name="duplicate-codes" as="xs:string*" select="distinct-values($headers[. != ''])
+      [let $code := . return count(index-of($headers, $code)) gt 1]"/>
+    <xsl:variable name="file-issues" as="element(issue)*">
+      <xsl:if test="$table/@quote-balanced = 'false' or $table/@malformed = 'true'">
+        <issue severity="error" id="NAT-CSV-001">The CSV has an unclosed or misplaced quote. Reopen the source in your spreadsheet editor and save a fresh UTF-8 CSV.</issue>
+      </xsl:if>
+      <xsl:if test="not(contains($headers[1], 'ArchivesSpace field code'))">
+        <issue severity="error" id="NAT-CSV-002" row="1" field="column A">Put the ArchivesSpace field-code header row first. Its first cell must contain “ArchivesSpace field code”.</issue>
+      </xsl:if>
+      <xsl:if test="exists($duplicate-codes)">
+        <issue severity="error" id="NAT-CSV-003" row="1">
+          <xsl:value-of select="concat('Each field code in row 1 must be unique. Remove or correct duplicate codes: ', string-join($duplicate-codes, ', '), '.')"/>
+        </issue>
+      </xsl:if>
+    </xsl:variable>
     <xsl:variable name="issues" as="element(issue)*">
-      <xsl:for-each select="$rows">
-        <xsl:variable name="row-pos" select="position()" as="xs:integer"/>
-        <xsl:variable name="fields" select="m:row-fields(.)" as="xs:string*"/>
-        <xsl:variable name="line-number" select="xs:integer(@number)" as="xs:integer"/>
-        <xsl:variable name="prev-fields" select="if ($row-pos gt 1) then m:row-fields($rows[$row-pos - 1]) else ()" as="xs:string*"/>
-        <xsl:call-template name="m:row-checks">
-          <xsl:with-param name="fields" select="$fields"/>
-          <xsl:with-param name="headers" select="$headers"/>
-          <xsl:with-param name="prev-fields" select="$prev-fields"/>
-          <xsl:with-param name="line-number" select="$line-number"/>
-        </xsl:call-template>
-      </xsl:for-each>
-      <issue severity="info" id="NAT-PRV-001" row="file">Importing this sheet a second time adds a second set of archival objects; ArchivesSpace does not match them against the first. Remove the earlier import, or load this into a different resource.</issue>
-      <xsl:if test="count(distinct-values(for $row in $rows return m:field(m:row-fields($row), $headers, 'res_uri'))[. != '']) gt 1">
-        <issue severity="error" id="NAT-SYS-002" row="file">The rows point at more than one ArchivesSpace resource. One sheet loads into one resource, so res_uri needs the same value on every row.</issue>
+      <xsl:sequence select="$file-issues"/>
+      <xsl:if test="empty($file-issues)">
+        <xsl:for-each select="$candidates[normalize-space(csv:field[1]) != '']">
+          <issue severity="error" id="NAT-CSV-004" row="{@number}" field="column A">ArchivesSpace skips this row because column A has a value. Clear that cell to import the row, or remove the row if it is only a note to yourself.</issue>
+        </xsl:for-each>
+        <xsl:if test="empty($candidates)">
+          <issue severity="error" id="NAT-CSV-005">The spreadsheet has no data rows. Add at least one component below the headers.</issue>
+        </xsl:if>
+        <xsl:for-each select="$rows">
+          <xsl:variable name="row-pos" select="position()" as="xs:integer"/>
+          <xsl:variable name="fields" select="m:row-fields(.)" as="xs:string*"/>
+          <xsl:variable name="line-number" select="xs:integer(@number)" as="xs:integer"/>
+          <xsl:variable name="prev-fields" select="if ($row-pos gt 1) then m:row-fields($rows[$row-pos - 1]) else ()" as="xs:string*"/>
+          <xsl:call-template name="m:row-checks">
+            <xsl:with-param name="fields" select="$fields"/>
+            <xsl:with-param name="headers" select="$headers"/>
+            <xsl:with-param name="prev-fields" select="$prev-fields"/>
+            <xsl:with-param name="line-number" select="$line-number"/>
+          </xsl:call-template>
+        </xsl:for-each>
+        <issue severity="info" id="NAT-PRV-001" row="file">Importing this sheet a second time adds a second set of archival objects; ArchivesSpace does not match them against the first. Remove the earlier import, or load this into a different resource.</issue>
+        <xsl:if test="count(distinct-values(for $row in $rows return m:field(m:row-fields($row), $headers, 'res_uri'))[. != '']) gt 1">
+          <issue severity="error" id="NAT-SYS-002" row="file">The rows point at more than one ArchivesSpace resource. One sheet loads into one resource, so res_uri needs the same value on every row.</issue>
+        </xsl:if>
       </xsl:if>
     </xsl:variable>
     <validation-report
       source="{m:csv-uri(.)}"
       vocabulary-version="{$m:native-vocabularies?version}"
       vocabulary-captured-at="{$m:native-vocabularies?captured_at}"
-      row-count="{count($rows)}"
+      row-count="{if (empty($file-issues)) then count($rows) else 0}"
       error-count="{count($issues[@severity = 'error'])}"
       warning-count="{count($issues[@severity = 'warning'])}"
       info-count="{count($issues[@severity = 'info'])}">
@@ -293,11 +318,15 @@
     <xsl:if test="($number2 != '' and $extent-type2 = '') or ($number2 = '' and $extent-type2 != '')">
       <issue severity="error" id="NAT-SYS-041" row="{$line-number}">number_2 and extent_type_2 go together. Fill in the missing one, or clear both.</issue>
     </xsl:if>
-    <xsl:for-each select="('scopecontent', 'accessrestrict', 'userestrict')">
-      <xsl:variable name="note" select="m:field($fields, $headers, concat('n_', .))" as="xs:string"/>
-      <xsl:variable name="publish" select="m:field($fields, $headers, concat('p_', .))" as="xs:string"/>
-      <xsl:if test="$note != '' and not(m:boolish-explicit($publish))">
-        <issue severity="warning" id="NAT-PRES-005" row="{$line-number}">There is note text on this row but the matching p_ column is empty. Set it to true or false, so the note's visibility is a decision rather than a default.</issue>
+    <xsl:for-each select="distinct-values($headers[starts-with(., 'n_')])">
+      <xsl:variable name="note" select="m:field($fields, $headers, .)" as="xs:string"/>
+      <xsl:variable name="publish-field" select="concat('p_', substring(., 3))" as="xs:string"/>
+      <xsl:variable name="publish" select="m:field($fields, $headers, $publish-field)" as="xs:string"/>
+      <!-- The 3.3.1 loader inherits on blank and publishes only on 1. Legacy false and no already mean unpublished. -->
+      <xsl:if test="$note != '' and not(lower-case($publish) = ('', '0', '1', 'false', 'no'))">
+        <issue severity="warning" id="NAT-PRES-005" row="{$line-number}" field="{$publish-field}">
+          <xsl:value-of select="concat($publish-field, ' contains “', $publish, '”. ArchivesSpace 3.3.1 treats this value as unpublished. Enter 1 to publish or 0 to keep the note unpublished. Leave it blank to inherit the archival object’s setting.')"/>
+        </issue>
       </xsl:if>
     </xsl:for-each>
   </xsl:template>
