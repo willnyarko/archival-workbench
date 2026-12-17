@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
+from xml.etree import ElementTree
 
 from label_generator.cli_core.models.ycar import Container, DateValue, Extent, Identifier, Repository, Title, YcarComponent, YcarRecord
 from label_generator.cli_core.notices import InputError
@@ -23,6 +25,24 @@ def _date(row: dict[str, str]) -> str:
     return "–".join(dates)
 
 
+def _display_title(value: str, kind: str) -> str:
+    if "<" not in value:
+        return value
+    flags = re.IGNORECASE if kind == "yale-csv" else 0
+    if not re.fullmatch(r"(?:[^<>]*<title>[^<>]+</title>)+[^<>]*", value, flags):
+        return value
+    if kind == "yale-csv":
+        spans = re.findall(r"<title>([^<>]+)</title>", value, flags)
+        return re.sub(r"</?title>", "", value, flags=flags) if all(span.strip() for span in spans) else value
+
+    # Native CSV uses XML escaping inside marked titles and their surrounding text.
+    try:
+        title = ElementTree.fromstring(f"<label>{value}</label>")
+    except ElementTree.ParseError:
+        return value
+    return "".join(title.itertext())
+
+
 def read_sheet(path: Path, kind: str, *, header_rows: int | None = None) -> YcarRecord:
     table = csv_rows(path)
     header = find_header(table[:3], header_rows)
@@ -33,7 +53,7 @@ def read_sheet(path: Path, kind: str, *, header_rows: int | None = None) -> Ycar
     for cells in table[header.count:]:
         row = {key: v.strip() for key, v in zip(header.columns, cells) if key and v.strip()}
         if row.get("collection") and not record.titles:
-            record.titles.append(Title(row["collection"], kind="unittitle"))
+            record.titles.append(Title(_display_title(row["collection"], kind), kind="unittitle"))
             record.title_provenance = "declared"
         if row.get("call_number") and not record.identifiers:
             record.identifiers.append(Identifier("call-number", row["call_number"]))
@@ -55,7 +75,7 @@ def read_sheet(path: Path, kind: str, *, header_rows: int | None = None) -> Ycar
             continue
         comp = YcarComponent(level=level or "file", unitid=row.get("series_no") or row.get("unitid"))
         if row.get("title"):
-            comp.title = Title(row["title"])
+            comp.title = Title(_display_title(row["title"], kind))
         if date:
             comp.dates.append(DateValue("inclusive", date))
         if row.get("box"):
