@@ -12,19 +12,17 @@
   <xsl:output method="xml" indent="yes" encoding="UTF-8"/>
   <xsl:strip-space elements="*"/>
 
-  <xsl:param name="institution-name" as="xs:string" select="'Yale Library'"/>
-  <xsl:param name="cover-image-uri" as="xs:string"
+  <xsl:param name="institution-name" as="xs:string" select="'Yale University Library'"/>
+  <xsl:variable name="m:beinecke-image" as="xs:string"
     select="string(resolve-uri('../../assets/beinecke-building.jpeg', static-base-uri()))"/>
+  <xsl:param name="cover-image-uri" as="xs:string" select="$m:beinecke-image"/>
 
-  <xsl:variable name="ink" select="'#211d18'"/>
-  <xsl:variable name="muted" select="'#8a8278'"/>
-  <xsl:variable name="rule" select="'#c9bfa8'"/>
-  <xsl:variable name="line" select="'#d9d2c4'"/>
-  <xsl:variable name="brown" select="'#5a5247'"/>
-  <xsl:variable name="stamp" select="'#9e2a2b'"/>
+  <xsl:variable name="ink" select="'#111111'"/>
+  <xsl:variable name="muted" select="'#333333'"/>
+  <xsl:variable name="rule" select="'#111111'"/>
+  <xsl:variable name="line" select="'#cccccc'"/>
   <xsl:variable name="serif" select="string(doc('../../config/pdf-fop.xconf')/*/*[local-name() = 'families']/@serif)"/>
   <xsl:variable name="sans" select="string(doc('../../config/pdf-fop.xconf')/*/*[local-name() = 'families']/@sans)"/>
-  <xsl:variable name="mono" select="string(doc('../../config/pdf-fop.xconf')/*/*[local-name() = 'families']/@mono)"/>
 
   <!-- Data-driven repository lookup and the Beinecke title-page image. Both resolve
        relative to this stylesheet so they travel with the versioned runtime. -->
@@ -216,13 +214,14 @@
     <fo:root>
       <fo:layout-master-set>
         <fo:simple-page-master master-name="title" page-height="11in" page-width="8.5in"
-            margin-top="0.9in" margin-bottom="0.9in" margin-left="0.9in" margin-right="0.9in">
-          <fo:region-body/>
+            margin-top="0.4in" margin-bottom="0.4in" margin-left="0.7in" margin-right="0.7in">
+          <fo:region-body margin-bottom="0.3in"/>
+          <fo:region-after extent="0.3in"/>
         </fo:simple-page-master>
         <fo:simple-page-master master-name="content" page-height="11in" page-width="8.5in"
-            margin-top="0.85in" margin-bottom="0.85in" margin-left="0.9in" margin-right="0.9in">
-          <fo:region-body margin-top="0.35in" margin-bottom="0.35in"/>
-          <fo:region-before extent="0.3in"/>
+            margin-top="0.4in" margin-bottom="0.4in" margin-left="0.7in" margin-right="0.7in">
+          <fo:region-body margin-top="0.6in" margin-bottom="0.3in"/>
+          <fo:region-before extent="0.55in"/>
           <fo:region-after extent="0.3in"/>
         </fo:simple-page-master>
       </fo:layout-master-set>
@@ -244,55 +243,72 @@
         </xsl:for-each>
       </fo:bookmark-tree>
 
-      <!-- ===== Title page ===== -->
-      <fo:page-sequence master-reference="title" force-page-count="no-force">
-        <fo:flow flow-name="xsl-region-body" font-family="{$serif}" color="{$ink}">
-          <fo:block-container id="title-page" height="9.2in" display-align="center">
-            <fo:block text-align="center" font-family="{$sans}" font-size="13pt"
-                letter-spacing="2pt" font-weight="bold" color="{$brown}" space-after="5pt"><xsl:value-of select="$institution-name"/></fo:block>
-            <xsl:if test="$repo != ''">
-              <fo:block text-align="center" font-family="{$sans}" font-size="10.5pt"
-                  color="{$muted}" space-after="0.5in"><xsl:value-of select="$repo"/></fo:block>
-            </xsl:if>
-            <fo:block text-align="center" font-size="26pt" font-weight="bold"
-                line-height="1.15" space-after="9pt"><xsl:value-of select="concat('Guide to the ', $title)"/></fo:block>
-            <xsl:if test="$callno != ''">
-              <fo:block text-align="center" font-family="{$mono}" font-size="12pt"
-                  color="{$brown}" space-after="0.45in"><xsl:value-of select="$callno"/></fo:block>
-            </xsl:if>
-            <xsl:if test="normalize-space($cover-image-uri) != ''">
-              <fo:block text-align="center" space-after="0.45in">
-                <fo:external-graphic src="url('{$cover-image-uri}')" content-width="186px" content-height="125px"/>
+      <fo:page-sequence master-reference="title" initial-page-number="1" force-page-count="no-force">
+        <fo:static-content flow-name="xsl-region-after" role="artifact">
+          <fo:block text-align="center" font-family="{$sans}" font-size="9pt" color="{$muted}"
+              padding-top="8pt"><xsl:value-of select="$label"/></fo:block>
+        </fo:static-content>
+        <fo:flow flow-name="xsl-region-body" font-family="{$sans}" color="{$ink}">
+          <fo:block id="title-page" text-align="center" font-size="10pt"><xsl:value-of select="$institution-name"/></fo:block>
+          <xsl:if test="$repo != ''">
+            <fo:block text-align="center" font-size="10pt"><xsl:value-of select="$repo"/></fo:block>
+          </xsl:if>
+          <fo:block text-align="center" font-size="22pt" font-weight="bold" line-height="1.15"
+              space-before="1.35in" space-after="12pt" keep-with-next.within-page="always">
+            <xsl:value-of select="concat('Guide to the ', $title)"/>
+          </fo:block>
+          <xsl:if test="$callno != ''">
+            <fo:block text-align="center" font-family="{$serif}" font-size="17pt" font-weight="bold">
+              <xsl:value-of select="$callno"/>
+            </fo:block>
+          </xsl:if>
+            <xsl:if test="normalize-space($cover-image-uri) != ''
+                and ($cover-image-uri != $m:beinecke-image or m:repository-entry($record)?short = 'BRBL')">
+              <fo:block text-align="center" space-before="0.75in" space-after="10pt">
+                <fo:external-graphic src="url('{$cover-image-uri}')" content-width="186pt"
+                    content-height="scale-to-fit" role="artifact"/>
               </fo:block>
             </xsl:if>
-            <xsl:if test="exists(m:creators($record))">
-              <fo:block text-align="center" font-size="11.5pt" space-after="4pt"><xsl:value-of select="string-join(m:creators($record), '; ')"/></fo:block>
-            </xsl:if>
-            <xsl:if test="m:resource-dates($record) != ''">
-              <fo:block text-align="center" font-size="11pt" color="{$muted}" space-after="0.45in"><xsl:value-of select="m:resource-dates($record)"/></fo:block>
-            </xsl:if>
-            <fo:block text-align="center" font-family="{$sans}" font-weight="bold"
-                font-size="12pt" letter-spacing="1.5pt" color="{$stamp}" text-transform="uppercase"><xsl:value-of select="$label"/></fo:block>
-          </fo:block-container>
+          <xsl:if test="exists(m:creators($record))">
+            <fo:block text-align="center" font-size="10pt" space-before="4pt">
+              <xsl:value-of select="string-join(m:creators($record), '; ')"/>
+            </fo:block>
+          </xsl:if>
+          <xsl:if test="m:resource-dates($record) != ''">
+            <fo:block text-align="center" font-size="10pt" space-before="7pt">
+              <xsl:value-of select="m:resource-dates($record)"/>
+            </fo:block>
+          </xsl:if>
         </fo:flow>
       </fo:page-sequence>
 
-      <!-- ===== Content ===== -->
-      <fo:page-sequence master-reference="content" initial-page-number="1" force-page-count="no-force">
-        <fo:static-content flow-name="xsl-region-before">
-          <fo:block font-family="{$sans}" font-size="7.5pt" letter-spacing="1pt"
-              color="{$muted}" text-align="center" text-transform="uppercase"><xsl:value-of select="$label"/></fo:block>
+      <fo:page-sequence master-reference="content" initial-page-number="auto" force-page-count="no-force">
+        <fo:static-content flow-name="xsl-region-before" role="artifact">
+          <fo:table table-layout="fixed" width="100%" font-family="{$sans}" font-size="8.5pt" line-height="11pt" color="{$ink}">
+            <fo:table-column column-width="proportional-column-width(2)"/>
+            <fo:table-column column-width="proportional-column-width(3)"/>
+            <fo:table-body>
+              <fo:table-row>
+                <fo:table-cell padding-right="7pt">
+                  <fo:block><fo:retrieve-marker retrieve-class-name="series" retrieve-position="first-including-carryover"
+                      retrieve-boundary="page-sequence"/></fo:block>
+                  <xsl:if test="$label = 'Review Only'"><fo:block><xsl:value-of select="$label"/></fo:block></xsl:if>
+                </fo:table-cell>
+                <fo:table-cell text-align="right">
+                  <fo:block><xsl:value-of select="m:running-title($title)"/></fo:block>
+                  <xsl:if test="$callno != '' and $callno != $title"><fo:block><xsl:value-of select="m:running-title($callno)"/></fo:block></xsl:if>
+                </fo:table-cell>
+              </fo:table-row>
+            </fo:table-body>
+          </fo:table>
         </fo:static-content>
-        <fo:static-content flow-name="xsl-region-after">
-          <fo:block font-family="{$sans}" font-size="8pt" color="{$muted}"
-              text-align-last="justify" border-top="0.5pt solid {$line}" padding-top="4pt">
-            <fo:inline><xsl:value-of select="$title"/></fo:inline>
-            <fo:leader leader-pattern="space" leader-length.optimum="100%"/>
-            <fo:inline>Page <fo:page-number/> of <fo:page-number-citation-last ref-id="doc-end"/></fo:inline>
+        <fo:static-content flow-name="xsl-region-after" role="artifact">
+          <fo:block font-family="{$sans}" font-size="8.5pt" color="{$ink}" text-align="center" padding-top="8pt">
+            Page <fo:page-number/> of <fo:page-number-citation-last ref-id="doc-end"/>
           </fo:block>
         </fo:static-content>
 
-        <fo:flow flow-name="xsl-region-body" font-family="{$serif}" font-size="11pt" line-height="15pt" color="{$ink}">
+        <fo:flow flow-name="xsl-region-body" font-family="{$sans}" font-size="10.5pt" line-height="13pt" color="{$ink}">
 
           <!-- Table of contents -->
           <xsl:call-template name="m:heading">
@@ -300,7 +316,7 @@
             <xsl:with-param name="text" select="'Table of Contents'"/>
           </xsl:call-template>
           <xsl:for-each select="$toc">
-            <fo:block text-align-last="justify" space-after="3pt" font-family="{$sans}" font-size="10.5pt">
+            <fo:block text-align-last="justify" start-indent="0.15in" space-after="1pt" font-family="{$serif}" font-size="10pt">
               <fo:basic-link internal-destination="{@id}" color="{$ink}"><xsl:value-of select="@label"/></fo:basic-link>
               <fo:leader leader-pattern="dots" leader-length.minimum="12pt" leader-length.optimum="40pt" leader-length.maximum="100%"/>
               <fo:basic-link internal-destination="{@id}" color="{$muted}"><fo:page-number-citation ref-id="{@id}"/></fo:basic-link>
@@ -308,7 +324,7 @@
             <xsl:if test="@id = 'sec-contents'">
               <xsl:for-each select="$components[@level='series']">
                 <fo:block text-align-last="justify" space-after="2pt" start-indent="0.25in"
-                    font-family="{$sans}" font-size="9.5pt" color="{$muted}">
+                    font-family="{$serif}" font-size="10pt" color="{$ink}">
                   <fo:basic-link internal-destination="contents-{generate-id(.)}" color="{$muted}"><xsl:value-of select="m:contents-heading(.)"/></fo:basic-link>
                   <fo:leader leader-pattern="dots" leader-length.minimum="12pt" leader-length.optimum="40pt" leader-length.maximum="100%"/>
                   <fo:basic-link internal-destination="contents-{generate-id(.)}" color="{$muted}"><fo:page-number-citation ref-id="contents-{generate-id(.)}"/></fo:basic-link>
@@ -317,6 +333,8 @@
             </xsl:if>
           </xsl:for-each>
 
+          <xsl:if test="exists($toc)"><fo:block break-after="page"/></xsl:if>
+
           <!-- Collection overview -->
           <xsl:if test="$overview-present">
             <xsl:call-template name="m:heading">
@@ -324,7 +342,7 @@
               <xsl:with-param name="text" select="'Collection Overview'"/>
             </xsl:call-template>
             <fo:table table-layout="fixed" width="100%" space-after="6pt">
-              <fo:table-column column-width="1.6in"/>
+              <fo:table-column column-width="1.95in"/>
               <fo:table-column column-width="proportional-column-width(1)"/>
               <fo:table-body>
                 <xsl:call-template name="m:overview-row"><xsl:with-param name="label" select="'Repository'"/><xsl:with-param name="value" select="$repo"/></xsl:call-template>
@@ -378,17 +396,22 @@
             <xsl:call-template name="m:heading">
               <xsl:with-param name="id" select="'sec-contents'"/>
               <xsl:with-param name="text" select="'Collection Contents'"/>
+              <xsl:with-param name="break-before" select="if ($toc[1]/@id != 'sec-contents') then 'page' else 'auto'"/>
             </xsl:call-template>
             <fo:table table-layout="fixed" width="100%">
-              <fo:table-column column-width="1.4in"/>
+              <fo:table-column column-width="1.1in"/>
               <fo:table-column column-width="proportional-column-width(1)"/>
+              <fo:table-column column-width="1.2in"/>
               <fo:table-header>
-                <fo:table-row>
-                  <fo:table-cell border-bottom="0.5pt solid {$rule}" padding-bottom="2pt">
-                    <fo:block font-family="{$sans}" font-size="7.5pt" letter-spacing="0.5pt" color="{$muted}">CONTAINER</fo:block>
+                <fo:table-row border-bottom="0.5pt solid {$rule}">
+                  <fo:table-cell padding-bottom="3pt">
+                    <fo:block font-family="{$serif}" font-size="10pt" font-weight="bold">Container</fo:block>
                   </fo:table-cell>
-                  <fo:table-cell border-bottom="0.5pt solid {$rule}" padding-bottom="2pt">
-                    <fo:block font-family="{$sans}" font-size="7.5pt" letter-spacing="0.5pt" color="{$muted}">DESCRIPTION</fo:block>
+                  <fo:table-cell padding-bottom="3pt">
+                    <fo:block font-family="{$serif}" font-size="10pt" font-weight="bold">Description</fo:block>
+                  </fo:table-cell>
+                  <fo:table-cell padding-bottom="3pt" padding-left="5pt">
+                    <fo:block font-family="{$serif}" font-size="10pt" font-weight="bold">Date</fo:block>
                   </fo:table-cell>
                 </fo:table-row>
               </fo:table-header>
@@ -409,6 +432,7 @@
             <xsl:call-template name="m:heading">
               <xsl:with-param name="id" select="'sec-search'"/>
               <xsl:with-param name="text" select="'Selected Search Terms'"/>
+              <xsl:with-param name="break-before" select="if ($toc[1]/@id != 'sec-search') then 'page' else 'auto'"/>
             </xsl:call-template>
             <xsl:for-each-group select="$access" group-by="local-name(.)">
               <xsl:sort select="index-of(('persname', 'famname', 'corpname', 'subject', 'geogname', 'genreform', 'occupation'), current-grouping-key())"/>
@@ -426,13 +450,23 @@
     </fo:root>
   </xsl:template>
 
+  <xsl:function name="m:running-title" as="xs:string">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:sequence select="if (string-length($text) gt 72) then substring($text, 1, 69) || '…' else $text"/>
+  </xsl:function>
+
   <xsl:template name="m:heading">
     <xsl:param name="id" as="xs:string"/>
     <xsl:param name="text" as="xs:string"/>
-    <fo:block id="{$id}" font-family="{$sans}" font-size="13pt" font-weight="bold"
-        color="{$brown}" letter-spacing="0.5pt" border-bottom="1pt solid {$rule}"
-        padding-bottom="3pt" space-before="22pt" space-after="10pt"
-        keep-with-next.within-page="always"><xsl:value-of select="$text"/></fo:block>
+    <xsl:param name="break-before" as="xs:string" select="'auto'"/>
+    <fo:block id="{$id}" font-family="{$serif}" font-size="14pt" font-weight="bold"
+        border-top="0.75pt solid {$rule}" padding-top="3pt" space-before="16pt" space-after="8pt"
+        break-before="{$break-before}" keep-with-next.within-page="always">
+      <xsl:if test="$id = 'sec-search'">
+        <fo:marker marker-class-name="series"><xsl:text>&#160;</xsl:text></fo:marker>
+      </xsl:if>
+      <xsl:value-of select="$text"/>
+    </fo:block>
   </xsl:template>
 
   <xsl:template name="m:overview-row">
@@ -441,7 +475,7 @@
     <xsl:if test="normalize-space($value) != ''">
       <fo:table-row>
         <fo:table-cell padding-top="2pt" padding-bottom="2pt" padding-right="10pt">
-          <fo:block font-family="{$sans}" font-size="9pt" font-weight="bold" color="{$muted}"><xsl:value-of select="$label"/></fo:block>
+          <fo:block font-size="10pt" font-weight="bold" text-align="right"><xsl:value-of select="upper-case($label) || ':'"/></fo:block>
         </fo:table-cell>
         <fo:table-cell padding-top="2pt" padding-bottom="2pt">
           <fo:block font-size="10.5pt"><xsl:value-of select="$value"/></fo:block>
@@ -468,20 +502,29 @@
       if ($heading) then m:contents-heading($component)
       else if (m:component-title($component) != '') then m:component-title($component)
       else '[untitled]'" as="xs:string"/>
-    <xsl:variable name="meta" select="string-join(($dates, if ($heading) then $extent else '')[. != ''], ' &#183; ')" as="xs:string"/>
+    <xsl:variable name="meta" select="if ($heading) then string-join(($dates, $extent)[. != ''], ' &#183; ') else ''" as="xs:string"/>
     <xsl:variable name="indent" select="concat(($depth - 1) * 0.2, 'in')" as="xs:string"/>
-    <fo:table-row keep-together.within-page="auto">
-      <fo:table-cell padding-top="{if ($heading) then '10pt' else '1.5pt'}" padding-bottom="1.5pt" padding-right="8pt">
-        <fo:block font-family="{$mono}" font-size="8.5pt" color="{$muted}">
-          <xsl:value-of select="if (not($heading) and $containers != '') then $containers else '&#160;'"/>
-        </fo:block>
-      </fo:table-cell>
-      <fo:table-cell padding-top="{if ($heading) then '10pt' else '1.5pt'}" padding-bottom="1.5pt">
+    <fo:table-row keep-together.within-page="auto" border-bottom="0.35pt solid {$line}">
+      <xsl:if test="not($heading)">
+        <fo:table-cell padding-top="1.5pt" padding-bottom="1.5pt" padding-right="8pt">
+          <fo:block font-size="9pt" color="{$muted}"><xsl:value-of select="$containers"/></fo:block>
+        </fo:table-cell>
+      </xsl:if>
+      <fo:table-cell number-columns-spanned="{if ($heading) then 3 else 1}"
+          padding-top="{if ($heading) then '10pt' else '1.5pt'}" padding-bottom="1.5pt">
+        <xsl:if test="$level = 'series'">
+          <fo:block font-size="0pt" line-height="0pt">
+            <fo:marker marker-class-name="series">
+              <xsl:value-of select="m:running-title(m:contents-heading($component))"/>
+            </fo:marker>
+            <xsl:text>&#160;</xsl:text>
+          </fo:block>
+        </xsl:if>
         <fo:block start-indent="{$indent}"
-            font-family="{if ($heading) then $sans else $serif}"
-            font-size="{if ($level = 'series') then '12pt' else if ($level = 'subseries') then '11pt' else '10.5pt'}"
+            font-family="{if ($heading) then $serif else $sans}"
+            font-size="{if ($level = 'series') then '12pt' else if ($level = 'subseries') then '11pt' else '10pt'}"
             font-weight="{if ($heading) then 'bold' else 'normal'}"
-            color="{if ($heading) then $brown else $ink}">
+            color="{$ink}">
           <xsl:if test="$anchor != ''"><xsl:attribute name="id" select="$anchor"/></xsl:if>
           <xsl:choose>
             <xsl:when test="$component/car:title/car:inline">
@@ -493,11 +536,11 @@
             <xsl:otherwise><xsl:value-of select="$heading-text"/></xsl:otherwise>
           </xsl:choose>
           <xsl:if test="$meta != ''">
-            <fo:inline font-family="{$mono}" font-size="8.5pt" color="{$muted}"><xsl:text>&#160;&#160;</xsl:text><xsl:value-of select="$meta"/></fo:inline>
+            <fo:inline font-family="{$sans}" font-size="8.5pt" color="{$muted}"><xsl:text>&#160;&#160;</xsl:text><xsl:value-of select="$meta"/></fo:inline>
           </xsl:if>
         </fo:block>
         <xsl:if test="$note-text != ''">
-          <fo:block start-indent="{$indent}" font-size="9.5pt" color="{$brown}" space-after="1pt">
+          <fo:block start-indent="{$indent}" font-size="9.5pt" color="{$ink}" space-after="1pt">
             <xsl:for-each select="$component/car:note/car:p">
               <xsl:if test="position() gt 1"><xsl:text> </xsl:text></xsl:if>
               <xsl:apply-templates select="node()" mode="m:pdf-inline"/>
@@ -505,6 +548,11 @@
           </fo:block>
         </xsl:if>
       </fo:table-cell>
+      <xsl:if test="not($heading)">
+        <fo:table-cell padding-top="1.5pt" padding-bottom="1.5pt" padding-left="5pt">
+          <fo:block font-size="9pt" color="{$muted}"><xsl:value-of select="$dates"/></fo:block>
+        </fo:table-cell>
+      </xsl:if>
     </fo:table-row>
     <xsl:for-each select="$component/car:component">
       <xsl:call-template name="m:contents-rows">
