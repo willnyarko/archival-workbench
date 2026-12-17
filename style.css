@@ -1,10 +1,18 @@
 :root {
+  --yale-blue: #00356b;
+  --yale-blue-dark: #002a54;
+  --blue-focus: #286dc0;
+  --blue-tint: #e9eef5;
+  --ink: #1c2530;
+  --muted-ink: #4a586a;
+  --divider: #c8d3e0;
+  --control-border: #7289a3;
   font:
     16px -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #1b302e;
+  color: var(--ink);
   background: #f8f8f5;
   color-scheme: light;
 }
@@ -15,7 +23,7 @@ body {
   margin: 0;
 }
 header {
-  background: #163e40;
+  background: var(--yale-blue);
   color: white;
   padding: 18px max(4vw, 28px);
   display: flex;
@@ -59,8 +67,8 @@ select {
   font: inherit;
 }
 button {
-  border: 1px solid #91a3a0;
-  color: #184642;
+  border: 1px solid var(--control-border);
+  color: var(--yale-blue);
   background: white;
   border-radius: 5px;
   padding: 8px 13px;
@@ -68,7 +76,7 @@ button {
   text-align: left;
 }
 button:hover {
-  background: #edf4f1;
+  background: var(--blue-tint);
 }
 button:disabled {
   opacity: 0.55;
@@ -78,16 +86,16 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #247f83;
+  outline: 3px solid var(--blue-focus);
   outline-offset: 2px;
 }
 .primary {
-  background: #185756;
+  background: var(--yale-blue);
   color: white;
-  border-color: #185756;
+  border-color: var(--yale-blue);
 }
 .primary:hover {
-  background: #164343;
+  background: var(--yale-blue-dark);
 }
 .quiet {
   font-size: 14px;
@@ -100,7 +108,7 @@ summary:focus-visible {
   gap: 16px;
 }
 .intake {
-  border-bottom: 1px solid #bfcac5;
+  border-bottom: 1px solid var(--divider);
   padding: 10px 0 21px;
 }
 .intake p {
@@ -112,11 +120,11 @@ summary:focus-visible {
   gap: 32px;
 }
 .results {
-  border-left: 1px solid #ccd6d1;
+  border-left: 1px solid var(--divider);
   padding-left: 30px;
 }
 #feedback {
-  color: #315755;
+  color: var(--muted-ink);
   min-height: 1.3em;
   margin: 10px 0;
 }
@@ -145,13 +153,13 @@ summary:focus-visible {
   display: grid;
   gap: 4px;
   margin: 9px 0;
-  color: #304e49;
+  color: var(--muted-ink);
   font-size: 14px;
 }
 select,
 input {
   padding: 6px;
-  border: 1px solid #a6b3ae;
+  border: 1px solid var(--control-border);
   border-radius: 4px;
   background: white;
   min-width: 0;
@@ -160,7 +168,7 @@ fieldset,
 #template-panel,
 #options {
   padding: 15px;
-  border: 1px solid #c2cfca;
+  border: 1px solid var(--divider);
   margin: 15px 0;
   border-radius: 5px;
 }
@@ -174,7 +182,7 @@ fieldset label.check {
 }
 .run {
   padding: 15px 0;
-  border-top: 1px solid #c2cfca;
+  border-top: 1px solid var(--divider);
   margin-top: 15px;
 }
 .run p {
@@ -189,7 +197,7 @@ fieldset label.check {
 }
 .file-button {
   background: transparent;
-  color: #145960;
+  color: var(--yale-blue);
   border: 0;
   text-decoration: underline;
   padding: 3px 0;
@@ -203,7 +211,7 @@ details {
 }
 summary {
   cursor: pointer;
-  color: #174e4e;
+  color: var(--yale-blue);
 }
 .warning {
   color: #8b391e;
@@ -211,18 +219,18 @@ summary {
 dialog {
   width: min(980px, 94vw);
   max-height: 92vh;
-  border: 1px solid #97aaa2;
+  border: 1px solid var(--control-border);
   border-radius: 8px;
   padding: 18px;
 }
 dialog::backdrop {
-  background: #152b2b88;
+  background: #10294788;
 }
 #viewer {
   height: 65vh;
   overflow: auto;
   margin: 13px 0;
-  background: #f4f5f1;
+  background: #f3f6fa;
 }
 iframe {
   border: 0;
@@ -246,7 +254,7 @@ table {
   border-collapse: collapse;
 }
 td {
-  border: 1px solid #c1cdc6;
+  border: 1px solid var(--divider);
   vertical-align: top;
   padding: 4px;
   font-size: 13px;
@@ -262,7 +270,7 @@ td {
   .results {
     padding: 18px 0;
     border-left: 0;
-    border-top: 1px solid #c2cfca;
+    border-top: 1px solid var(--divider);
   }
 }
 
