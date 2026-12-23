@@ -123,6 +123,7 @@ def _build_boxes(
                 box=key[0],
                 placeholder_box=key[1],
                 folder_count=_folder_count_text(len(rows)),
+                folder_numbers=tuple(row.folder for row in rows if row.folder),
                 first_folder=first,
                 last_folder=last,
                 container_type=source_rows[0].container_type,

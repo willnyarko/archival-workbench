@@ -35,3 +35,49 @@ def test_no_series_keeps_the_box_distinct():
     lines = render_box_docx([row]).tables[0].cell(0, 0).paragraphs
     assert [p.text for p in lines[-2:]] == ["MS 12", "Box 1"]
     assert lines[-2].paragraph_format.space_after.pt == 46
+
+
+def test_workbench_box_options_keep_folder_labels_and_row_numbers(tmp_path):
+    import csv
+    from zipfile import ZipFile
+
+    from openpyxl import load_workbook
+    from workflow import Workbench, YALE
+
+    workbench = Workbench(tmp_path, tmp_path)
+    source = tmp_path / "example.csv"
+    for second in ("1", "9"):
+        source.write_text("collection_name,call_number,repo_code,title,top_ind,child_ind\n"
+                          "Papers,MS 12,BRBL,Letters,7,1-8\n"
+                          f"Papers,MS 12,BRBL,Photos,8,{second}\n")
+        workbench.load(source)
+        baseline = None
+        for mode in (None, "range", "count", "omit"):
+            options = {"formats": ["html", "word", "csv", "excel"]}
+            if mode:
+                options["box_folder_text"] = mode
+            result = workbench.run(YALE, "labels", options)
+
+            def path(suffix):
+                return next(p for p in result.files if p.name.endswith(suffix))
+
+            with ZipFile(path("_box_labels.docx")) as doc:
+                word = doc.read("word/document.xml").decode()
+            for view in (word, path("_box_labels.html").read_text()):
+                assert ("Folders 1–8" in view) == (mode == "range")
+                assert (f"Folder {second}<" in view) == (mode == "range")
+                assert ("8 folders" in view) == ("1 folder" in view) == (mode == "count")
+            with path("_box_rows.csv").open(encoding="utf-8-sig") as file:
+                row = next(csv.DictReader(file))
+            assert row["FOLDER_COUNT"] == ("8 folders" if mode == "count" else "")
+            assert row["FIRST_FOLDER"] == ("1" if mode == "range" else "")
+            assert row["LAST_FOLDER"] == ("8" if mode == "range" else "")
+            book = load_workbook(path("_box.xlsx"), read_only=True)
+            headers, values, _ = list(book.active.values)
+            book.close()
+            assert {k: v or "" for k, v in zip(headers, values)} == row
+            with ZipFile(path("_folder_labels.docx")) as doc:
+                folders = (path("_folder_rows.csv").read_bytes(), doc.read("word/document.xml"))
+            if baseline is None:
+                baseline = folders
+            assert baseline == folders

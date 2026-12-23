@@ -23,8 +23,23 @@ def ancestor_chain(row: FolderLRR) -> str:
     return " / ".join(filter(None, row.ancestors[1:]))
 
 
+def _folder_number_groups(numbers: tuple[str, ...]) -> str:
+    """Join consecutive plain numbers only. Preserve gaps, suffixes and leading zeros."""
+    groups = []
+    start = 0
+    for i, current in enumerate(numbers):
+        if i + 1 < len(numbers) and current.isascii() and current.isdecimal() and not current.startswith("0"):
+            if numbers[i + 1] == str(int(current) + 1):
+                continue
+        groups.append(current if i == start else f"{numbers[start]}–{current}")
+        start = i + 1
+    return ", ".join(groups)
+
+
 def box_range_text(row: BoxLRR) -> str:
     """The folders a box holds, as a range, a single folder or a count."""
+    if row.folder_text_mode == "range" and len(row.folder_numbers) > 1:
+        return say("labels.folder_numbers", numbers=_folder_number_groups(row.folder_numbers))
     if row.first_folder and row.last_folder:
         return say("labels.folder_range", first=row.first_folder, last=row.last_folder)
     if row.first_folder:

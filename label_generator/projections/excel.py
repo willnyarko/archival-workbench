@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -29,13 +30,8 @@ def write_excel(
 
     if bundle.boxes:
         box_path = output_dir / f"{stem}_box.xlsx"
-        box_rows = bundle.boxes_as_dicts()
-        if opts.box_folder_text == "omit":
-            for row in box_rows:
-                row["FOLDER_COUNT"] = None
-                row["FIRST_FOLDER"] = None
-                row["LAST_FOLDER"] = None
-        _write_sheet(box_path, box_rows)
+        boxes = [box.with_folder_text(opts.box_folder_text) for box in bundle.boxes]
+        _write_sheet(box_path, replace(bundle, boxes=boxes).boxes_as_dicts())
         paths.append(box_path)
     return paths
 

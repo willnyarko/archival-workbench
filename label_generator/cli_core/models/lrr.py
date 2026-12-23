@@ -6,12 +6,14 @@ A YCAR record is derived into one LRR row per folder label and one per box label
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal, Optional
 
 MISSING_BOX_SENTINEL = "10001"
 
 NumberingScheme = Literal["through-collection", "per-box"]
+# "show" preserves numbering-dependent output for earlier scripts and desktop clients.
+BoxFolderText = Literal["omit", "range", "count", "show"]
 
 
 @dataclass
@@ -67,6 +69,27 @@ class BoxLRR:
     container_type: Optional[str] = None
     all_series: list[str] = field(default_factory=list)
     placeholder_box: bool = False
+    # Assigned identifiers for the whole box, before any selection by series.
+    folder_numbers: tuple[str, ...] = field(default=(), repr=False)
+    folder_text_mode: Optional[BoxFolderText] = None
+
+    def with_folder_text(self, mode: BoxFolderText | bool) -> BoxLRR:
+        """Project only the requested box fields. Never change the underlying folder rows."""
+        if isinstance(mode, bool):
+            mode = "show" if mode else "omit"
+        if mode == "show" or mode == self.folder_text_mode:
+            return self
+        if mode in ("omit", "count"):
+            count = self.folder_count if mode == "count" else None
+            return replace(self, folder_text_mode=mode, folder_count=count,
+                           first_folder=None, last_folder=None, folder_numbers=())
+        if mode != "range":
+            raise ValueError(f"Unknown box folder text choice: {mode}")
+        numbers = self.folder_numbers
+        if not numbers:  # Already summarized rows can supply just the endpoints.
+            return replace(self, folder_text_mode=mode, folder_count=None)
+        return replace(self, folder_text_mode=mode, folder_count=None, first_folder=numbers[0],
+                       last_folder=numbers[-1] if len(numbers) > 1 else None)
 
     @property
     def series(self) -> str:

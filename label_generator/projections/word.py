@@ -11,7 +11,7 @@ from ..cli_core.projections import word
 from ..cli_core.projections.label_sheets import SHEET_SPECS
 from ..cli_core.projections.options import RenderOptions as CliRenderOptions
 from ..cli_core.projections.typography import typography
-from .options import DEFAULT_RENDER_OPTIONS, BoxFolderText, RenderOptions, cli_box_kind, without_folder_details
+from .options import DEFAULT_RENDER_OPTIONS, BoxFolderText, RenderOptions, cli_box_kind
 
 render_folder_docx = word.render_folder_docx
 
@@ -20,13 +20,11 @@ def write_word_outputs(
     bundle: LrrBundle, output_dir: Path, stem: str, *, options: RenderOptions | None = None,
 ) -> list[Path]:
     opts = options or DEFAULT_RENDER_OPTIONS
-    show_folders = opts.box_folder_text == "show"
-    if not show_folders:
-        bundle = replace(bundle, boxes=without_folder_details(bundle.boxes))
+    bundle = replace(bundle, boxes=[box.with_folder_text(opts.box_folder_text) for box in bundle.boxes])
     cli_options = CliRenderOptions(
         folder_layout=opts.folder_layout,
         box_kind=cli_box_kind(opts.box_format) if bundle.boxes else "auto",
-        box_folders=show_folders,
+        box_folders=opts.box_folder_text,
     )
     return word.write_word_outputs(bundle, output_dir, stem, options=cli_options)
 
@@ -36,7 +34,7 @@ def render_box_docx(
     box_folder_text: BoxFolderText = "omit",
 ) -> Document:
     """Render a single sheet using the existing desktop sheet and orientation arguments."""
-    rows = boxes if box_folder_text == "show" else without_folder_details(boxes)
+    rows = [box.with_folder_text(box_folder_text) for box in boxes]
     for kind, stock in STOCKS.items():
         if (sheet, vertical) == (stock.sheet, stock.vertical):
             return word.render_box_docx(rows, kind=kind)

@@ -23,7 +23,7 @@ from .cli_core.readers import read_input
 from .cli_core.readers.detect import detect_input_kind
 from .projections.excel import write_excel
 from .projections.html import write_html_outputs
-from .projections.options import DEFAULT_RENDER_OPTIONS, RenderOptions, without_folder_details
+from .projections.options import DEFAULT_RENDER_OPTIONS, BoxFolderText, RenderOptions
 from .projections.word import write_word_outputs
 from .validation import Finding, ValidationError
 
@@ -56,15 +56,14 @@ def _selection(bundle: LrrBundle, scope: Scope, choices: str) -> Selection:
     raise ValidationError(Finding("", cli_text("cli.ask.aggregates_invalid", count=len(bundle.aggregates)), ""))
 
 
-def _label_rows(chosen: LrrBundle, labels: Labels, omit_box_folders: bool) -> LrrBundle:
+def _label_rows(chosen: LrrBundle, labels: Labels, box_folder_text: BoxFolderText) -> LrrBundle:
     folders = [] if labels == "boxes" else chosen.folders
     boxes = [] if labels == "folders" else chosen.boxes
     if not folders and not boxes:
         raise ValidationError(notice("nothing-to-label", variant="selection"))
     if labels == "boxes" and all(box.placeholder_box for box in boxes):
         raise ValidationError(notice("nothing-to-label", variant="no_box"))
-    if omit_box_folders:
-        boxes = without_folder_details(boxes)
+    boxes = [box.with_folder_text(box_folder_text) for box in boxes]
     return replace(chosen, folders=folders, boxes=boxes)
 
 
@@ -149,7 +148,7 @@ def analyze(
         variant = None if kind == "ead" else "csv"
         raise ValidationError(notice("nothing-to-label", variant=variant, name=input_path.name))
     if folder_generation == "none":
-        bundle = _label_rows(bundle, "boxes", omit_box_folders=True)
+        bundle = _label_rows(bundle, "boxes", "omit")
     return AnalysisResult(
         first_folder=first_folder,
         record=record,
@@ -170,7 +169,8 @@ def select_labels(
     choices: str = "",
     folder_generation: Optional[FolderGeneration] = None,
     numbering_preference: Optional[NumberingPreference] = None,
-    omit_box_folders: bool = True,
+    box_folder_text: BoxFolderText = "omit",
+    omit_box_folders: Optional[bool] = None,
 ) -> tuple[LrrBundle, str]:
     """Select from the fully numbered collection for either preview or download."""
     whole = analysis.bundle
@@ -183,7 +183,9 @@ def select_labels(
     legacy_box_only = labels is None and (folder_generation or analysis.folder_generation) == "none"
     selected_type = labels or ("boxes" if legacy_box_only else "both")
     selection = _selection(whole, scope, choices)
-    rows = _label_rows(selection.apply(whole), selected_type, omit_box_folders or legacy_box_only)
+    if omit_box_folders is not None:  # Older Python callers passed a boolean.
+        box_folder_text = "omit" if omit_box_folders else "show"
+    rows = _label_rows(selection.apply(whole), selected_type, "omit" if legacy_box_only else box_folder_text)
     return rows, analysis.stem + selection.suffix
 
 
@@ -206,7 +208,7 @@ def generate(
     opts = render_options or DEFAULT_RENDER_OPTIONS
     bundle, stem = select_labels(
         analysis, labels=labels, scope=scope, choices=choices, numbering_preference=numbering_preference,
-        folder_generation=folder_generation, omit_box_folders=opts.box_folder_text == "omit",
+        folder_generation=folder_generation, box_folder_text=opts.box_folder_text,
     )
     if len(stem) <= 180:
         output_paths = _write_formats(bundle, output_dir, stem, formats, opts)

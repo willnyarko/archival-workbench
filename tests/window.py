@@ -59,6 +59,10 @@ with tempfile.TemporaryDirectory(prefix="workbench window ") as root:
                 "[...document.querySelectorAll('#operations button')].find(b=>b.textContent==='Make container labels')"
             )
             wait_for("document.querySelector('#options p').textContent.includes('2 boxes')")
+            box_text = "document.querySelector('[name=box_folder_text]')"
+            assert frame.evaluate_js(f"{box_text}.value") == "omit"
+            assert frame.evaluate_js(f"Array.from({box_text}.options, o => o.value).join(',')") == "omit,range,count"
+            frame.evaluate_js(f"{box_text}.value='range'; {box_text}.dispatchEvent(new Event('change')); void 0")
             click(
                 "[...document.querySelectorAll('#options button')].find(b=>b.textContent==='Preview sheets')"
             )

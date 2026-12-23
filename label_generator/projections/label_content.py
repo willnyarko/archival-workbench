@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ..content import say
 from ..cli_core.models.lrr import BoxLRR, FolderLRR
+from ..cli_core.projections.label_content import box_range_text as engine_box_text
 from .options import BoxFolderText
 
 
@@ -24,10 +25,4 @@ def ancestor_chain(row: FolderLRR) -> str:
 
 def box_range_text(row: BoxLRR, *, display: BoxFolderText = "show") -> str:
     """The folders a box holds, as a range, a single folder or a count; empty when ``display`` is ``omit``."""
-    if display == "omit":
-        return ""
-    if row.first_folder and row.last_folder:
-        return say("labels.folder_range", first=row.first_folder, last=row.last_folder)
-    if row.first_folder:
-        return say("labels.folder_single", first=row.first_folder)
-    return row.folder_count or ""
+    return engine_box_text(row.with_folder_text(display))

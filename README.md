@@ -41,7 +41,7 @@ Choose folders, boxes or both, for the whole collection, particular boxes, or to
 
 On labels, `Notes for <title>Workshop</title>` prints as “Notes for Workshop”. If a marked title is blank or malformed, the full field stays visible for review. The source spreadsheet stays unchanged.
 
-**Folder details on box labels** defaults to **Omit**. Choose **Include** to add folder counts or ranges to the box labels and box rows. Folder labels are unaffected. Standard Avery 5164 proofs and Word sheets use 10-point Arial with extra space after the repository and before the box number.
+**Folder details on box labels** defaults to **Omit**. Choose **Folder numbers or ranges** for “Folders 1–8” or **Folder count** for “8 folders”. The choice applies to previews, printed boxes and box rows. It leaves folder labels and numbering unchanged. Standard Avery 5164 proofs and Word sheets use 10-point Arial with extra space after the repository and before the box number.
 
 - **Preview sheets** shows the layout you asked for.
 - **Print these sheets** opens a print window. Print on the matching stock at 100% scale.

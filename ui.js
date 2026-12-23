@@ -231,8 +231,9 @@ async function labelControls(panel) {
     "Folder details on box labels",
     "box_folder_text",
     [
-      ["show", "Include"],
       ["omit", "Omit"],
+      ["range", "Folder numbers or ranges (Folders 1–8)"],
+      ["count", "Folder count (8 folders)"],
     ],
     "omit",
   );
@@ -270,7 +271,7 @@ async function labelControls(panel) {
   let info;
   function sync() {
     choices.parentElement.hidden = scope.value === "all";
-    numbering.disabled = types.value === "boxes" && boxText.value === "omit";
+    numbering.disabled = types.value === "boxes" && boxText.value !== "range";
     first.disabled =
       numbering.disabled || numbering.value !== "continuous" || Boolean(info?.stated_folders);
     layout.disabled = types.value === "boxes";
