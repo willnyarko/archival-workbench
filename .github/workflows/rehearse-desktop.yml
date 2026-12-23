@@ -1,0 +1,105 @@
+name: Rehearse Archival Workbench desktop updates
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  build:
+    if: github.repository == 'willnyarko/archival-workbench' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 25
+    outputs:
+      public_key: ${{ steps.assemble.outputs.public_key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test the Workbench and bundled label engine
+        run: |
+          python -m pip install -r requirements.lock pytest uv==0.11.7
+          python -m pytest -q
+      - name: Assemble and check three packages with a disposable signing key
+        id: assemble
+        run: python .github/scripts/rehearse_desktop.py --out rehearsal
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workbench-test-packages
+          path: |
+            rehearsal/latest.json
+            rehearsal/Archival-Workbench-*.zip
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+
+  verify:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: windows-x64, runner: windows-2025}
+          - {target: mac-arm64, runner: macos-15}
+          - {target: mac-x64, runner: macos-15-intel}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      TARGET: ${{ matrix.target }}
+      PUBLIC_KEY: ${{ needs.build.outputs.public_key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check the runner architecture and test the updater
+        shell: bash
+        run: |
+          [[ "$PUBLIC_KEY" =~ ^[0-9a-f]{64}$ ]]
+          python - <<'PY'
+          import os, platform
+          expected = {"windows-x64": "amd64", "mac-arm64": "arm64", "mac-x64": "x86_64"}
+          print(platform.platform(), platform.machine())
+          assert platform.machine().lower() == expected[os.environ["TARGET"]]
+          PY
+          python -m pip install -r requirements.lock pytest
+          python -m pytest -q tests/test_updates.py
+      - name: Ensure WebView2 is available on the disposable Windows runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $client = 'Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $keys = "HKLM:\SOFTWARE\WOW6432Node\$client", "HKCU:\Software\$client"
+          function Get-WebViewRuntime {
+            Get-ItemPropertyValue -Path $keys -Name pv -ErrorAction SilentlyContinue |
+              Where-Object { $_ -and $_ -ne '0.0.0.0' }
+          }
+          if (-not (Get-WebViewRuntime)) {
+            $file = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $file
+            $sig = Get-AuthenticodeSignature $file
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation,') {
+              throw 'Unexpected WebView2 installer signature'
+            }
+            Start-Process $file -ArgumentList '/silent', '/install' -Wait
+          }
+          if (-not (Get-WebViewRuntime)) { throw 'WebView2 is unavailable' }
+          Get-WebViewRuntime
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: workbench-test-packages
+          path: rehearsal
+      - name: Exercise the signed update in the native window and relaunch offline
+        shell: bash
+        run: |
+          python tests/verify_update.py --target "$TARGET" --assets rehearsal \
+            --public-key "$PUBLIC_KEY" --window
