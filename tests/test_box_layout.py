@@ -1,9 +1,11 @@
-"""Full-size box labels keep their spacing with and without folder details."""
+"""Word and HTML alignment within the folder and full-size box grids."""
 
-from label_generator.cli_core.models.lrr import BoxLRR, LrrBundle
-from label_generator.projections.html import render_box_html
+from dataclasses import replace
+
+from label_generator.cli_core.models.lrr import BoxLRR, FolderLRR, LrrBundle
+from label_generator.projections.html import render_box_html, render_folder_html
 from label_generator.projections.options import RenderOptions
-from label_generator.projections.word import render_box_docx
+from label_generator.projections.word import render_box_docx, render_folder_docx
 
 
 def test_standard_box_layout_and_optional_range():
@@ -15,6 +17,7 @@ def test_standard_box_layout_and_optional_range():
     assert [r.height.twips for r in table.rows] == [4800] * 3
     section = document.sections[0]
     assert (section.top_margin.twips, section.left_margin.twips) == (720, 225)
+    assert _top_margin(table.cell(0, 0)) == ["374"]
     lines = table.cell(0, 0).paragraphs
     assert [p.text for p in lines] == ["Example Archives", "Example papers", "MS 12",
                                       "Series II. Photographs", "Box 2"]
@@ -26,6 +29,7 @@ def test_standard_box_layout_and_optional_range():
     assert shown[-1].text == "Folders 1–3"
     bundle = LrrBundle(folders=[], boxes=[row])
     proof = render_box_html(bundle)
+    assert 'class="repository" style="padding-top:18.7pt"' in proof
     assert "Folders 1–3" not in proof and "padding-top:34.5pt" in proof
     assert "Folders 1–3" in render_box_html(bundle, options=RenderOptions(box_folder_text="show"))
 
@@ -81,3 +85,46 @@ def test_workbench_box_options_keep_folder_labels_and_row_numbers(tmp_path):
             if baseline is None:
                 baseline = folders
             assert baseline == folders
+
+
+def _top_margin(cell):
+    return cell._tc.xpath("./w:tcPr/w:tcMar/w:top/@w:w")
+
+
+def test_paired_folder_insets_follow_the_busier_side_without_moving_the_grid():
+    short = FolderLRR("Papers", "MS 12", "1", "3", None, ["Series I", "Letters"], "Title", "1934")
+    five = replace(short, collection="Papers\ncontinued")
+    six = replace(short, folder_title="One\nTwo\nThree\nFour")
+    wrapped = replace(short, folder_title="Preliminary plans for the annual exhibition " * 5)
+    batch = LrrBundle(folders=[short, five, six, wrapped] + [short] * 7)
+    doc = render_folder_docx(batch)
+    assert len(doc.tables) == 2
+    assert (doc.sections[0].top_margin.twips, doc.sections[0].left_margin.twips) == (720, 225)
+    for table in doc.tables:
+        assert [c.width.twips for c in table.columns] == [5760, 270, 5760]
+        assert [r.height.twips for r in table.rows] == [1440] * 10
+    for i, top in enumerate(("216", "144", "30", "30")):
+        left, gutter, right = doc.tables[0].rows[i].cells
+        assert _top_margin(left) == _top_margin(right) == [top]
+        assert _top_margin(gutter) == []
+    assert _top_margin(doc.tables[1].cell(0, 2)) == ["216"]
+    assert doc.tables[0].cell(2, 2).paragraphs[-1].text == "1934"
+    assert doc.tables[0].cell(2, 2).paragraphs[-1].runs[0].font.size.pt == 10
+    proof = render_folder_html(batch)
+    assert proof.count("--folder-top:10.8pt") == 8
+    assert proof.count("--folder-top:7.2pt") == 1
+    assert proof.count("--folder-top:1.5pt") == 2
+    assert "padding-top: var(--folder-top)" in proof
+
+
+def test_left_only_insets_follow_the_two_printed_cells_even_on_a_partial_sheet():
+    short = FolderLRR("Papers", "MS 12", "1", "3", None, ["Series I"], "Unprinted\n" * 6)
+    long = replace(short, collection="Papers\ncontinued\nagain")
+    batch = LrrBundle(folders=[short, long] + [short] * 19)
+    first, last = render_folder_docx(batch, layout="left").tables
+    assert _top_margin(first.cell(0, 0)) == _top_margin(first.cell(0, 2)) == ["30"]
+    assert _top_margin(first.cell(1, 2)) == _top_margin(last.cell(0, 0)) == ["216"]
+    assert last.cell(0, 2).text == ""
+    proof = render_folder_html(batch, options=RenderOptions(folder_layout="left"))
+    assert proof.count("--folder-top:1.5pt") == 1
+    assert 'class="folder-left-row" style="height:1.0in;--folder-top:10.8pt"' in proof

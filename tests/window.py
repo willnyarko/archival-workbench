@@ -75,8 +75,23 @@ with tempfile.TemporaryDirectory(prefix="workbench window ") as root:
                 time.sleep(0.1)
             assert len(webview.windows) == 2
             printer = webview.windows[1]
-            assert printer.evaluate_js("!!document.querySelector('.workbench-print button')")
-            printer.destroy()
+            try:
+                assert printer.evaluate_js("!!document.querySelector('.workbench-print button')")
+                assert printer.evaluate_js("""
+                    (() => {
+                        const rows = [...document.querySelectorAll('.folder-row .label-left')];
+                        return rows.length > 0 && rows.every(left => {
+                            const row = left.parentElement;
+                            const right = row.querySelector('.label-right');
+                            const inset = getComputedStyle(left).paddingTop;
+                            return left.offsetHeight === 96 && right.offsetHeight === 96 &&
+                                parseFloat(inset) > 0 && inset === getComputedStyle(right).paddingTop &&
+                                left.getBoundingClientRect().top === right.getBoundingClientRect().top;
+                        });
+                    })()
+                """)
+            finally:
+                printer.destroy()
 
             click("document.getElementById('close')")
             click(

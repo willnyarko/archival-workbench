@@ -47,7 +47,30 @@ def box_range_text(row: BoxLRR) -> str:
     return row.folder_count or ""
 
 
+# Insets move the text inside the stock. Never add them to the sheet margins or pitch.
+FOLDER_TOP_PT = 10.8  # 0.15 in
+BOX_EXTRA_TOP_PT = 7.2  # 0.10 in, in addition to the template's initial blank line
 BOX_LINE_PT = 11.5
+
+
+def _line_count(text: str) -> int:
+    """Allow for wrapping on a four-inch label and for explicit line breaks."""
+    return sum(max(1, len(wrap(line, 42))) for line in text.split("\n"))
+
+
+def folder_top_pt(*rows: FolderLRR, paired: bool) -> float:
+    """Use one inset for both cells, based on the busier half of the physical row."""
+    lines = 0
+    for row in rows:
+        left = (row.call_number, box_folder_line(row), row.collection, row.series)
+        lines = max(lines, sum(_line_count(s) for s in left if s))
+        if paired:
+            right = (ancestor_chain(row), row.folder_title, row.folder_dates)
+            lines = max(lines, sum(_line_count(s) for s in right if s))
+    # Six single-spaced lines of 10 pt Arial use 69 of the available 72 points.
+    if lines >= 6:
+        return 1.5
+    return 7.2 if lines == 5 else FOLDER_TOP_PT
 
 
 def full_box_lines(row: BoxLRR, folders: str) -> list[tuple[str, str, float]]:
@@ -70,6 +93,10 @@ def full_box_lines(row: BoxLRR, folders: str) -> list[tuple[str, str, float]]:
 
     # Reserve room for a range even when hidden. Reduce whitespace first
     # for long descriptions that could wrap on a four-inch label.
-    extra = sum(max(0, len(wrap(text, 42)) - 1) for _, text, _ in fields)
-    blank = min(BOX_LINE_PT, max(0, (240 - (6 + extra) * BOX_LINE_PT) / 10))
-    return [(key, text, count * blank) for key, text, count in fields]
+    extra = sum(_line_count(text) - 1 for _, text, _ in fields)
+    space = max(0, 240 - (6 + extra) * BOX_LINE_PT)
+    blank = min(BOX_LINE_PT, space / 10)
+    # Keep the existing gaps. Use only remaining room to move the whole block.
+    offset = min(BOX_EXTRA_TOP_PT, max(0, space - 10 * blank))
+    return [(key, text, count * blank + (offset if key == "repository" else 0))
+            for key, text, count in fields]

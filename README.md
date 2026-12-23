@@ -46,8 +46,10 @@ On labels, `Notes for <title>Workshop</title>` prints as â€œNotes for Workshopâ€
 **Note 305** flags a numbered folder on a parent description when no folder row matches that box and folder. Open the note beside **Print these sheets** or read it with the results of **Generate labels**. Compare the entries with the physical folders before printing. The note leaves the sheets and numbering unchanged.
 
 - **Preview sheets** shows the layout you asked for.
-- **Print these sheets** opens a print window. Print on the matching stock at 100% scale.
+- **Print these sheets** opens a print window. Turn off headers, footers and automatic scaling.
 - **Generate labels** writes the selected Word sheets, CSV rows, HTML proofs and Excel workbooks. The Excel and CSV files contain the label data, row by row.
+
+Print a test page on plain US Letter paper at **Actual size (100%)** with **Fit to page** off. Hold it against the matching Avery sheet and compare both columns at the top and bottom. Check that long titles and their dates fit before you load label stock.
 
 ### Saving
 

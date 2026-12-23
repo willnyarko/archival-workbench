@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ..cli_core.projections.label_content import BOX_LINE_PT, full_box_lines
+from ..cli_core.projections.label_content import BOX_LINE_PT, folder_top_pt, full_box_lines
 from ..lrr.box_format import STOCKS, group_boxes_by_format
 from ..cli_core.models.lrr import BoxLRR, FolderLRR, LrrBundle
 from ..content import say
@@ -131,7 +131,8 @@ def _render_folder_left(folders: list[FolderLRR], spec: dict) -> str:
                     cells.append(_folder_left_cell_html(chunk[idx]))
                 else:
                     cells.append(_empty_left_cell())
-            row_html.append(_folder_left_row_html(cells[0], cells[1], spec))
+            top = folder_top_pt(*chunk[r * cols : (r + 1) * cols], paired=False)
+            row_html.append(_folder_left_row_html(cells[0], cells[1], spec, top))
         pages.append(f'<div class="sheet folder-left">{"".join(row_html)}</div>')
     return "".join(pages)
 
@@ -175,10 +176,10 @@ def _render_box_pages(
     return "".join(pages)
 
 
-def _folder_left_row_html(left: str, right: str, spec: dict) -> str:
+def _folder_left_row_html(left: str, right: str, spec: dict, top: float) -> str:
     h, g = spec["label_height_in"], spec["gutter_in"]
     return (
-        f'<div class="folder-left-row" style="height:{h}in">'
+        f'<div class="folder-left-row" style="height:{h}in;--folder-top:{top:g}pt">'
         f"{left}<div class=\"gutter\" style=\"width:{g}in\"></div>{right}</div>"
     )
 
@@ -245,7 +246,7 @@ def _folder_regular_row_html(row: FolderLRR, spec: dict) -> str:
       <div class="dates">{_esc(row.folder_dates)}</div>
     </div>"""
     return (
-        f'<div class="folder-row" style="height:{h}in">'
+        f'<div class="folder-row" style="height:{h}in;--folder-top:{folder_top_pt(row, paired=True):g}pt">'
         f"{left}<div class=\"gutter\" style=\"width:{g}in\"></div>{right}</div>"
     )
 
@@ -362,6 +363,13 @@ def _html_document(spec: dict, title: str, body: str, *, vertical: bool) -> str:
   .label-left, .label-right {{ box-sizing: border-box; padding: {proof["label_padding_in"]}in; overflow: hidden; }}
   .label-left {{ border: {proof["cut_guide"]}; border-right: none; }}
   .label-right {{ border: {proof["cut_guide"]}; border-left: none; }}
+  .folder-row .label-left, .folder-row .label-right, .folder-left-row .left-only {{
+    padding-top: var(--folder-top);
+    padding-bottom: 0;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }}
+  .label-left > div, .label-right > div, .left-only > div {{ white-space: pre-line; }}
   .box-label {{
     text-align: center;
     display: flex;

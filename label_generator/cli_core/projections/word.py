@@ -15,7 +15,9 @@ from docx.table import _Cell
 
 from label_generator.cli_core.lrr.box_kinds import STOCKS, group_boxes_by_kind
 from label_generator.cli_core.models.lrr import BoxLRR, FolderLRR, LrrBundle
-from label_generator.cli_core.projections.label_content import BOX_LINE_PT, ancestor_chain, box_folder_line, box_heading, box_range_text, full_box_lines
+from label_generator.cli_core.projections.label_content import (
+    BOX_LINE_PT, ancestor_chain, box_folder_line, box_heading, box_range_text, folder_top_pt, full_box_lines,
+)
 from label_generator.cli_core.projections.label_sheets import FOLDER_SHEET, SHEET_SPECS
 from label_generator.cli_core.projections.options import DEFAULT_RENDER_OPTIONS, BoxKind, RenderOptions
 from label_generator.cli_core.projections.typography import typography
@@ -133,14 +135,23 @@ def _slot(spec: dict, i: int) -> tuple[int, int]:
 def _paginate_folder_regular(doc: Document, spec: dict, items: list[FolderLRR]) -> None:
     for table, chunk in _sheets(doc, spec, items, spec["rows"]):
         for i, item in enumerate(chunk):
-            _fill_folder_left_cell(table.cell(i, 0), item)
-            _fill_folder_right_cell(table.cell(i, 2), item)
+            top = folder_top_pt(item, paired=True)
+            left, _, right = table.rows[i].cells
+            _cell_margins(left, top=top)
+            _cell_margins(right, top=top)
+            _fill_folder_left_cell(left, item)
+            _fill_folder_right_cell(right, item)
 
 
 def _paginate_folder_left(doc: Document, spec: dict, items: list[FolderLRR]) -> None:
     for table, chunk in _sheets(doc, spec, items, spec["cols"] * spec["rows"]):
-        for i, item in enumerate(chunk):
-            _fill_folder_left_cell(table.cell(*_slot(spec, i)), item)
+        for i in range(0, len(chunk), spec["cols"]):
+            row = chunk[i : i + spec["cols"]]
+            top = folder_top_pt(*row, paired=False)
+            for j, item in enumerate(row):
+                cell = table.cell(*_slot(spec, i + j))
+                _cell_margins(cell, top=top)
+                _fill_folder_left_cell(cell, item)
 
 
 def _paginate_boxes(doc: Document, spec: dict, items: list[BoxLRR], *, vertical: bool, type_: dict) -> None:
@@ -215,16 +226,20 @@ def _fill_box_cell(cell: _Cell, row: BoxLRR, t: dict) -> None:
         _line(cell, folders, type_=t, center=True)
 
 
-def _fill_full_box(cell: _Cell, row: BoxLRR, face: dict) -> None:
-    lines = full_box_lines(row, box_range_text(row))
-    # Word can suppress paragraph space before the first line in a cell.
+def _cell_margins(cell: _Cell, **points: float) -> None:
+    """Use cell margins because Word can suppress space before a first paragraph."""
     margins = OxmlElement("w:tcMar")
-    for side, value in (("top", lines[0][2]), ("left", 8), ("right", 8)):
+    for side, value in points.items():
         margin = OxmlElement(f"w:{side}")
         margin.set(qn("w:w"), str(Pt(value).twips))
         margin.set(qn("w:type"), "dxa")
         margins.append(margin)
     cell._tc.get_or_add_tcPr().append(margins)
+
+
+def _fill_full_box(cell: _Cell, row: BoxLRR, face: dict) -> None:
+    lines = full_box_lines(row, box_range_text(row))
+    _cell_margins(cell, top=lines[0][2], left=8, right=8)
     for i, (_, text, _) in enumerate(lines):
         _line(cell, text, type_=face, center=True, first=i == 0)
         fmt = cell.paragraphs[-1].paragraph_format
