@@ -1,0 +1,58 @@
+name: Verify Archival Workbench draft
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.repository == 'willnyarko/archival-workbench' && github.ref_type == 'tag'
+    environment: workbench-release
+    # GitHub restricts access to drafts to callers with push access.
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: mac-arm64
+            runner: macos-15
+          - target: mac-x64
+            runner: macos-15-intel
+          - target: windows-x64
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      PUBLIC_KEY: ${{ vars.ARCHIVAL_WORKBENCH_UPDATE_PUBLIC_KEY }}
+    steps:
+      - name: Require an existing version tag and the Workbench public key
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$PUBLIC_KEY" =~ ^[0-9a-f]{64}$ ]]
+      - name: Retrieve only this platform's signed draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern latest.json --pattern "Archival-Workbench-$TARGET.zip" --dir "$RUNNER_TEMP/assets"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the tagged source and run the updater tests
+        run: |
+          test "v$(python -c 'from workbench_updates import VERSION; print(VERSION)')" = "$GITHUB_REF_NAME"
+          python -m pip install -r requirements.lock pytest
+          python -m pytest -q tests/test_updates.py
+      - name: Exercise the signed package and native window in a disposable profile
+        run: |
+          python tests/verify_update.py --target "$TARGET" --assets "$RUNNER_TEMP/assets" \
+            --public-key "$PUBLIC_KEY" --window
