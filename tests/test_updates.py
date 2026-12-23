@@ -182,10 +182,15 @@ def test_reject_unsafe_archive_members(tmp_path, app, member):
     archive = tmp_path / "download.zip"
     with ZipFile(archive, "w") as z:
         z.writestr(NAME + "/a", "one")
-        info = ZipInfo(NAME + "/" + member)
+        raw_name = NAME + "/" + member
+        info = ZipInfo(raw_name)
+        # ZipInfo normalizes backslashes on Windows before the writer sees them.
+        info.filename = raw_name
         if member == "link":
             info.external_attr = (stat.S_IFLNK | 0o777) << 16
         z.writestr(info, "two")
+    with ZipFile(archive) as z:
+        assert z.infolist()[-1].orig_filename == raw_name
     with pytest.raises(ValueError):
         extract(archive, app)
     assert not (tmp_path / "escape").exists()
