@@ -1,9 +1,17 @@
 bottle==0.13.5
     # via pywebview
-cffi==2.1.1 ; sys_platform == 'win32'
-    # via clr-loader
+certifi==2026.11.20
+    # via -r requirements.in
+cffi==2.1.1 ; (platform_python_implementation != 'PyPy' and sys_platform == 'darwin') or sys_platform == 'win32'
+    # via
+    #   clr-loader
+    #   cryptography
 clr-loader==0.3.1 ; sys_platform == 'win32'
     # via pythonnet
+cryptography==48.0.1 ; sys_platform == 'darwin'
+    # via -r requirements.in
+cryptography==51.0.1 ; sys_platform == 'win32'
+    # via -r requirements.in
 et-xmlfile==2.0.0
     # via openpyxl
 lxml==6.2.0
@@ -18,7 +26,7 @@ pillow==13.0.0
     # via -r requirements.in
 proxy-tools==0.1.0
     # via pywebview
-pycparser==3.12 ; implementation_name != 'PyPy' and sys_platform == 'win32'
+pycparser==3.12 ; (implementation_name != 'PyPy' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin') or (implementation_name != 'PyPy' and sys_platform == 'win32')
     # via cffi
 pyobjc-core==13.1 ; sys_platform == 'darwin'
     # via

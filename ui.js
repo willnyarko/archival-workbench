@@ -463,7 +463,107 @@ for (const [key, name] of [
     }),
   );
 }
+// The window can work offline. Only the installed Workbench launcher offers updates.
+function updateControls() {
+  const panel = el("update-panel");
+  const check = el("check-updates");
+  const install = el("install-update");
+  const later = el("defer-update");
+  const confirmation = el("confirm-restart");
+  let manual = false;
+  let timer;
+  let installing = false;
+
+  function locked(value) {
+    installing = value;
+    document.querySelector("main").inert = value || busy;
+    el("templates").disabled = value;
+  }
+
+  function render(status) {
+    if (!status) return;
+    const phase = status.state;
+    const offered = phase === "available" || phase === "error";
+    const working = ["downloading", "verifying", "restarting"].includes(phase);
+    let text = "";
+    if (offered) {
+      text = "Archival Workbench " + status.version + " is available.";
+    } else if (phase === "downloading") {
+      text = "Downloading Archival Workbench " + status.version + " (" + status.mb + " MB)…";
+    } else if (phase === "verifying") {
+      text = "Checking the downloaded application…";
+    } else if (phase === "restarting") {
+      text = "Opening the updated application…";
+    } else if (manual && phase === "checking") {
+      text = "Checking for updates…";
+    } else if (manual && phase === "current") {
+      text = "You’re using the latest version of Archival Workbench.";
+    } else if (manual && phase === "unavailable") {
+      text = "Couldn’t verify an update. You can keep working and check again later.";
+    } else if (status.restored && phase === "idle") {
+      text = "The update didn’t open. Archival Workbench " + status.current + " is running again.";
+    }
+    el("app-version").textContent = "Version " + status.current;
+    el("update-title").textContent = text;
+    el("release-notes").textContent = offered ? status.notes : "";
+    el("update-hint").textContent = phase === "error"
+      ? "Installation failed. Your work is still open. Check your connection and available space, then retry."
+      : offered ? "Save your results before restarting." : "";
+    install.textContent = phase === "error" ? "Retry installation" : "Install and restart";
+    el("update-actions").hidden = !offered;
+    panel.hidden = !text;
+    check.hidden = phase === "disabled";
+    check.disabled = phase === "checking" || working;
+    install.disabled = later.disabled = false;
+    if (installing || working) locked(working);
+    if (phase === "checking" || working) {
+      timer = setTimeout(() => request("update_status"), 500);
+    }
+  }
+
+  async function request(method) {
+    clearTimeout(timer);
+    check.disabled = install.disabled = later.disabled = true;
+    try {
+      render(await api()[method]());
+    } catch (err) {
+      locked(false);
+      check.disabled = install.disabled = later.disabled = false;
+      el("update-hint").textContent = method === "install_update"
+        ? err.message || "Couldn’t start the update."
+        : "Couldn’t check for updates. You can continue working.";
+      panel.hidden = !manual && method !== "install_update";
+    }
+  }
+
+  function restart() {
+    if (busy || installing) return;
+    locked(true);
+    request("install_update");
+  }
+  check.onclick = () => {
+    manual = true;
+    request("check_updates");
+  };
+  install.onclick = () => {
+    if (busy) {
+      el("update-hint").textContent = "Wait for the current action to finish, then save your results.";
+      return;
+    }
+    if (source || runs.length) confirmation.showModal();
+    else restart();
+  };
+  el("restart-confirmed").onclick = () => {
+    confirmation.close();
+    restart();
+  };
+  el("keep-working").onclick = () => confirmation.close();
+  later.onclick = () => request("defer_update");
+  request("window_opened");
+}
+
 el("choose").disabled = true;
 window.addEventListener("pywebviewready", () => {
   el("choose").disabled = false;
+  updateControls();
 });

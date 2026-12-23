@@ -37,10 +37,31 @@ class Run:
 
 
 class Desktop:
-    def __init__(self, resources, scratch):
+    def __init__(self, resources, scratch, updates=None):
+        self._updates = updates
         self._model = Workbench(resources, scratch)
         self._runs = {}
         self._lock = RLock()
+
+    def window_opened(self):
+        return self._updates.opened() if self._updates else None
+
+    def update_status(self):
+        return self._updates.status() if self._updates else None
+
+    def check_updates(self):
+        return self._updates.check() if self._updates else None
+
+    def defer_update(self):
+        return self._updates.defer() if self._updates else None
+
+    def install_update(self):
+        if not self._updates:
+            return None
+        with self._lock:
+            if len(webview.windows) > 1:
+                raise ValueError("Close the print window before restarting Archival Workbench.")
+            return self._updates.install()
 
     def _dialog(self, mode, **kwargs):
         selection = webview.windows[0].create_file_dialog(mode, **kwargs)

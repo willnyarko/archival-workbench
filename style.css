@@ -289,3 +289,40 @@ td {
 [hidden] {
   display: none !important;
 }
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted-ink);
+  font-size: 14px;
+  padding: 0 20px 20px;
+}
+#update-panel {
+  background: var(--blue-tint);
+  padding: 16px max(4vw, 28px);
+  border-bottom: 1px solid var(--divider);
+  line-height: 1.5;
+}
+#update-title {
+  color: var(--yale-blue);
+}
+#release-notes {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-height: 9em;
+  overflow-y: auto;
+}
+#update-hint:not(:empty),
+#update-actions {
+  margin-top: 8px;
+}
+#update-actions button + button,
+#confirm-restart button + button {
+  margin-left: 6px;
+}
+#confirm-restart {
+  width: min(480px, 90vw);
+  height: fit-content;
+  padding: 24px;
+}

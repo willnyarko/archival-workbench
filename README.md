@@ -55,6 +55,16 @@ Print a test page on plain US Letter paper at **Actual size (100%)** with **Fit 
 
 You can save a single run or the whole session, and every save goes into a new folder. When preparation stops, its findings appear in the window and the import file is withheld. Your source files remain as they were. Save the results you need before you close the window.
 
+## Desktop updates
+
+If you have an earlier version without **Check for updates**, install the first update-enabled Workbench package for your computer once. Keep that application in place and open it as usual.
+
+Workbench checks its own [GitHub Releases](https://github.com/willnyarko/archival-workbench/releases) when the window opens. You can also choose **Check for updates** at the bottom of the window. The check sends no collection files or label data. All local work remains available offline.
+
+Read the changes and choose **Remind me later** to keep working. To update, save any results you want to keep, close the print window and choose **Install and restart**. The new session starts with no files open. If the new window fails to open, the previous version reopens. The update includes both spreadsheet workflows and the label tools inside Workbench. Standalone Label Generator updates separately.
+
+See [Releasing Archival Workbench](RELEASING.md) for building, testing and signing. Local builds without a public key skip network checks.
+
 ## How it is maintained
 
 The window calls a local Python workflow directly. The two maintained spreadsheet routes are in `routes/`, and the build includes their executable XSLT, schemas, vocabularies, fonts and templates. The label engine, with its readers, selection rules, layout settings and writers, is in `label_generator/`; `label_generator/cli_core/` is a copy of the command-line engine from my Label Generator project.

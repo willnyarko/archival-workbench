@@ -13,6 +13,15 @@
       <div class="brand">Archival Workbench</div>
       <button id="templates" class="quiet">Spreadsheet templates</button>
     </header>
+    <aside id="update-panel" aria-label="Application update" hidden>
+      <strong id="update-title" role="status"></strong>
+      <div id="release-notes"></div>
+      <div id="update-hint" role="status"></div>
+      <div id="update-actions" hidden>
+        <button id="install-update" class="primary">Install and restart</button>
+        <button id="defer-update">Remind me later</button>
+      </div>
+    </aside>
     <main>
       <section aria-labelledby="source-heading" class="intake">
         <div>
@@ -55,6 +64,16 @@
         </div>
       </div>
     </main>
+    <footer>
+      <span id="app-version"></span>
+      <button id="check-updates" class="quiet" hidden>Check for updates</button>
+    </footer>
+    <dialog id="confirm-restart" aria-labelledby="restart-title">
+      <h2 id="restart-title">Restart Archival Workbench?</h2>
+      <p>Restarting closes this session. Any results you haven’t saved will be lost.</p>
+      <button id="keep-working" autofocus>Keep working</button>
+      <button id="restart-confirmed" class="primary">Install and restart</button>
+    </dialog>
     <dialog id="preview">
       <div class="section-head">
         <h2 id="preview-title"></h2>
