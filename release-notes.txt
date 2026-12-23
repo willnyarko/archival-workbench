@@ -1,4 +1,6 @@
-Choose folder numbers, ranges or counts on box labels. Folder details stay off by default.
-Review numbered parent folders that may need a separate label.
-Folder and full-size box labels have more space above the text.
-Check for Workbench updates from the window.
+Install Archival Workbench 0.3.0 manually once. Then use Check for updates.
+
+- Box labels omit folder details by default. You can add numbers, ranges or counts.
+- Note 305 flags unmatched folders on parent descriptions for review.
+- Folder and full-size box labels have more space above the text.
+- Labels keep the full native CSV field visible when a title tag is blank.
