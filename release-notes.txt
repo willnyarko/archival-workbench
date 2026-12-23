@@ -1,0 +1,4 @@
+Choose folder numbers, ranges or counts on box labels. Folder details stay off by default.
+Review numbered parent folders that may need a separate label.
+Folder and full-size box labels have more space above the text.
+Check for Workbench updates from the window.

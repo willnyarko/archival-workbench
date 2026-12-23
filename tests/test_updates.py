@@ -13,6 +13,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import pytest
 
+import release_desktop
 from workbench_updates import FEED, NAME, RELEASES, TARGETS, VERSION, filename, launcher, release
 from workbench_updates.bundle import Bundle, extract
 from workbench_updates.channel import Channel
@@ -217,6 +218,15 @@ def test_hung_trial_cannot_become_active(tmp_path, app, monkeypatch):
     monkeypatch.setattr(launcher, "command", lambda *args: [sys.executable, "-c", "import time;time.sleep(30)"])
     assert launcher.try_version(app, tmp_path, slot, "", [], os.environ.copy(), 0.05) is None
     assert not (tmp_path / "active").exists() and not slot.exists()
+
+
+def test_incomplete_or_wrong_tag_cannot_produce_release(tmp_path, key):
+    out = tmp_path / "assets"
+    with pytest.raises(ValueError):
+        release_desktop.prepare(tmp_path, out, "v0.0.0", "Notes", key)
+    with pytest.raises(FileNotFoundError):
+        release_desktop.prepare(tmp_path, out, "v" + VERSION, "Notes", key)
+    assert not out.exists()
 
 
 def test_hash_failure_precedes_extraction(app, monkeypatch, key, tmp_path):

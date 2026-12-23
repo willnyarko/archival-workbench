@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from workbench_updates import NAME, VERSION, TARGETS, release
+
 ROOT = Path(__file__).resolve().parent
 LABEL_FILES = (
     "__init__.py",
@@ -21,12 +23,6 @@ LABEL_FILES = (
     "projections",
     "lrr/box_format.py",
 )
-TARGETS = {
-    "mac-arm64": "aarch64-apple-darwin",
-    "mac-x64": "x86_64-apple-darwin",
-    "windows-x64": "x86_64-pc-windows-msvc",
-}
-NAME = "Archival Workbench"
 
 
 def copy(source, destination):
@@ -58,6 +54,8 @@ def assemble(args, stage):
         "schema-report.xsl",
     ):
         copy(ROOT / file, app / file)
+    for file in ("__init__.py", "bundle.py", "channel.py", "launcher.py", "release.py"):
+        copy(ROOT / "workbench_updates" / file, app / "workbench_updates" / file)
     for file in LABEL_FILES:
         copy(args.labels / "label_generator" / file, app / "label_generator" / file)
     for route in ("yale-custom", "aspace-native"):
@@ -112,6 +110,8 @@ def assemble(args, stage):
             "uv",
             "pip",
             "install",
+            "--only-binary", "cryptography",
+            "--only-binary", "cffi",
             "--target",
             str(resources / "python" / site),
             "--python-version",
@@ -158,8 +158,8 @@ def assemble(args, stage):
                     "CFBundleExecutable": NAME,
                     "CFBundlePackageType": "APPL",
                     "CFBundleIdentifier": "io.archivalworkbench.desktop",
-                    "CFBundleShortVersionString": "0.2.0",
-                    "CFBundleVersion": "2",
+                    "CFBundleShortVersionString": VERSION,
+                    "CFBundleVersion": VERSION,
                     "NSHighResolutionCapable": True,
                 }
             )
@@ -172,7 +172,11 @@ def assemble(args, stage):
                     file.read_bytes()
                 ).hexdigest()
     copy(ROOT / "requirements.lock", resources / "requirements.lock")
-    (resources / "build.json").write_text(json.dumps({"target": args.target, "sha256": inventory}, indent=2))
+    record = {
+        "application": NAME, "version": VERSION, "target": args.target, "sha256": inventory,
+        "update": release.settings(args.update_public_key) if args.update_public_key is not None else None,
+    }
+    (resources / "build.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
     return top
 
 
@@ -185,7 +189,13 @@ def main():
     parser.add_argument(
         "--labels", type=Path, default=ROOT
     )
+    parser.add_argument("--update-public-key", help="Workbench Ed25519 public key, 64 lowercase hex digits")
     args = parser.parse_args()
+    if args.update_public_key is not None:
+        try:
+            release.settings(args.update_public_key)
+        except ValueError as exc:
+            parser.error(str(exc))
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output) as temporary:
         top = assemble(args, Path(temporary))
