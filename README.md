@@ -6,10 +6,23 @@ I built Archival Workbench for the archives assistants and archivists who prepar
 
 ### Opening it
 
-- **Mac:** open **Archival Workbench.app**.
-- **Windows:** extract the whole ZIP to a folder you can write to, then open **Archival Workbench.exe**, keeping it beside its resources folder. The Windows version requires the Microsoft Edge WebView2 runtime and the .NET Framework.
+Install **Archival Workbench 0.3.0** manually once to receive future updates in the app. If you have an older copy, save your results, close Workbench and keep that copy in a separate folder until the new one works.
 
-The Java and Python runtimes, the XML processors and the label rules are all packaged inside. The builds are unsigned, so the first launch shows a warning. On a Mac, try to open the application once, then choose **Open Anyway** in System Settings > Privacy & Security. On Windows, choose **More info**, then **Run anyway**.
+Use the download your unit provides or go to [Archival Workbench releases](https://github.com/willnyarko/archival-workbench/releases). For **v0.3.0**, choose one ZIP under **Assets**. Skip `latest.json` and the source code archives. Extract the ZIP into a folder where you can save files.
+
+| Computer | Download | How to open it |
+| --- | --- | --- |
+| Windows x64 | `Archival-Workbench-windows-x64.zip` | Choose **Extract All**. Open the extracted `Archival Workbench` folder and double-click `Archival Workbench.exe`. Keep the `resources` folder beside the EXE. |
+| Mac with Apple silicon | `Archival-Workbench-mac-arm64.zip` | Extract the ZIP in Finder and open `Archival Workbench.app`. |
+| Mac with Intel processor | `Archival-Workbench-mac-x64.zip` | Extract the ZIP in Finder and open `Archival Workbench.app`. |
+
+On Windows, look for an x64 processor under **Settings > System > About > System type**. On a Mac, open the Apple menu and choose [About This Mac](https://support.apple.com/en-us/116943). Look for **Chip** (Apple silicon) or **Processor** (Intel).
+
+Windows requires Microsoft Edge WebView2 and .NET Framework. Workbench includes Python, Java, the XML processors and the label tools. You can run it without installing oXygen or standalone Label Generator.
+
+**If a security warning appears or the app is blocked**, stop and contact IT. Windows may flag an unknown publisher. The Mac app is unnotarized. Report the file name, operating system and warning text without collection details. Leave security settings in place.
+
+Look for **Version 0.3.0** and **Check for updates** at the bottom of the window. Keep the extracted app in place and open it with the same shortcut or launcher each time.
 
 ### What you can open
 
@@ -57,11 +70,13 @@ You can save a single run or the whole session, and every save goes into a new f
 
 ## Desktop updates
 
-If you have an earlier version without **Check for updates**, install the first update-enabled Workbench package for your computer once. Keep that application in place and open it as usual.
+Workbench checks [GitHub Releases](https://github.com/willnyarko/archival-workbench/releases) when you open it. To check again, choose **Check for updates** at the bottom of the window. You can keep working offline. Update checks send no collection files or label data.
 
-Workbench checks its own [GitHub Releases](https://github.com/willnyarko/archival-workbench/releases) when the window opens. You can also choose **Check for updates** at the bottom of the window. The check sends no collection files or label data. All local work remains available offline.
+1. Read the changes. To keep working, choose **Remind me later**.
+2. Before updating, save any results you need and close the print window. Choose **Install and restart** and confirm if asked. Workbench verifies the signed update information and checks the download.
+3. The new session starts with no files open. Check the version at the bottom of the window. If the update fails to start, the previous working version reopens.
 
-Read the changes and choose **Remind me later** to keep working. To update, save any results you want to keep, close the print window and choose **Install and restart**. The new session starts with no files open. If the new window fails to open, the previous version reopens. The update includes both spreadsheet workflows and the label tools inside Workbench. Standalone Label Generator updates separately.
+Each update includes both spreadsheet workflows and the label tools inside Workbench. Standalone Label Generator updates separately.
 
 See [Releasing Archival Workbench](RELEASING.md) for building, testing and signing. Local builds without a public key skip network checks.
 
