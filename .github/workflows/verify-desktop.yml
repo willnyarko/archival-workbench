@@ -65,6 +65,30 @@ jobs:
           test "v$(python -c 'from workbench_updates import VERSION; print(VERSION)')" = "$GITHUB_REF_NAME"
           python -m pip install -r requirements.lock pytest
           python -m pytest -q tests/test_updates.py
+      - name: Ensure WebView2 is available on the disposable Windows runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $client = 'Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $keys = "HKLM:\SOFTWARE\WOW6432Node\$client", "HKCU:\Software\$client"
+          function Get-WebViewRuntime {
+            Get-ItemPropertyValue -Path $keys -Name pv -ErrorAction SilentlyContinue |
+              Where-Object { ($_ -as [version]) -gt [version]'0.0.0.0' } |
+              Select-Object -First 1
+          }
+          $runtime = Get-WebViewRuntime
+          if (-not $runtime) {
+            $file = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $file
+            $sig = Get-AuthenticodeSignature $file
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '(^|,\s*)O=Microsoft Corporation(,|$)') {
+              throw 'Unexpected WebView2 installer signature'
+            }
+            Start-Process $file -ArgumentList '/silent', '/install' -Wait
+            $runtime = Get-WebViewRuntime
+          }
+          if (-not $runtime) { throw 'WebView2 is unavailable' }
+          Write-Host "WebView2 $runtime"
       - name: Exercise the signed package and native window in a disposable profile
         run: |
           python tests/verify_update.py --target "$TARGET" --assets "$RUNNER_TEMP/assets" \
