@@ -39,6 +39,8 @@ If a Yale Custom CSV is missing its collection title or call number, choose **Co
 
 Choose folders, boxes or both, for the whole collection, particular boxes, or top-level groups. Numbering, first folder, layout, label stock, collection identity, and folder lists on box labels are all adjustable.
 
+On labels, `Notes for <title>Workshop</title>` prints as “Notes for Workshop”. If a marked title is blank or malformed, the full field stays visible for review. The source spreadsheet stays unchanged.
+
 **Folder details on box labels** defaults to **Omit**. Choose **Include** to add folder counts or ranges to the box labels and box rows. Folder labels are unaffected. Standard Avery 5164 proofs and Word sheets use 10-point Arial with extra space after the repository and before the box number.
 
 - **Preview sheets** shows the layout you asked for.

@@ -30,9 +30,12 @@ def test_spreadsheet_titles_on_labels(tmp_path, native):
         "<title>Outer <title>inner</title></title>",
         "<title>Work</title> and <unknown>text</unknown>",
         "<title></title>",
+        "<title>   </title>",
+        "Notes for <title>Work</title> and <title> \t </title>",
     ]
     if native:
         unchanged.append("<title>A & B</title>")
+        unchanged.append("<title>&#32;</title>")
     with source.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(columns)

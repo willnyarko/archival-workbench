@@ -40,6 +40,10 @@ def _display_title(value: str, kind: str) -> str:
         title = ElementTree.fromstring(f"<label>{value}</label>")
     except ElementTree.ParseError:
         return value
+    # Check after XML decoding so a character reference for a space also counts.
+    # Keep the whole field visible for review if any marked title is blank.
+    if any(not (span.text or "").strip() for span in title):
+        return value
     return "".join(title.itertext())
 
 
