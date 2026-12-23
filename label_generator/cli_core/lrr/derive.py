@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Optional
+from typing import Iterator, Optional
 
 from label_generator.cli_core.content import say
-from label_generator.cli_core.lrr.numbering import apply_numbering, stated_scheme
-from label_generator.cli_core.models.lrr import MISSING_BOX_SENTINEL, BoxLRR, FolderLRR, LrrBundle, NumberingScheme
+from label_generator.cli_core.lrr.numbering import _normalize_declared_folder, apply_numbering, stated_scheme
+from label_generator.cli_core.models.lrr import MISSING_BOX_SENTINEL, BoxLRR, FolderLRR, LrrBundle, NumberingScheme, ParentFolder
 from label_generator.cli_core.models.ycar import Container, YcarComponent, YcarRecord
 
 
@@ -48,6 +48,8 @@ def derive_lrr(
     repository = record.repository_display()
     box_sources: list[_BoxSource] = []
     group_numbers: dict[Optional[int], int] = {}
+    checked_parents: set[int] = set()
+    parent_folders: list[ParentFolder] = []
 
     for ancestors, terminal in record.terminal_components():
         ancestor_values = _project_ancestors(ancestors)
@@ -55,6 +57,12 @@ def derive_lrr(
         if root not in group_numbers:
             bundle.aggregates.append(ancestor_values[0] if ancestors else None)
             group_numbers[root] = len(bundle.aggregates)
+        # Read each parent's own assignments once, even with many leaves below it.
+        # Only the terminal component supplies containers for the label rows.
+        for parent in ancestors:
+            if parent.containers and id(parent) not in checked_parents:
+                checked_parents.add(id(parent))
+                parent_folders.extend(_parent_folders(parent, group_numbers[root]))
         indicator = _box_number(terminal.containers)
         source = _BoxSource(
             box=indicator or MISSING_BOX_SENTINEL,
@@ -72,6 +80,13 @@ def derive_lrr(
     apply_numbering(bundle.folders, bundle.numbering, first_folder)
     bundle.folders.sort(key=_sort_key)
     bundle.folders = _one_label_per_folder(bundle.folders)
+    if parent_folders:
+        # Check the final whole collection before selecting boxes, series or label types.
+        # A placeholder numbered 10001 cannot stand for a real box numbered 10001.
+        covered = {(box_key(row.box), row.folder) for row in bundle.folders if not row.placeholder_box}
+        bundle.parent_folders_to_review = [
+            item for item in parent_folders if (item.box, item.folder) not in covered
+        ]
     bundle.stated_folders = sum(id(row) in stated for row in bundle.folders)
     bundle.boxes = _build_boxes(
         box_sources,
@@ -90,6 +105,27 @@ def derive_lrr(
 def box_key(raw: str) -> str:
     """A box number as box labels show it, without a leading "Box "."""
     return str(raw or "").replace("Box ", "").strip()
+
+
+def _parent_folders(parent: YcarComponent, aggregate: int) -> Iterator[ParentFolder]:
+    """Use explicit box and folder pairs only. Never infer a location from an extent."""
+    # A typed volume or item in a spreadsheet is not an explicit box or folder.
+    containers = [c for c in parent.containers if not c.declared_kind or c.declared_kind == c.kind]
+    boxes = [c for c in containers if c.kind == "box"]
+    if not boxes:
+        return
+    for container in containers:
+        if container.kind != "folder":
+            continue
+        number = _normalize_declared_folder(container.indicator)
+        if not re.fullmatch(r"[0-9]+[A-Za-z]*", number):
+            continue
+        # Respect explicit EAD links. A sheet or unlinked EAD needs a unique box.
+        matches = boxes
+        if container.parent_id:
+            matches = [box for box in boxes if box.container_id == container.parent_id]
+        if len(matches) == 1 and (box := box_key(matches[0].indicator)):
+            yield ParentFolder(box, number, aggregate, len(parent.children))
 
 
 def _build_boxes(

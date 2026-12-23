@@ -84,10 +84,13 @@ def read_sheet(path: Path, kind: str, *, header_rows: int | None = None) -> Ycar
             comp.dates.append(DateValue("inclusive", date))
         if row.get("box"):
             top_type = row.get("box_type", "").lower()
-            comp.containers.append(Container("folder" if top_type == "folder" else "box", row["box"],
-                                             (row.get("profile") or top_type).lower() or None))
+            comp.containers.append(Container(
+                "folder" if top_type == "folder" else "box", row["box"],
+                (row.get("profile") or top_type).lower() or None, declared_kind=top_type or None,
+            ))
         if row.get("folder"):
-            comp.containers.append(Container("folder", row["folder"], row.get("folder_type", "").lower() or None))
+            child_type = row.get("folder_type", "").lower() or None
+            comp.containers.append(Container("folder", row["folder"], child_type, declared_kind=child_type))
         if row.get("extent") and row["extent"] != "0":
             comp.extents.append(Extent(kind="extent", quantity=row["extent"], unit=row.get("extent_unit", "")))
         try:

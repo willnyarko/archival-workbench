@@ -333,6 +333,8 @@ def _extract_containers(did: ET._Element, nsmap: dict, ead_version: str) -> list
                 kind=kind,
                 indicator=(el.text or "").strip(),
                 type=el.attrib.get(type_name_attr),
+                container_id=el.get("id"),
+                parent_id=el.get("parent"),
             )
         )
     return containers

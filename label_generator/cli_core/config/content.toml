@@ -143,6 +143,19 @@ title = "Repository name unavailable"
 text = "The box labels show “Repository unavailable” where the repository name would appear."
 fix = "If you know the repository name, use Find and Replace in each Word box-label file you plan to print. To include the name in both the box labels and the box CSV, run the generator again and select the repository when prompted."
 
+[notices.parent-folder]
+number = 305
+kind = "note"
+title = "Check folders listed on parent descriptions"
+text = "These locations appear on parent descriptions but have no matching folder rows.\n\n{locations}"
+fix = "Before printing, check the physical folders and decide whether any need a separate label. This check leaves labels and numbering unchanged."
+
+[parent_review]
+single = "Box {box}, Folder {folder}"
+several = "Box {box}, Folders {folders}"
+one_child = "{location} (1 child description)"
+children = "{location} ({count} child descriptions)"
+
 [replacement]
 singular = "character"
 plural = "characters"

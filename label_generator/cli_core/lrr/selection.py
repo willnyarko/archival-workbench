@@ -46,8 +46,15 @@ class Selection:
             groups = set(self.aggregates)
             folders = [row for row in bundle.folders if groups.intersection(row.aggregate_numbers)]
             box_keys = {(box_key(row.box), row.placeholder_box) for row in folders}
-            return replace(bundle, folders=folders, boxes=[box for box in bundle.boxes if (box.box, box.placeholder_box) in box_keys])
-        return replace(bundle, folders=folders, boxes=[box for box in bundle.boxes if box.box in chosen])
+            return replace(
+                bundle, folders=folders,
+                boxes=[box for box in bundle.boxes if (box.box, box.placeholder_box) in box_keys],
+                parent_folders_to_review=[p for p in bundle.parent_folders_to_review if p.aggregate in groups],
+            )
+        return replace(
+            bundle, folders=folders, boxes=[box for box in bundle.boxes if box.box in chosen],
+            parent_folders_to_review=[p for p in bundle.parent_folders_to_review if p.box in chosen],
+        )
 
 
 def read_boxes(typed: str, boxes: list[str]) -> Optional[tuple[str, ...]]:

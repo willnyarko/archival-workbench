@@ -209,6 +209,18 @@ fieldset label.check {
 details {
   margin: 10px 0;
 }
+.label-guidance {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.label-guidance ul {
+  max-height: 12rem;
+  overflow: auto;
+  white-space: pre-line;
+}
+#pages .label-guidance {
+  flex: 1 1 20rem;
+}
 summary {
   cursor: pointer;
   color: var(--yale-blue);

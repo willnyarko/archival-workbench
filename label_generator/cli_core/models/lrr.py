@@ -117,6 +117,15 @@ def _numbered(pattern: str, values: list[str], width: int) -> dict[str, Optional
     return {pattern.format(n): v for n, v in enumerate(padded[:width], start=1)}
 
 
+@dataclass(frozen=True)
+class ParentFolder:
+    """A location to review, separate from the rows used by every label writer."""
+    box: str
+    folder: str
+    aggregate: int
+    child_count: int
+
+
 @dataclass
 class LrrBundle:
     """Everything a run prints: the folder rows, the box rows, and how the folders are numbered."""
@@ -131,6 +140,7 @@ class LrrBundle:
     # for part of it writes the same columns as a run for all of it.
     ancestor_columns: int = 1
     series_columns: int = 1
+    parent_folders_to_review: list[ParentFolder] = field(default_factory=list)
 
     def folders_as_dicts(self) -> list[dict[str, Any]]:
         """The folder rows as CSV rows with one shared set of columns."""

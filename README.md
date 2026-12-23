@@ -43,6 +43,8 @@ On labels, `Notes for <title>Workshop</title>` prints as “Notes for Workshop�
 
 **Folder details on box labels** defaults to **Omit**. Choose **Folder numbers or ranges** for “Folders 1–8” or **Folder count** for “8 folders”. The choice applies to previews, printed boxes and box rows. It leaves folder labels and numbering unchanged. Standard Avery 5164 proofs and Word sheets use 10-point Arial with extra space after the repository and before the box number.
 
+**Note 305** flags a numbered folder on a parent description when no folder row matches that box and folder. Open the note beside **Print these sheets** or read it with the results of **Generate labels**. Compare the entries with the physical folders before printing. The note leaves the sheets and numbering unchanged.
+
 - **Preview sheets** shows the layout you asked for.
 - **Print these sheets** opens a print window. Print on the matching stock at 100% scale.
 - **Generate labels** writes the selected Word sheets, CSV rows, HTML proofs and Excel workbooks. The Excel and CSV files contain the label data, row by row.

@@ -331,6 +331,20 @@ async function execute(key, opts, previewOnly = false) {
     if (index >= 0) await view(run, index);
   }
 }
+function guidance(run, preview = false) {
+  const details = make("details", "");
+  const labels = run.action === "labels";
+  if (labels) details.className = "label-guidance";
+  details.open = !preview && (run.blocked || run.action === "prepare" || labels);
+  // Show the note headings beside Print without adding anything to the sheets.
+  const heading = preview
+    ? run.notes.map((note) => note.split("\n", 1)[0]).join(" · ")
+    : "Findings and guidance (" + run.notes.length + ")";
+  const list = make("ul", "");
+  run.notes.forEach((note) => list.append(make("li", note)));
+  details.append(make("summary", heading), list);
+  return details;
+}
 function drawRun(run) {
   el("empty").hidden = true;
   el("save-all").disabled = false;
@@ -340,17 +354,7 @@ function drawRun(run) {
     make("h3", title[run.action] + (run.blocked ? " · stopped" : "")),
     make("p", run.source + " · " + routes[run.route]),
   );
-  if (run.notes.length) {
-    const details = make("details", "");
-    details.open = run.blocked || run.action === "prepare";
-    details.append(
-      make("summary", "Findings and guidance (" + run.notes.length + ")"),
-    );
-    const list = make("ul", "");
-    run.notes.forEach((n) => list.append(make("li", n)));
-    details.append(list);
-    box.append(details);
-  }
+  if (run.notes.length) box.append(guidance(run));
   const files = make("ul", "");
   files.className = "files";
   run.files.forEach((name, index) => {
@@ -395,12 +399,14 @@ async function view(run, index, page = 0) {
     frame.title = run.files[index];
     frame.srcdoc = data.content;
     viewer.append(frame);
-    if (run.action === "labels")
+    if (run.action === "labels") {
+      if (run.notes.length) pages.append(guidance(run, true));
       pages.append(
         button("Print these sheets…", () =>
           api().print_labels(run.token, index),
         ),
       );
+    }
   } else if (data.kind === "pdf") {
     const img = document.createElement("img");
     img.src = data.image;

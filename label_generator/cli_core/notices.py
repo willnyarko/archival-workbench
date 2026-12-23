@@ -67,11 +67,35 @@ class InputError(Exception):
         super().__init__(str(self.notice))
 
 
+def _parent_locations(bundle: LrrBundle) -> str:
+    """List each location once. Give the child count when it refers to one parent."""
+    grouped: dict[str, dict[str, int | None]] = {}
+    for item in bundle.parent_folders_to_review:
+        folders = grouped.setdefault(item.box, {})
+        folders[item.folder] = item.child_count if item.folder not in folders else None
+
+    locations = []
+    for box, folders in grouped.items():
+        if len(folders) > 1:
+            locations.append(say("parent_review.several", box=box, folders=", ".join(folders)))
+            continue
+        folder, count = next(iter(folders.items()))
+        location = say("parent_review.single", box=box, folder=folder)
+        if count == 1:
+            location = say("parent_review.one_child", location=location)
+        elif count is not None:
+            location = say("parent_review.children", location=location, count=count)
+        locations.append(location)
+    return " · ".join(locations)
+
+
 def label_notes(record: YcarRecord, bundle: LrrBundle) -> list[Notice]:
     """Notes to show with the labels actually generated for this selection."""
     notes: list[Notice] = []
     if any(row.placeholder_box for row in [*bundle.folders, *bundle.boxes]):
         notes.append(notice("missing-box", sentinel=MISSING_BOX_SENTINEL))
+    if bundle.parent_folders_to_review:
+        notes.append(notice("parent-folder", locations=_parent_locations(bundle)))
     if record.identity_missing():
         variant = None
         if record.title_provenance != "absent":

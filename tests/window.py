@@ -108,6 +108,31 @@ with tempfile.TemporaryDirectory(prefix="workbench window ") as root:
             assert list(root.glob("Archival Workbench */*/*/*.pdf")) and list(
                 root.glob("Archival Workbench */*/*.docx")
             )
+            # Check the warning at both places where staff can act on it.
+            nested = root / "letters.csv"
+            nested.write_text(
+                "collection_name,call_number,repo_code,depth,title,top_ind,child_ind\n"
+                "Papers,MS 12,BRBL,1,Correspondence,97,1818\n"
+                ",,,2,Letter A,97,1817\n"
+                ",,,2,Letter B,97,1819\n",
+                encoding="utf-8",
+            )
+            Desktop._dialog = lambda self, mode, **kwargs: nested
+            click("document.getElementById('choose')")
+            wait_for("document.getElementById('source-heading').textContent === 'letters.csv'")
+            click("[...document.querySelectorAll('#operations button')].find(b=>b.textContent==='Make container labels')")
+            wait_for("document.querySelector('#options p')?.textContent.includes('2 folders')")
+            click("[...document.querySelectorAll('#options button')].find(b=>b.textContent==='Preview sheets')")
+            wait_for("document.querySelector('#pages summary')?.innerText.includes('Note 305')")
+            click("document.querySelector('#pages summary')")
+            wait_for("document.querySelector('#pages li')?.innerText.includes('Box 97, Folder 1818')")
+            assert "Note 305" not in frame.evaluate_js("document.querySelector('#viewer iframe').srcdoc")
+            assert frame.evaluate_js("!!document.querySelector('#pages button:not(:disabled)')")
+            click("document.getElementById('close')")
+            click("[...document.querySelectorAll('#options button')].find(b=>b.textContent==='Generate labels')")
+            wait_for("document.querySelector('.run .files')?.innerText.includes('.docx')")
+            assert frame.evaluate_js("document.querySelector('.run details[open]')?.innerText.includes('Box 97, Folder 1818')")
+            print("PASS parent folder guidance beside Print and generated files", flush=True)
             print(
                 "PASS native file intake, import preparation, in-window PDF and label previews, Word/CSV labels, print sheet window, generated EAD to native CSV, save all",
                 flush=True,
